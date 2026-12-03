@@ -14,6 +14,7 @@ WORKS = [
  dict(t='Դրամական միջոցների վերլուծություն', l='Դաս 7', img='cashflow', items=[('🎬','Անիմացիոն ներկայացում','t7/index.html','18 սլայդ'),('📊','Տվյալների սրահ (դաշբորդ)','t7/index.html#excel','բոլոր աղյուսակները'),('📗','Excel լուծում','files/Tema7_Dramakan_mijocner_Hrachya_Aslanyan.xlsx','527 բանաձև · 9 գծապատկեր')], page='lesson-7.html'),
  dict(t='Դեբիտորական և կրեդիտորական պարտքեր', l='Դաս 8', img='handshake', items=[('🏛','Ինտերակտիվ հաշվետվություն (ար-դեկո)','hw/dasi-8/index.html','գործակիցներ, գործոնային վերլուծություն'),('📗','Excel լուծում','files/Tema8-9_Debitor_Kreditor_Hrachya_Aslanyan.xlsx','376 բանաձև · 9 գծապատկեր')], page='lesson-8.html'),
  dict(t='Ֆինանսական պարտավորություններ', l='Դաս 9', img='papers', items=[('🌊','Ինտերակտիվ «Ալիք և ոսկի» (ուկիյո-է)','hw/dasi-9/index.html','9 ցուցանիշ · գործոնային վերլուծություն · տնային 2'),('📗','Excel լուծում','files/Tema10_Finansakan_partavorutyunner_Hrachya_Aslanyan.xlsx','397 բանաձև · 9 գծապատկեր · վահանակ')], page='lesson-9.html'),
+ dict(t='Եկամուտներ և ծախսեր', l='Դաս 10', img='costs', items=[('🏭','Անիմացիոն ներկայացում «Կառավարման վահանակ»','t11/index.html','14 սլայդ · 3 ինտերակտիվ սահիչ'),('📗','Excel լուծում','files/Tema11_Ekamutner_Caxser_Hrachya_Aslanyan.xlsx','260 բանաձև · 8 գծապատկեր · վահանակ')], page='lesson-10.html')
 ]
 
 CSS2 = r'''

@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Թեմա 11 · Եկամուտների և ծախսերի վերլուծություն · H/R Studios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap">
+<style>
+:root{--bg:#0d1114;--bg2:#141a1f;--pan:#192127;--line:rgba(255,255,255,.09);--tx:#eef1ee;--mut:#8f9ba3;--or:#ff7a1a;--or2:#ffb36b;--te:#1fc9b0;--te2:#7ff0dd;--red:#ff5468;--yel:#ffd23f;
+--f:'Noto Sans Armenian','Segoe UI',system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#07090b;color:var(--tx);font-family:var(--f);overflow:hidden;-webkit-font-smoothing:antialiased}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:50% 50%;background:var(--bg);overflow:hidden;border-radius:6px}
+.num{font-family:var(--m);font-variant-numeric:tabular-nums}
+/* background: blueprint grid + drifting hazard glow */
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:40px 40px;mask-image:radial-gradient(ellipse at 50% 50%,#000 30%,transparent 85%)}
+.glow{position:absolute;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(255,122,26,.16),transparent 60%);left:-200px;top:-300px;animation:dr 16s ease-in-out infinite alternate;pointer-events:none}
+.glow.b{background:radial-gradient(circle,rgba(31,201,176,.13),transparent 60%);left:auto;right:-300px;top:auto;bottom:-400px;animation-delay:-8s}
+@keyframes dr{to{transform:translate3d(160px,120px,0)}}
+.slide{position:absolute;inset:0;padding:70px 90px 80px;display:flex;flex-direction:column;justify-content:center;opacity:0;visibility:hidden;transition:opacity .6s,visibility 0s .6s}
+.slide.on{opacity:1;visibility:visible;transition:opacity .6s}
+.slide.bgimg::before{content:"";position:absolute;inset:0;background:var(--img) center/cover;opacity:.32;transform:scale(1.08);transition:transform 9s linear}
+.slide.bgimg.on::before{transform:scale(1)}
+.slide.bgimg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 25%,rgba(13,17,20,.6) 60%,rgba(13,17,20,.2)),linear-gradient(0deg,var(--bg),transparent 40%)}
+.slide>*{position:relative;z-index:1}
+/* reveal system */
+.r{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.r.l{transform:translateX(-40px)}.r.rt{transform:translateX(40px)}.r.z{transform:scale(.9)}
+.on .r{opacity:1;transform:none}
+.on .r:nth-child(1){transition-delay:.1s}.on .r:nth-child(2){transition-delay:.2s}.on .r:nth-child(3){transition-delay:.3s}.on .r:nth-child(4){transition-delay:.4s}.on .r:nth-child(5){transition-delay:.5s}.on .r:nth-child(6){transition-delay:.6s}.on .r:nth-child(7){transition-delay:.7s}.on .r:nth-child(8){transition-delay:.8s}
+.d1{transition-delay:.15s!important}.d2{transition-delay:.35s!important}.d3{transition-delay:.55s!important}.d4{transition-delay:.75s!important}.d5{transition-delay:.95s!important}.d6{transition-delay:1.15s!important}
+/* type */
+.kick{font:700 15px var(--m);letter-spacing:.22em;color:var(--or);text-transform:uppercase;display:flex;align-items:center;gap:12px}
+.kick::before{content:"";width:34px;height:3px;background:var(--or)}
+h1{font-size:84px;line-height:1.02;font-weight:900;margin:18px 0 0;letter-spacing:-.02em}
+h2{font-size:54px;line-height:1.08;font-weight:800;margin:14px 0 26px;letter-spacing:-.015em}
+h1 em,h2 em{font-style:normal;color:var(--or)}h2 i{font-style:normal;color:var(--te)}
+p.lead{font-size:23px;line-height:1.5;color:#c7d0d4;max-width:900px;margin:0}
+.mut{color:var(--mut)}
+/* chrome */
+.top{position:absolute;left:90px;right:90px;top:26px;display:flex;justify-content:space-between;font:600 13px var(--m);color:var(--mut);letter-spacing:.12em;z-index:5}
+.top b{color:var(--tx)}
+.hazard{position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-linear-gradient(-45deg,var(--or) 0 14px,#111 14px 28px);opacity:.85;z-index:5}
+.pager{position:absolute;right:90px;bottom:30px;font:700 14px var(--m);color:var(--mut);z-index:5}.pager b{color:var(--or)}
+.prog{position:absolute;left:0;top:0;height:3px;background:linear-gradient(90deg,var(--or),var(--te));z-index:6;transition:width .5s}
+/* cards */
+.card{background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:22px;padding:26px 28px;position:relative;overflow:hidden}
+.card h3{margin:0 0 8px;font-size:25px;font-weight:800}.card p{margin:0;color:#b9c3c8;font-size:20px;line-height:1.5}
+.card .tag{position:absolute;right:20px;top:18px;font:800 14px var(--m);color:var(--or)}
+.card.o{border-color:rgba(255,122,26,.45);box-shadow:inset 0 0 0 1px rgba(255,122,26,.12)}.card.t{border-color:rgba(31,201,176,.45)}
+.cols{display:grid;gap:22px}.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}
+.pill{display:inline-flex;gap:8px;align-items:center;padding:8px 16px;border-radius:999px;border:1px solid var(--line);font-size:16px;color:#cdd5d9;background:rgba(255,255,255,.03)}
+.pill b{color:var(--or)}
+/* formula */
+.fx{font:900 64px var(--f);letter-spacing:-.02em;display:flex;gap:18px;align-items:baseline;flex-wrap:wrap}
+.fx span{display:inline-block}.fx .o{color:var(--or)}.fx .t{color:var(--te)}.fx .y{color:var(--yel)}
+.legend div{display:flex;gap:14px;align-items:baseline;font-size:19px;margin:8px 0;color:#c7d0d4}.legend b{font:800 20px var(--m);min-width:70px;color:var(--tx)}
+/* KPI */
+.kpi{padding:22px 24px}.kpi .v{font:800 56px var(--m);color:var(--or);line-height:1}.kpi .l{color:var(--mut);font-size:17px;margin-top:10px}.kpi.t .v{color:var(--te)}
+/* table */
+table.tb{width:100%;border-collapse:collapse;font-size:20px}
+.tb th{font:700 13.5px var(--m);letter-spacing:.06em;color:var(--mut);text-align:right;padding:10px 12px;border-bottom:2px solid rgba(255,122,26,.5)}
+.tb th:first-child,.tb td:first-child{text-align:left}
+.tb td{padding:16px 12px;border-bottom:1px solid var(--line);text-align:right;font-family:var(--m)}.tb td:first-child{font-family:var(--f);font-weight:600}
+.tb tr.tot td{font-weight:800;color:var(--or);border-top:2px solid var(--line)}
+.up{color:var(--te)}.dn{color:var(--red)}
+/* bars */
+.bar{height:18px;border-radius:9px;background:rgba(255,255,255,.06);overflow:hidden}.bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--or),var(--or2));transition:width 1.4s cubic-bezier(.2,.7,.2,1) .4s}
+.bar.t i{background:linear-gradient(90deg,var(--te),var(--te2))}
+.on .bar i{width:var(--w)}
+/* svg draw */
+.draw{stroke-dasharray:var(--len,2000);stroke-dashoffset:var(--len,2000);transition:stroke-dashoffset 1.8s cubic-bezier(.4,.1,.2,1) .4s}
+.on .draw{stroke-dashoffset:0}
+.pop{opacity:0;transform:scale(.3);transform-box:fill-box;transform-origin:center;transition:all .6s cubic-bezier(.3,1.6,.5,1) 1.8s}.on .pop{opacity:1;transform:none}
+/* slider */
+.ctrl{display:flex;align-items:center;gap:18px;font-size:20px;white-space:nowrap}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:5px;background:linear-gradient(90deg,var(--or) var(--p,50%),rgba(255,255,255,.12) var(--p,50%));outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;border:6px solid var(--or);box-shadow:0 0 0 6px rgba(255,122,26,.2);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:6px solid var(--or);cursor:pointer}
+.big{font:800 40px var(--m);white-space:nowrap;min-width:120px;text-align:right}
+/* tree */
+.tree{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.node{border-left:4px solid var(--or);padding:13px 0 13px 18px;margin:12px 0;font-size:21px;color:#d4dbde;background:linear-gradient(90deg,rgba(255,122,26,.08),transparent)}
+.tree .t .node{border-color:var(--te);background:linear-gradient(90deg,rgba(31,201,176,.08),transparent)}
+.node b{font:800 13px var(--m);color:var(--or);margin-right:10px}.tree .t .node b{color:var(--te)}
+/* waterfall */
+.wf{display:flex;flex-direction:column;gap:10px}
+.wf .row{display:grid;grid-template-columns:280px 1fr 120px;align-items:center;gap:14px;font-size:19px;padding:3px 0}
+.wf .row .v{font:800 19px var(--m);text-align:right}
+.wf .row.tot{font-weight:800}.wf .row.tot .v{color:var(--or)}
+/* nav */
+.nav{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:20;opacity:.35;transition:opacity .3s}.nav:hover{opacity:1}
+.nav button{border:1px solid rgba(255,255,255,.15);background:rgba(20,26,31,.8);color:#fff;width:46px;height:40px;border-radius:12px;cursor:pointer;font-size:18px}
+.home{position:fixed;bottom:18px;left:16px;z-index:20;font:600 13px var(--f);color:#fff;text-decoration:none;padding:8px 14px;border-radius:999px;background:rgba(20,26,31,.75);border:1px solid rgba(255,255,255,.14);opacity:.5}.home:hover{opacity:1}
+/* conveyor anim */
+@keyframes belt{to{transform:translateX(-80px)}}
+@keyframes boxmv{from{transform:translateX(0)}to{transform:translateX(560px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes smoke{0%{opacity:.0;transform:translate(0,0) scale(.6)}20%{opacity:.6}100%{opacity:0;transform:translate(30px,-120px) scale(1.8)}}
+.spinr{transform-box:fill-box;transform-origin:center;animation:spin 6s linear infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.photo{border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#111 center/cover;position:relative}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(13,17,20,.7),transparent 50%)}
+.photo span{position:absolute;left:18px;bottom:14px;z-index:1;font:700 13px var(--m);letter-spacing:.12em;color:#fff}
+</style>
+</head>
+<body>
+<a class="home" href="../index.html">← H/R Studios</a>
+<div id="stage">
+<div class="grid"></div><div class="glow"></div><div class="glow b"></div>
+<div class="prog" id="prog"></div>
+<div class="top"><span><b>H/R STUDIOS</b> · ԹԵՄԱ 11</span><span>ԵԿԱՄՈՒՏՆԵՐ · ԾԱԽՍԵՐ · CVP</span></div>
+
+<!-- 1 TITLE -->
+<section class="slide bgimg" style="--img:url(img/hero.jpg)">
+ <div style="display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;height:100%">
+  <div>
+   <div class="kick r">Տնտեսական գործունեության վերլուծություն · Թեմա 11</div>
+   <h1 class="r">Եկամուտների<br>և <em>ծախսերի</em><br>վերլուծություն</h1>
+   <p class="lead r" style="margin-top:26px">Ինչից է կազմված ֆինանսական արդյունքը, ինչպես են ծախսերը «շարժվում» ծավալի հետ և որտեղ է ծախսածածկման կետը։</p>
+   <div class="r" style="margin-top:34px;display:flex;gap:12px;flex-wrap:wrap"><span class="pill">Կատարող՝ <b>Հրաչյա Ասլանյան</b></span><span class="pill">ԻՏ-447</span><span class="pill">Դասախոս՝ Օ. Ա. Գալստյան</span></div>
+  </div>
+  <div class="r z" id="factory"></div>
+ </div>
+</section>
+
+<!-- 2 DEFINITIONS -->
+<section class="slide">
+ <div class="kick r">01 · Հիմնական հասկացություններ</div>
+ <h2 class="r">Եկամուտ և ծախս՝ <em>ըստ ՀՀ օրենքի</em></h2>
+ <div class="cols c2" style="margin-top:10px">
+  <div class="card t r l"><div class="tag">+ ԿԱՊԻՏԱԼ</div><h3 style="color:var(--te2)">Եկամուտ</h3><p>Հաշվետու ժամանակաշրջանում տնտեսական օգուտների <b>ավելացում</b>՝ ակտիվների ներհոսքի կամ աճի, կամ պարտավորությունների նվազման ձևով, որը հանգեցնում է սեփական կապիտալի աճի (բացի մասնակիցների ներդրումներից)։</p></div>
+  <div class="card o r rt"><div class="tag">− ԿԱՊԻՏԱԼ</div><h3 style="color:var(--or2)">Ծախս</h3><p>Տնտեսական օգուտների <b>նվազում</b>՝ ակտիվների արտահոսքի կամ նվազման, կամ պարտավորությունների առաջացման ձևով, որը նվազեցնում է սեփական կապիտալը (բացի մասնակիցների միջև բաշխումից)։</p></div>
+ </div>
+ <div class="r" style="margin-top:34px;display:flex;align-items:center;gap:26px">
+  <div class="fx" style="font-size:46px"><span class="t">Եկամուտ</span><span>−</span><span class="o">Ծախս</span><span>=</span><span class="y">Ֆինանսական արդյունք</span></div>
+ </div>
+ <p class="lead r" style="margin-top:16px;font-size:19px">Աղբյուր՝ «Հաշվապահական հաշվառման մասին» ՀՀ օրենք (26.12.2002)։ Եկամուտներն ու ծախսերը ֆինանսական հաշվետվությունների տարրեր են։</p>
+</section>
+
+<!-- 3 TASKS & SOURCES -->
+<section class="slide">
+ <div class="kick r">02 · Վերլուծության խնդիրները</div>
+ <h2 class="r">Ի՞նչ ենք <em>պարզում</em> և որտեղի՞ց</h2>
+ <div class="cols c2">
+  <div>
+   <div class="card o r" style="margin-bottom:18px"><div class="tag">01</div><h3>Կազմ և կառուցվածք</h3><p>Գնահատել եկամուտների ու ծախսերի կազմի և կառուցվածքի փոփոխությունները՝ հորիզոնական և ուղղահայաց մեթոդներով։</p></div>
+   <div class="card o r"><div class="tag">02</div><h3>Գործոնային վերլուծություն</h3><p>Պարզել, թե որ գործոնների հաշվին են փոխվել եկամուտներն ու ծախսերը, և ինչպես է դա ազդել ֆինանսական արդյունքի վրա։</p></div>
+  </div>
+  <div class="card r rt"><h3 style="margin-bottom:14px">Տեղեկատվական աղբյուրներ</h3>
+   <div class="node"><b>N2</b>«Ֆինանսական արդյունքների մասին» հաշվետվություն</div>
+   <div class="node"><b>BP</b>Բիզնես-ծրագիր</div>
+   <div class="node"><b>ԾԱԽՍ</b>Ծախսերի մասին հաշվետվություն</div>
+   <div class="node"><b>ԿԱԼԿ</b>Արտադրատեսակների կալկուլյացիաներ</div>
+   <div class="node"><b>ԱՐՏ</b>Արտադրանքի մասին հաշվետվություն</div>
+   <div class="node"><b>ՀՇՎ</b>Սինթետիկ և անալիտիկ հաշվառման տվյալներ</div>
+  </div>
+ </div>
+</section>
+
+<!-- 4 COMPOSITION -->
+<section class="slide">
+ <div class="kick r">03 · Գծապատկեր 9.1</div>
+ <h2 class="r">Եկամուտների և ծախսերի <em>կազմը</em></h2>
+ <div class="tree">
+  <div class="t r l"><div class="pill" style="border-color:rgba(31,201,176,.5);margin-bottom:8px">ԵԿԱՄՈՒՏՆԵՐ</div>
+   <div class="node"><b>01</b>Գործառնական գործունեությունից <span class="mut">· ամենամեծ կշիռը՝ հասույթ + գործառնական այլ եկամուտներ</span></div>
+   <div class="node"><b>02</b>Ոչ գործառնական եկամուտներ</div>
+   <div class="node"><b>03</b>Արտասովոր եկամուտներ</div>
+   <div class="node"><b>04</b>Նախորդ տարիների եկամուտներ</div></div>
+  <div class="r rt"><div class="pill" style="border-color:rgba(255,122,26,.5);margin-bottom:8px">ԾԱԽՍԵՐ</div>
+   <div class="node"><b>01</b>Գործառնական գործունեության ծախսեր <span class="mut">· ինքնարժեք, իրացման և վարչական, գործառնական այլ</span></div>
+   <div class="node"><b>02</b>Ոչ գործառնական ծախսեր</div>
+   <div class="node"><b>03</b>Արտասովոր ծախսեր</div>
+   <div class="node"><b>04</b>Նախորդ տարիների ծախսեր</div>
+   <div class="node"><b>05</b>Շահութահարկի գծով ծախս (փոխհատուցում)</div></div>
+ </div>
+</section>
+
+<!-- 5 CLASSIFICATION -->
+<section class="slide bgimg" style="--img:url(img/line.jpg)">
+ <div class="kick r">04 · Ծախսերի դասակարգում</div>
+ <h2 class="r">Ուղղակի, անուղղակի և <em>վերագրման</em> համակարգեր</h2>
+ <div class="cols c2">
+  <div class="card o r"><h3>Ուղղակի ծախսեր</h3><p>Անմիջապես վերագրվում են արտադրատեսակին, քանի որ հայտնի է՝ որին են վերաբերում։ Օրինակ՝ <b>ուղղակի նյութական ծախսումներ</b>։</p></div>
+  <div class="card r"><h3>Անուղղակի ծախսեր</h3><p>Կապված են մի քանի օբյեկտների հետ, ամսվա ընթացքում հավաքվում են և բաշխվում <b>գործակիցներով</b>։ Օրինակ՝ անուղղակի արտադրական ծախսումներ։</p></div>
+  <div class="card t r"><h3>Պատվերին վերագրում</h3><p>Պատվերային արտադրություն․ որոշվում են յուրաքանչյուր պատվերի ծախսերը՝ անկախ ժամանակաշրջանից։</p></div>
+  <div class="card t r"><h3>Գործընթացին վերագրում</h3><p>Հոսքային արտադրություն․ միավորի ինքնարժեք = ծախսումների հանրագումար ÷ արտադրված քանակ։</p></div>
+ </div>
+ <p class="lead r" style="font-size:18px;margin-top:22px">Բաշխման հիմք՝ ուղղակի աշխատանքային ծախսումներ, մեքենա-ժամեր կամ ուղղակի ծախսումների հանրագումար։ Գործակից = կենտրոնի անուղղակի ծախսեր ÷ բաշխման հիմք։</p>
+</section>
+
+<!-- 6 FIXED VS VARIABLE -->
+<section class="slide">
+ <div class="kick r">05 · Գծապատկեր 9.2 · «Ծախսեր – ծավալ»</div>
+ <h2 class="r">Հաստատուն և <em>փոփոխուն</em> ծախսեր</h2>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center">
+  <div>
+   <div class="fx r"><span>Ծ</span><span>=</span><span class="t">Հծ</span><span>+</span><span class="o">Փտծ</span><span>×</span><span class="y">Ք</span></div>
+   <div class="legend r" style="margin-top:24px">
+    <div><b>Ծ</b>ծախսերի ընդհանուր գումարը</div><div><b class="t" style="color:var(--te)">Հծ</b>հաստատուն ծախսեր՝ չեն կախված ծավալից (վարչական)</div>
+    <div><b style="color:var(--or)">Փտծ</b>տեսակարար փոփոխուն ծախս՝ մեկ միավորի</div><div><b style="color:var(--yel)">Ք</b>արտադրանքի քանակը</div></div>
+   <p class="lead r" style="font-size:18px;margin-top:18px">Փոփոխուն ծախսերը բնութագրում են <b>գործարար ակտիվությունը</b>, հաստատունները՝ <b>կառավարման արդյունավետությունը</b>։</p>
+  </div>
+  <svg class="r" viewBox="0 0 640 460" width="640" height="460">
+   <g stroke="rgba(255,255,255,.08)">
+    <line x1="60" y1="60" x2="620" y2="60"/><line x1="60" y1="160" x2="620" y2="160"/><line x1="60" y1="260" x2="620" y2="260"/><line x1="60" y1="360" x2="620" y2="360"/></g>
+   <line x1="60" y1="410" x2="620" y2="410" stroke="#8f9ba3" stroke-width="2"/><line x1="60" y1="30" x2="60" y2="410" stroke="#8f9ba3" stroke-width="2"/>
+   <path class="draw" style="--len:600" d="M60 300 L620 300" stroke="#1fc9b0" stroke-width="5" fill="none"/>
+   <path class="draw" style="--len:700" d="M60 410 L620 190" stroke="#ff7a1a" stroke-width="5" fill="none" stroke-dasharray="12 8"/>
+   <path class="draw" style="--len:700" d="M60 300 L620 80" stroke="#eef1ee" stroke-width="6" fill="none"/>
+   <g class="pop"><rect x="430" y="56" width="180" height="36" rx="8" fill="#eef1ee"/><text x="520" y="80" text-anchor="middle" font-size="17" font-weight="800" fill="#0d1114">Ընդհանուր ծախսեր</text></g>
+   <g class="pop"><text x="470" y="292" fill="#1fc9b0" font-size="18" font-weight="800">Հաստատուն</text></g>
+   <g class="pop"><text x="470" y="262" fill="#ff7a1a" font-size="18" font-weight="800">Փոփոխուն</text></g>
+   <text x="340" y="448" fill="#8f9ba3" font-size="16" text-anchor="middle">Արտադրանքի քանակ</text>
+  </svg>
+ </div>
+</section>
+
+<!-- 7 EU vs AA -->
+<section class="slide">
+ <div class="kick r">06 · Ծախսերի հաշվառման համակարգեր</div>
+ <h2 class="r">Եվրոպական ընդդեմ <em>անգլոամերիկյան</em> (direct costing)</h2>
+ <div class="cols c2" id="sys">
+  <div class="card t r l"><h3 style="color:var(--te2)">Եվրոպական · ծախսերի անմիջական ընդգրկում</h3><div class="wf" style="margin-top:16px" id="eu"></div></div>
+  <div class="card o r rt"><h3 style="color:var(--or2)">Անգլոամերիկյան · «դիրեկտ-կոստինգ»</h3><div class="wf" style="margin-top:16px" id="aa"></div></div>
+ </div>
+ <p class="lead r" style="font-size:18.5px;margin-top:22px">Սկզբունքային տարբերությունը <b style="color:var(--or)">հաստատուն ծախսերի բաշխումն է</b>․ եվրոպականում դրանք բաշխվում են իրացված և պատրաստի արտադրանքի մնացորդների միջև, անգլոամերիկյանում ամբողջությամբ վերագրվում են իրացվածին։</p>
+</section>
+
+<!-- 8 TABLE 9.1 -->
+<section class="slide">
+ <div class="kick r">07 · Աղյուսակ 9.1</div>
+ <h2 class="r">Եկամուտների կազմ և կառուցվածք</h2>
+ <div style="display:grid;grid-template-columns:1.25fr .75fr;gap:40px">
+  <table class="tb r"><tr><th>Եկամուտներ</th><th>Նախորդ, հազ.</th><th>%</th><th>Հաշվետու, հազ.</th><th>%</th><th>Շեղում</th><th>Δ %</th></tr>
+   <tr><td>Գործառնական</td><td>15 300</td><td>95.63</td><td>16 100</td><td>95.27</td><td class="up">+800</td><td class="dn">−0.36</td></tr>
+   <tr><td>Ոչ գործառնական</td><td>700</td><td>4.37</td><td>800</td><td>4.73</td><td class="up">+100</td><td class="up">+0.36</td></tr>
+   <tr><td>Արտասովոր</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+   <tr class="tot"><td>Ընդամենը</td><td>16 000</td><td>100</td><td>16 900</td><td>100</td><td>+900</td><td>–</td></tr></table>
+  <div class="r rt">
+   <div class="card t kpi"><div class="v num" data-c="900" data-p="+">+900</div><div class="l">հազ. դրամ եկամուտների աճ (+5.6%)</div></div>
+   <div style="margin-top:22px;font-size:16px;color:var(--mut)">Գործառնական · 95.27%</div><div class="bar t"><i style="--w:95.27%"></i></div>
+   <div style="margin-top:12px;font-size:16px;color:var(--mut)">Ոչ գործառնական · 4.73%</div><div class="bar"><i style="--w:4.73%"></i></div>
+  </div>
+ </div>
+ <p class="lead r" style="font-size:18.5px;margin-top:26px">Աճը ապահովել են գործառնական (+800) և ոչ գործառնական (+100) եկամուտները։ Գործառնականի կշիռը նվազել է 0.36 կետով՝ նույնքան աճել է ոչ գործառնականինը։</p>
+</section>
+
+<!-- 9 TABLE 9.2 -->
+<section class="slide">
+ <div class="kick r">08 · Աղյուսակ 9.2</div>
+ <h2 class="r">Ծախսերի կազմ և կառուցվածք</h2>
+ <div style="display:grid;grid-template-columns:1.25fr .75fr;gap:40px">
+  <table class="tb r"><tr><th>Ծախսեր</th><th>Նախորդ, հազ.</th><th>%</th><th>Հաշվետու, հազ.</th><th>%</th><th>Շեղում</th><th>Δ %</th></tr>
+   <tr><td>Գործառնական</td><td>14 300</td><td>93.10</td><td>14 685</td><td>91.78</td><td class="dn">+385</td><td>−1.32</td></tr>
+   <tr><td>Ոչ գործառնական</td><td>900</td><td>5.86</td><td>1 090</td><td>6.81</td><td class="dn">+190</td><td>+0.95</td></tr>
+   <tr><td>Արտասովոր</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+   <tr><td>Շահութահարկ</td><td>160</td><td>1.04</td><td>225</td><td>1.41</td><td class="dn">+65</td><td>+0.37</td></tr>
+   <tr class="tot"><td>Ընդամենը</td><td>15 360</td><td>100</td><td>16 000</td><td>100</td><td>+640</td><td>–</td></tr></table>
+  <div class="r rt">
+   <div class="card o kpi"><div class="v num">+640</div><div class="l">հազ. դրամ ծախսերի աճ (+4.2%)</div></div>
+   <div class="card t kpi" style="margin-top:16px"><div class="v num">640 → 900</div><div class="l">շահույթ (եկամուտ − ծախս), հազ. դր.</div></div>
+  </div>
+ </div>
+ <p class="lead r" style="font-size:18.5px;margin-top:26px">Եկամուտներն աճել են ավելի արագ (+5.6%), քան ծախսերը (+4.2%)․ ֆինանսական արդյունքը բարելավվել է՝ 640 → 900 հազ. դրամ։</p>
+</section>
+
+<!-- 10 HW1 interactive -->
+<section class="slide">
+ <div class="kick r">09 · Տնային 1 · Արտադրության մակարդակներ</div>
+ <h2 class="r">Քաշեք սահիչը՝ <em>ինչպես են փոխվում ծախսերը</em></h2>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start">
+  <div class="r">
+   <div class="cols c2" style="gap:14px">
+    <div class="card kpi t"><div class="v num" id="h_fc">12 500</div><div class="l">Հաստատուն ծախսեր (5 000 + 3 500 + 4 000)</div></div>
+    <div class="card kpi"><div class="v num" id="h_vc">0</div><div class="l">Փոփոխուն ծախսեր (19 × Ք)</div></div>
+    <div class="card kpi"><div class="v num" id="h_tc" style="color:#fff">12 500</div><div class="l">Ընդհանուր ծախսեր</div></div>
+    <div class="card kpi t"><div class="v num" id="h_afc">–</div><div class="l">Մեկ միավորի հաստատուն ծախս</div></div>
+   </div>
+   <div class="ctrl" style="margin-top:24px"><span>Ք =</span><input type="range" id="h_q" min="0" max="500" step="100" value="300"><span class="big" id="h_qv">300</span></div>
+   <p class="mut" style="font-size:16.5px;margin-top:10px">ՓԾմ = հումք 10 + աշխատուժ 5 + կոմունալ 4 = 19 դրամ</p>
+  </div>
+  <svg class="r rt" id="h_svg" viewBox="0 0 640 460" width="640" height="460"></svg>
+ </div>
+</section>
+
+<!-- 11 HW methods -->
+<section class="slide">
+ <div class="kick r">10 · Խնդիր · Շահույթի երկու մեթոդ</div>
+ <h2 class="r">Absorption <em>ընդդեմ</em> marginal costing</h2>
+ <div class="cols c2">
+  <div class="card t r l"><h3 style="color:var(--te2)">Վերադիր ծախսերի ներառում</h3><div class="wf" id="m_ab" style="margin-top:14px"></div></div>
+  <div class="card o r rt"><h3 style="color:var(--or2)">Սահմանային ծախսեր</h3><div class="wf" id="m_mc" style="margin-top:14px"></div></div>
+ </div>
+ <div class="ctrl r" style="margin-top:22px"><span style="white-space:nowrap">Արտադրված =</span><input type="range" id="m_q" min="4000" max="5500" step="100" value="4500"><span class="big" id="m_qv">4 500</span><span class="mut" style="white-space:nowrap">վաճառված՝ 4 500</span></div>
+ <p class="lead r" id="m_note" style="font-size:18.5px;margin-top:12px"></p>
+</section>
+
+<!-- 12 CVP -->
+<section class="slide">
+ <div class="kick r">11 · CVP վերլուծություն</div>
+ <h2 class="r">Ծախսածածկման կետ՝ <em class="num">290.9</em> միավոր</h2>
+ <div style="display:grid;grid-template-columns:.85fr 1.15fr;gap:34px">
+  <div class="r l">
+   <div class="legend"><div><b>280</b>վաճառքի գին</div><div><b style="color:var(--te)">32 000</b>հաստատուն ծախսեր</div><div><b style="color:var(--or)">170</b>միավորի փոփոխուն ծախս</div><div><b>110</b>սահմանային շահույթ (39.29%)</div></div>
+   <div class="card" style="margin-top:18px;padding:18px 22px"><div class="mut" style="font-size:15px">BEP = ՀԾ ÷ ՍՇ = 32 000 ÷ 110</div><div class="big" style="color:var(--or);font-size:32px;text-align:left">290.9 միավ. · 81 455 դր.</div></div>
+   <div class="ctrl" style="margin-top:20px"><span>Ք =</span><input type="range" id="c_q" min="0" max="700" step="10" value="300"><span class="big" id="c_qv">300</span></div>
+   <div class="cols c2" style="gap:12px;margin-top:14px"><div class="card kpi" style="padding:14px 18px"><div class="v num" id="c_pr" style="font-size:38px">1 000</div><div class="l">շահույթ (վնաս)</div></div><div class="card kpi t" style="padding:14px 18px"><div class="v num" id="c_ms" style="font-size:38px">3.0%</div><div class="l">անվտանգության պաշար</div></div></div>
+  </div>
+  <svg class="r rt" id="c_svg" viewBox="0 0 760 500" width="760" height="500"></svg>
+ </div>
+</section>
+
+<!-- 13 RESULTS -->
+<section class="slide bgimg" style="--img:url(img/control.jpg)">
+ <div class="kick r">12 · Արդյունքներ</div>
+ <h2 class="r">Տնային աշխատանքը՝ <em>թվերով</em></h2>
+ <div class="cols c4">
+  <div class="card kpi t r"><div class="v num">12 500</div><div class="l">հաստատուն ծախսեր, ամսական</div></div>
+  <div class="card kpi r"><div class="v num">125→25</div><div class="l">միավորի հաստատուն ծախս (100→500 միավ.)</div></div>
+  <div class="card kpi t r"><div class="v num">2 500</div><div class="l">շահույթ՝ երկու մեթոդով էլ</div></div>
+  <div class="card kpi r"><div class="v num">290.9</div><div class="l">BEP, միավոր</div></div>
+  <div class="card kpi r"><div class="v num">81 455</div><div class="l">BEP, դրամ</div></div>
+  <div class="card kpi t r"><div class="v num">39.3%</div><div class="l">սահմանային շահույթի մարժա</div></div>
+  <div class="card kpi r"><div class="v num">1 000</div><div class="l">շահույթ 300 միավորի դեպքում</div></div>
+  <div class="card kpi t r"><div class="v num">3.0%</div><div class="l">անվտանգության պաշար</div></div>
+ </div>
+</section>
+
+<!-- 14 CONCLUSION -->
+<section class="slide">
+ <div class="kick r">13 · Եզրակացություն</div>
+ <h2 class="r">Ինչ <em>սովորեցինք</em></h2>
+ <div class="cols c2">
+  <div class="card r"><div class="tag">01</div><h3>Ծավալը իջեցնում է միավորի ինքնարժեքը</h3><p>Հաստատուն ծախսը բաշխվում է ավելի շատ միավորների վրա՝ 125-ից 25 դրամ։</p></div>
+  <div class="card r"><div class="tag">02</div><h3>Մեթոդները տարբերվում են պաշարների դեպքում</h3><p>Երբ արտադրվածը = վաճառվածին, շահույթը նույնն է (2 500)։ Տարբերությունը = (արտադր. − վաճառք) × 4։</p></div>
+  <div class="card o r"><div class="tag">03</div><h3>CVP-ն ցույց է տալիս ռիսկը</h3><p>300 միավորի դեպքում ընկերությունը ծախսածածկման կետից ընդամենը 9 միավոր վեր է (3%)։</p></div>
+  <div class="card t r"><div class="tag">04</div><h3>Առաջարկ</h3><p>Ավելացնել վաճառքը, իջեցնել 170 դրամ փոփոխուն ծախսը կամ 32 000 հաստատուն ծախսերը։</p></div>
+ </div>
+ <div class="r" style="margin-top:30px;display:flex;justify-content:space-between;align-items:center"><span class="pill">Excel լուծումը՝ <b>Tema11_Ekamutner_Caxser_Hrachya_Aslanyan.xlsx</b></span><span style="font:800 22px var(--m);color:var(--or)">Շնորհակալություն · H/R Studios</span></div>
+</section>
+
+<div class="hazard"></div>
+<div class="pager"><b id="pn">01</b> / <span id="pt">14</span></div>
+</div>
+<div class="nav"><button onclick="go(cur-1)" aria-label="Նախորդ">‹</button><button onclick="toggleFs()" aria-label="Լիաէկրան">⛶</button><button onclick="go(cur+1)" aria-label="Հաջորդ">›</button></div>
+<script>
+const $=s=>document.querySelector(s), fmt=(v,d=0)=>(v<0?'−':'')+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}).replace(/,/g,' ');
+const stage=$('#stage'), S=[...document.querySelectorAll('.slide')]; let cur=0;
+function fit(){const k=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform=`translate(-50%,-50%) scale(${k})`}
+addEventListener('resize',fit);fit();
+$('#pt').textContent=String(S.length).padStart(2,'0');
+function go(i){i=Math.max(0,Math.min(S.length-1,i));S[cur].classList.remove('on');cur=i;S[cur].classList.add('on');
+ $('#pn').textContent=String(cur+1).padStart(2,'0');$('#prog').style.width=((cur+1)/S.length*100)+'%';history.replaceState(null,'','#'+(cur+1));}
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1)}if(['ArrowLeft','PageUp'].includes(e.key))go(cur-1);if(e.key==='f')toggleFs();if(e.key==='Home')go(0)});
+let tx=null;addEventListener('touchstart',e=>{if(e.target.type!=='range')tx=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(cur+(d<0?1:-1));tx=null});
+stage.addEventListener('click',e=>{if(e.target.closest('input,button,a,svg'))return;go(cur+(e.clientX>innerWidth/2?1:-1))});
+function toggleFs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}
+/* factory illustration (isometric, animated) */
+$('#factory').innerHTML=`<svg viewBox="0 0 620 560" width="620" height="560">
+<defs><linearGradient id="fa" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2a353d"/><stop offset="1" stop-color="#1a2228"/></linearGradient></defs>
+<g opacity=".9">${[0,1,2].map(i=>`<circle cx="${178+i*12}" cy="70" r="16" fill="#8f9ba3" opacity="0" style="animation:smoke 4s ${i*1.3}s infinite"/>`).join('')}</g>
+<rect x="170" y="80" width="34" height="140" fill="#2a353d" stroke="#3b4a54"/><rect x="170" y="80" width="34" height="12" fill="#ff7a1a"/>
+<path d="M60 220 L310 120 L560 220 L310 320Z" fill="#222c33" stroke="#33414b"/>
+<path d="M60 220 L60 380 L310 480 L310 320Z" fill="url(#fa)" stroke="#33414b"/>
+<path d="M560 220 L560 380 L310 480 L310 320Z" fill="#141b20" stroke="#33414b"/>
+${[0,1,2,3].map(i=>`<path d="M${90+i*52} ${255+i*21} l30 12 v38 l-30 -12z" fill="#ff7a1a" opacity="${.55+i*.1}"/>`).join('')}
+${[0,1,2].map(i=>`<path d="M${350+i*62} ${330-i*25} l38 -15 v34 l-38 15z" fill="#1fc9b0" opacity=".55"/>`).join('')}
+<g transform="translate(310,180)"><circle r="46" fill="none" stroke="#ff7a1a" stroke-width="10" stroke-dasharray="14 10" class="spinr"/><circle r="18" fill="#ff7a1a"/></g>
+<g transform="translate(60,470)"><rect width="500" height="40" rx="20" fill="#11171b" stroke="#33414b"/>
+<g style="animation:belt 1.2s linear infinite">${Array.from({length:9},(_,i)=>`<line x1="${i*80+10}" y1="6" x2="${i*80+40}" y2="34" stroke="#2f3b44" stroke-width="6"/>`).join('')}</g>
+${[0,1,2].map(i=>`<g style="animation:boxmv 6s linear ${-i*2}s infinite"><rect x="-60" y="-34" width="48" height="34" rx="4" fill="#ffb36b"/><text x="-36" y="-12" text-anchor="middle" font-size="13" font-weight="800" fill="#0d1114">֏</text></g>`).join('')}</g>
+<text x="310" y="540" text-anchor="middle" fill="#8f9ba3" font-family="JetBrains Mono" font-size="14" letter-spacing="3">ԵԿԱՄՈՒՏ − ԾԱԽՍ = ԱՐԴՅՈՒՆՔ</text></svg>`;
+/* systems */
+const wf=(el,rows,max)=>{$(el).innerHTML=rows.map(([n,v,c,tot])=>`<div class="row ${tot?'tot':''}"><span>${n}</span><div class="bar ${c||''}"><i style="--w:${Math.abs(v)/max*100}%"></i></div><span class="v">${fmt(v)}</span></div>`).join('')};
+wf('#eu',[['Իրացումից հասույթ',1000,'t'],['− Ինքնարժեք',-600],['= Համախառն շահույթ',400,'t',1],['− Իրացման ծախսեր',-100],['− Վարչական ծախսեր',-150],['= Իրացումից շահույթ',150,'t',1]],1000);
+wf('#aa',[['Իրացումից հասույթ',1000,'t'],['− Փոփոխուն ծախսեր',-450],['= Սահմանային շահույթ',550,'t',1],['− Հաստատուն ծախսեր',-400],['= Իրացումից շահույթ',150,'t',1]],1000);
+/* HW1 */
+const hsvg=$('#h_svg'),FC=12500,V=19;
+function hw1(){const q=+$('#h_q').value;$('#h_q').style.setProperty('--p',q/5+'%');$('#h_qv').textContent=q;
+ $('#h_vc').textContent=fmt(V*q);$('#h_tc').textContent=fmt(FC+V*q);$('#h_afc').textContent=q?fmt(FC/q):'–';
+ const X=x=>70+x/500*540,Y=y=>420-y/24000*380;let g='';
+ for(let y=0;y<=24000;y+=6000)g+=`<line x1="70" x2="610" y1="${Y(y)}" y2="${Y(y)}" stroke="rgba(255,255,255,.08)"/><text x="60" y="${Y(y)+5}" text-anchor="end" fill="#8f9ba3" font-size="13" font-family="JetBrains Mono">${fmt(y)}</text>`;
+ for(let x=0;x<=500;x+=100)g+=`<text x="${X(x)}" y="445" text-anchor="middle" fill="#8f9ba3" font-size="13" font-family="JetBrains Mono">${x}</text>`;
+ g+=`<rect x="70" y="${Y(FC)}" width="${X(q)-70}" height="${420-Y(FC)}" fill="rgba(31,201,176,.18)"/><rect x="70" y="${Y(FC+V*q)}" width="${X(q)-70}" height="${Y(FC)-Y(FC+V*q)}" fill="rgba(255,122,26,.25)"/>`;
+ g+=`<line x1="70" y1="${Y(FC)}" x2="610" y2="${Y(FC)}" stroke="#1fc9b0" stroke-width="4"/><line x1="70" y1="${Y(FC)}" x2="610" y2="${Y(FC+V*500)}" stroke="#eef1ee" stroke-width="4"/><line x1="70" y1="420" x2="610" y2="${Y(V*500)}" stroke="#ff7a1a" stroke-width="3" stroke-dasharray="10 7"/>`;
+ g+=`<line x1="${X(q)}" x2="${X(q)}" y1="30" y2="420" stroke="#ffd23f" stroke-dasharray="4 4"/><circle cx="${X(q)}" cy="${Y(FC+V*q)}" r="9" fill="#fff" stroke="#ff7a1a" stroke-width="4"/>`;
+ g+=`<text x="600" y="${Y(FC)+24}" text-anchor="end" fill="#1fc9b0" font-weight="800" font-size="15">Հաստատուն</text><text x="600" y="${Y(FC+V*500)-12}" text-anchor="end" fill="#eef1ee" font-weight="800" font-size="15">Ընդհանուր</text><text x="600" y="${Y(V*500)+26}" text-anchor="end" fill="#ff7a1a" font-weight="800" font-size="15">Փոփոխուն</text>`;
+ hsvg.innerHTML=g}
+$('#h_q').oninput=hw1;hw1();
+/* methods */
+function meth(){const p=+$('#m_q').value,s=4500;$('#m_q').style.setProperty('--p',(p-4000)/15+'%');$('#m_qv').textContent=fmt(p);
+ const ab=[['Հասույթ (4 500 × 15)',s*15,'t'],['− Ինքնարժեք (× 14)',-s*14],['= Համախառն շահույթ',s,'t',1],['± Վերադիրի ճշգրտում',p*4-20000],['= Շահույթ',s+p*4-20000,'t',1]];
+ const mc=[['Հասույթ (4 500 × 15)',s*15,'t'],['− Փոփոխուն ինքն. (× 10)',-s*10],['= Սահմանային շահույթ',s*5,'t',1],['− Հաստատուն վերադիր',-20000],['= Շահույթ',s*5-20000,'t',1]];
+ wf('#m_ab',ab,67500);wf('#m_mc',mc,67500);requestAnimationFrame(()=>document.querySelectorAll('#m_ab .bar i,#m_mc .bar i').forEach(i=>i.style.width=i.style.getPropertyValue('--w')));
+ const d=(p-s)*4;$('#m_note').innerHTML=d===0?'Արտադրված = վաճառված → շահույթը նույնն է՝ <b style="color:var(--or)">2 500</b>։ Ներառվել է 4 500 × 4 = 18 000, իսկ 2 000-ը չներառված է։':
+ `Տարբերություն = (${fmt(p)} − 4 500) × 4 = <b style="color:var(--or)">${fmt(d)}</b>․ ${d>0?'հաստատուն ծախսի մի մասը մնացել է պաշարում, և ներառման մեթոդի շահույթն ավելի բարձր է':'պաշարից դուրս գրված հաստատուն ծախսը նվազեցնում է ներառման մեթոդի շահույթը'}։`}
+$('#m_q').oninput=meth;meth();
+/* CVP */
+const P=280,F2=32000,VC=170,BEP=F2/(P-VC);
+function cvp(){const q=+$('#c_q').value;$('#c_q').style.setProperty('--p',q/7+'%');$('#c_qv').textContent=q;const pr=q*(P-VC)-F2;
+ $('#c_pr').textContent=fmt(pr);$('#c_pr').style.color=pr<0?'var(--red)':'var(--te)';$('#c_ms').textContent=q?fmt((q-BEP)/q*100,1)+'%':'–';
+ const X=x=>80+x/700*640,Y=y=>450-y/200000*410;let g='';
+ for(let y=0;y<=200000;y+=50000)g+=`<line x1="80" x2="720" y1="${Y(y)}" y2="${Y(y)}" stroke="rgba(255,255,255,.08)"/><text x="70" y="${Y(y)+5}" text-anchor="end" fill="#8f9ba3" font-size="13" font-family="JetBrains Mono">${fmt(y/1000)}k</text>`;
+ for(let x=0;x<=700;x+=100)g+=`<text x="${X(x)}" y="475" text-anchor="middle" fill="#8f9ba3" font-size="13" font-family="JetBrains Mono">${x}</text>`;
+ g+=`<polygon points="${X(0)},${Y(F2)} ${X(BEP)},${Y(BEP*P)} ${X(0)},${Y(0)}" fill="rgba(255,84,104,.16)"/><polygon points="${X(BEP)},${Y(BEP*P)} ${X(700)},${Y(700*P)} ${X(700)},${Y(F2+700*VC)}" fill="rgba(31,201,176,.18)"/>`;
+ g+=`<line x1="${X(0)}" y1="${Y(F2)}" x2="${X(700)}" y2="${Y(F2)}" stroke="#1fc9b0" stroke-width="3" stroke-dasharray="8 6"/><line x1="${X(0)}" y1="${Y(F2)}" x2="${X(700)}" y2="${Y(F2+700*VC)}" stroke="#eef1ee" stroke-width="4"/><line x1="${X(0)}" y1="${Y(0)}" x2="${X(700)}" y2="${Y(700*P)}" stroke="#ff7a1a" stroke-width="5"/>`;
+ g+=`<circle cx="${X(BEP)}" cy="${Y(BEP*P)}" r="10" fill="#ffd23f"/><text x="${X(BEP)-14}" y="${Y(BEP*P)-16}" text-anchor="end" fill="#ffd23f" font-weight="800" font-size="16">BEP 290.9</text>`;
+ g+=`<line x1="${X(q)}" x2="${X(q)}" y1="${Y(q*P)}" y2="${Y(F2+q*VC)}" stroke="${pr<0?'#ff5468':'#1fc9b0'}" stroke-width="6"/><line x1="${X(q)}" x2="${X(q)}" y1="40" y2="450" stroke="rgba(255,255,255,.25)" stroke-dasharray="4 4"/>`;
+ g+=`<text x="715" y="${Y(700*P)+28}" text-anchor="end" fill="#ff7a1a" font-weight="800" font-size="15">Հասույթ</text><text x="715" y="${Y(F2+700*VC)+26}" text-anchor="end" fill="#eef1ee" font-weight="800" font-size="15">Ընդհանուր ծախսեր</text><text x="715" y="${Y(F2)-10}" text-anchor="end" fill="#1fc9b0" font-weight="800" font-size="15">Հաստատուն</text><text x="140" y="${Y(F2)+70}" fill="#ff5468" font-weight="800" font-size="16">ՎՆԱՍ</text><text x="600" y="${Y(160000)}" fill="#1fc9b0" font-weight="800" font-size="16">ՇԱՀՈՒՅԹ</text>`;
+ $('#c_svg').innerHTML=g}
+$('#c_q').oninput=cvp;cvp();
+go(location.hash==='#excel'?S.length-2:Math.max(0,(parseInt(location.hash.slice(1))||1)-1));
+</script>
+</body>
+</html>
