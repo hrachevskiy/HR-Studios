@@ -94,6 +94,8 @@ footer .lang{margin-bottom:8px;color:#cfcde0}
 .rv.in{opacity:1;transform:none}
 @media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.styles{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}nav .links{display:none}}
 @media(max-width:600px){.grid,.steps{grid-template-columns:1fr}.styles .st:nth-child(1){grid-column:span 2}}
+html.tg body{padding-bottom:12px}
+html.tg nav{top:0}
 </style>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
@@ -261,13 +263,33 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 </script>
 <script>
-/* Telegram Mini App mode: full height, native links */
-(function(){var W=window.Telegram&&Telegram.WebApp;if(!W||!W.initData)return;
-try{W.ready();W.expand();W.setHeaderColor&&W.setHeaderColor('#0b0c12');W.setBackgroundColor&&W.setBackgroundColor('#0b0c12');}catch(e){}
+/* Telegram Mini App mode: как настоящее приложение — тема, вибрация, нижняя кнопка, заказ сразу с нужным типом */
+(function(){
+var BOT='https://t.me/hrworkshop_bot?start=';
+// тип заказа по бейджу карточки → бот откроет заказ сразу на этом типе
+function typeOf(it){var b=(it.querySelector('.b')||{}).textContent||'';
+ if(/ՊԱՇՏՊԱՆՈՒԹՅՈՒՆ/.test(b))return 'def'; if(/EXCEL|ԴԱՇԲՈՐԴ/.test(b))return 'hw'; if(/3D|ԽԱՂ/.test(b))return 'game';
+ if(/ՊՐԵԶԵՆՏԱՑԻԱ/.test(b))return 'pres'; if(/ԿՈՒՐՍԱՅԻՆ/.test(b))return 'kurs'; if(/ԿԱՅՔ/.test(b))return 'site';
+ return {kurs:'kurs',pres:'pres',site:'site'}[it.dataset.c]||'other';}
+document.querySelectorAll('#g .it').forEach(function(it){var t=typeOf(it);it.querySelectorAll('a.o[href*="hrworkshop_bot"]').forEach(function(a){a.href=BOT+'o_'+t;});});
+var W=window.Telegram&&Telegram.WebApp;if(!W||!W.initData)return;
+var lang=((W.initDataUnsafe&&W.initDataUnsafe.user&&W.initDataUnsafe.user.language_code)||'hy').slice(0,2);
+var TXT={hy:'🛒 Պատվիրել աշխատանք',ru:'🛒 Заказать работу',en:'🛒 Order work'}[lang]||'🛒 Պատվիրել աշխատանք';
+function hap(k){try{W.HapticFeedback&&(k=='sel'?W.HapticFeedback.selectionChanged():W.HapticFeedback.impactOccurred(k||'light'));}catch(e){}}
+try{W.ready();W.expand();W.setHeaderColor&&W.setHeaderColor('#0b0c12');W.setBackgroundColor&&W.setBackgroundColor('#0b0c12');
+ W.setBottomBarColor&&W.setBottomBarColor('#0b0c12');W.disableVerticalSwipes&&W.disableVerticalSwipes();}catch(e){}
+document.documentElement.classList.add('tg');
+// нижняя кнопка Telegram с «блеском»
+try{W.MainButton.setParams({text:TXT,color:'#ff6b3d',text_color:'#120a18',has_shine_effect:true,is_visible:true});
+ W.MainButton.onClick(function(){hap('medium');W.openTelegramLink(BOT+'order');setTimeout(function(){W.close();},300);});}catch(e){}
+// вибрация на фильтрах и кнопках
+document.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){hap('sel');});});
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.href;
- if(/^https:\/\/t\.me\//.test(h)){e.preventDefault();W.openTelegramLink(h);if(/hrworkshop_bot/.test(h))setTimeout(function(){W.close();},300);}
- else if(a.target=='_blank'&&/^https?:/.test(h)){e.preventDefault();W.openLink(h);}
-},true);})();
+ if(/^https:\/\/t\.me\//.test(h)){e.preventDefault();hap(/hrworkshop_bot/.test(h)?'medium':'light');W.openTelegramLink(h);if(/hrworkshop_bot/.test(h))setTimeout(function(){W.close();},300);}
+ else if(a.target=='_blank'&&/^https?:/.test(h)){e.preventDefault();hap('light');W.openLink(h);}
+ else hap('light');
+},true);
+})();
 </script>
 </body>
 </html>
