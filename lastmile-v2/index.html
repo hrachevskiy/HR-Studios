@@ -34,10 +34,10 @@ button{font-family:inherit}
 .slide.leaving{visibility:visible;z-index:2}
 
 /* background video layer: always clearly visible */
-.bg{position:absolute;inset:0;overflow:hidden;opacity:0;transform:scale(1.12);filter:blur(14px) brightness(1.4);
-  transition:opacity 1s var(--ease),transform 1.6s var(--ease),filter 1.1s var(--ease)}
-.slide.active .bg{opacity:1;transform:scale(1.02) translate3d(calc(var(--mx,0)*-12px),calc(var(--my,0)*-8px),0);filter:none}
-.slide.leaving .bg{opacity:0;transform:scale(1.06);filter:blur(10px)}
+.bg{position:absolute;inset:0;overflow:hidden;opacity:0;transform:scale(1.12);
+  transition:opacity 1s var(--ease),transform 1.6s var(--ease)}
+.slide.active .bg{opacity:1;transform:scale(1.02) translate3d(calc(var(--mx,0)*-12px),calc(var(--my,0)*-8px),0)}
+.slide.leaving .bg{opacity:0;transform:scale(1.06)}
 .bg video,.bg .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .bg .poster{background-size:cover;background-position:center}
 /* soft readability shade: strong only where text lives (left/bottom), video stays bright */
@@ -50,24 +50,24 @@ button{font-family:inherit}
 .slide.revealed .shade{opacity:1}
 .slide.full .shade{background:linear-gradient(0deg,rgba(3,6,14,.78) 0%,rgba(3,6,14,.35) 45%,rgba(3,6,14,.55) 100%),radial-gradient(ellipse at 50% 45%,transparent 50%,rgba(0,0,0,.5) 100%)}
 .slide.center .shade{background:radial-gradient(ellipse at 50% 50%,rgba(3,6,14,.55) 0%,rgba(3,6,14,.25) 55%,rgba(0,0,0,.55) 100%)}
-.scan{position:absolute;inset:0;pointer-events:none;opacity:.07;background:repeating-linear-gradient(0deg,#fff 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
+.scan{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.028) 0 1px,transparent 1px 3px)}
 
 /* 1920x1080 canvas scaled to viewport */
 .canvas{position:absolute;left:50%;top:50%;width:1920px;height:1080px;margin:-540px 0 0 -960px;transform:scale(var(--s));transform-origin:50% 50%;padding:110px 120px 135px;display:flex;flex-direction:column;justify-content:safe center}
 .slide.leaving .canvas{animation:outCanvas .55s var(--ease) both}
-@keyframes outCanvas{to{opacity:0;transform:scale(calc(var(--s)*1.04)) translateY(-14px);filter:blur(10px)}}
+@keyframes outCanvas{to{opacity:0;transform:scale(calc(var(--s)*1.04)) translateY(-14px)}}
 
 /* ================= REVEAL SYSTEM ================= */
 [data-a]{opacity:0}
 .slide.revealed [data-a]{animation:var(--anim,aUp) .8s var(--ease) both;animation-delay:calc(min(var(--i,0),14)*55ms + var(--d,0ms))}
 .wi{display:inline-block;white-space:pre}h2.ttl.wwrap em{background:none;-webkit-background-clip:border-box;background-clip:border-box}h2.ttl em .wi{background:linear-gradient(90deg,var(--cyan),var(--lime));-webkit-background-clip:text;background-clip:text;color:transparent}.wgo .wi{animation:wIn .7s var(--ease) both;animation-delay:calc(var(--w)*45ms + 80ms)}
-@keyframes wIn{from{opacity:0;transform:translateY(.42em);filter:blur(10px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes wIn{from{opacity:0;transform:translate3d(0,.42em,0)}to{opacity:1;transform:none}}
 [data-a="left"]{--anim:aLeft}[data-a="right"]{--anim:aRight}[data-a="zoom"]{--anim:aZoom}
 [data-a="blur"]{--anim:aBlur}[data-a="flip"]{--anim:aFlip}[data-a="mask"]{--anim:aMask}[data-a="pop"]{--anim:aPop}
-@keyframes aUp{from{opacity:0;transform:translateY(46px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
-@keyframes aLeft{from{opacity:0;transform:translateX(-70px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
-@keyframes aRight{from{opacity:0;transform:translateX(70px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
-@keyframes aZoom{from{opacity:0;transform:scale(.82);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+@keyframes aUp{from{opacity:0;transform:translate3d(0,46px,0)}to{opacity:1;transform:none}}
+@keyframes aLeft{from{opacity:0;transform:translate3d(-70px,0,0)}to{opacity:1;transform:none}}
+@keyframes aRight{from{opacity:0;transform:translate3d(70px,0,0)}to{opacity:1;transform:none}}
+@keyframes aZoom{from{opacity:0;transform:translate3d(0,24px,0) scale(.94)}to{opacity:1;transform:none}}
 @keyframes aBlur{from{opacity:0;filter:blur(22px);letter-spacing:.2em}to{opacity:1;filter:none}}
 @keyframes aFlip{from{opacity:0;transform:perspective(900px) rotateX(-75deg) translateY(30px);transform-origin:50% 0}to{opacity:1;transform:none}}
 @keyframes aMask{from{opacity:1;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
@@ -227,24 +227,39 @@ body.intro #intro-hud{opacity:1}
 #intro-hud .skip{position:absolute;bottom:96px;right:40px;font:500 15px var(--mono);letter-spacing:.14em;color:rgba(255,255,255,.65)}
 
 /* ================= BOOT SCREEN ================= */
-#boot{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 50%,#0a1630 0%,#04060c 70%);transition:opacity 1s var(--ease),filter 1s,transform 1s var(--ease)}
-#boot.gone{opacity:0;filter:blur(20px);transform:scale(1.15);pointer-events:none}
-#boot .core{position:relative;width:440px;height:440px;display:grid;place-items:center}
-#boot .ring{position:absolute;inset:0;border-radius:50%;border:2px solid transparent;border-top-color:var(--cyan);border-right-color:rgba(0,229,255,.3);animation:spin 3s linear infinite;box-shadow:0 0 40px rgba(0,229,255,.15)}
-#boot .ring:nth-child(2){inset:34px;border-top-color:var(--lime);border-right-color:transparent;border-left-color:rgba(180,255,57,.3);animation-duration:4.5s;animation-direction:reverse}
-#boot .ring:nth-child(3){inset:70px;border-style:dashed;border-color:rgba(0,229,255,.25);animation-duration:14s}
+#boot{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:hidden;
+ background:radial-gradient(ellipse 60% 50% at 50% 46%,rgba(0,140,200,.16),transparent 70%),radial-gradient(ellipse at 50% 120%,#0b2440 0%,#03050b 60%);transition:opacity 1.1s var(--ease),transform 1.2s var(--ease)}
+#boot.gone{opacity:0;transform:scale(1.08);pointer-events:none}
+#boot:before{content:'';position:absolute;left:-50%;right:-50%;bottom:-8%;height:46%;transform:perspective(600px) rotateX(62deg);transform-origin:50% 100%;
+ background:linear-gradient(rgba(0,229,255,.16) 1px,transparent 1px) 0 0/80px 80px,linear-gradient(90deg,rgba(0,229,255,.16) 1px,transparent 1px) 0 0/80px 80px;
+ -webkit-mask:linear-gradient(transparent,#000 55%);mask:linear-gradient(transparent,#000 55%);animation:btGrid 3.2s linear infinite;opacity:.55}
+@keyframes btGrid{to{background-position:0 80px,0 80px}}
+#boot:after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 44%,transparent 30%,rgba(2,4,9,.75) 100%);pointer-events:none}
+#boot .bt{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
+#boot .bt-art{width:min(560px,58vh);height:min(560px,58vh);overflow:visible}
+#boot .bt-art .tk{stroke:rgba(0,229,255,.22);stroke-width:2}
+#boot .bt-art .tk.on{stroke:var(--cyan);filter:drop-shadow(0 0 4px var(--cyan))}
+#boot #bootRing{transition:stroke-dashoffset .35s linear}
+#boot .orb{animation:spin 18s linear infinite;transform-origin:300px 300px}
+#boot .orb2{animation:spin 11s linear infinite reverse;transform-origin:300px 300px}
+#boot .route{stroke-dasharray:6 10;animation:btDash 1.1s linear infinite}
+@keyframes btDash{to{stroke-dashoffset:-32}}
+#boot .pinPulse{transform-origin:416px 268px;animation:btPulse 1.8s ease-out infinite}
+@keyframes btPulse{0%{transform:scale(.4);opacity:.9}100%{transform:scale(2.6);opacity:0}}
+#boot .bt-pct{margin-top:-6px;font:600 15px var(--mono);letter-spacing:.5em;color:rgba(207,239,255,.6);padding-left:.5em;font-variant-numeric:tabular-nums}
+#boot .bt-title{margin-top:26px;font:800 64px var(--disp);letter-spacing:.42em;padding-left:.42em;color:#fff;
+ background:linear-gradient(90deg,#fff 0%,#bff6ff 40%,var(--lime) 50%,#bff6ff 60%,#fff 100%) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+ filter:drop-shadow(0 0 24px rgba(0,229,255,.35));animation:btShine 5s linear infinite,btIn 1.6s var(--ease) both}
+@keyframes btShine{to{background-position:-300% 0}}
+@keyframes btIn{from{letter-spacing:1.1em;opacity:0}}
+#startBtn{margin-top:34px;display:flex;align-items:center;gap:14px;padding:18px 44px 18px 22px;border-radius:999px;border:1px solid rgba(0,229,255,.5);
+ background:linear-gradient(135deg,rgba(0,229,255,.14),rgba(180,255,57,.08));color:#fff;font:700 20px var(--arm);letter-spacing:.14em;
+ box-shadow:0 0 40px rgba(0,229,255,.25),inset 0 0 20px rgba(0,229,255,.12);transition:transform .25s,box-shadow .3s,opacity .8s,filter .8s;opacity:0;filter:blur(6px);transform:translateY(12px);pointer-events:none}
+#startBtn i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--lime));color:#03121c;font-style:normal;font-size:16px;box-shadow:0 0 24px rgba(0,229,255,.7)}
+#startBtn.ready{opacity:1;filter:none;transform:none;pointer-events:auto;animation:breathe 2.6s ease-in-out infinite}
+#startBtn:hover{transform:scale(1.05);box-shadow:0 0 70px rgba(0,229,255,.55)}
+@keyframes breathe{50%{box-shadow:0 0 70px rgba(0,229,255,.55),inset 0 0 30px rgba(0,229,255,.22)}}
 @keyframes spin{to{transform:rotate(360deg)}}
-#boot .pct{font:800 64px var(--disp);color:#fff;text-shadow:0 0 30px var(--cyan)}
-#boot .pct small{display:block;text-align:center;font:500 14px var(--mono);letter-spacing:.3em;color:var(--dim);margin-top:6px}
-#boot .meta{position:absolute;bottom:9vh;left:0;right:0;text-align:center}
-#boot h1{font:800 22px var(--mono);letter-spacing:.6em;color:var(--cyan);margin-bottom:28px}
-#startBtn{position:relative;padding:22px 54px;border-radius:999px;border:1px solid var(--cyan);background:rgba(0,229,255,.08);color:#fff;font:700 22px var(--arm);letter-spacing:.06em;box-shadow:0 0 30px rgba(0,229,255,.3),inset 0 0 20px rgba(0,229,255,.15);transition:transform .2s,box-shadow .3s,background .3s;opacity:.35;pointer-events:none}
-#startBtn.ready{opacity:1;pointer-events:auto;animation:breathe 2.4s ease-in-out infinite}
-#startBtn:hover{background:rgba(0,229,255,.2);transform:scale(1.05);box-shadow:0 0 60px rgba(0,229,255,.55)}
-@keyframes breathe{50%{box-shadow:0 0 60px rgba(0,229,255,.6),inset 0 0 30px rgba(0,229,255,.25)}}
-#boot .hint{margin-top:22px;font:400 15px var(--mono);color:var(--mute);letter-spacing:.12em}
-#boot .log{position:absolute;top:6vh;left:5vw;font:400 13px/1.9 var(--mono);color:rgba(0,229,255,.55)}
-#boot .log div{opacity:0;animation:aUp .5s var(--ease) forwards}
 
 /* ================= HUD ================= */
 #hud{position:fixed;inset:0;pointer-events:none;z-index:50;opacity:0;transition:opacity .8s}
@@ -443,6 +458,18 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <defs>
+  <symbol id="i-door" viewBox="0 0 24 24"><path d="M5 21V4a1 1 0 0 1 1-1h9l3 2v16"/><path d="M3 21h18"/><circle cx="14" cy="12.5" r=".9"/><path d="M15 3v18"/></symbol>
+  <symbol id="i-call" viewBox="0 0 24 24"><path d="M5 3h3l2 5-2.5 1.5a11 11 0 0 0 5 5L14 12l5 2v3a2 2 0 0 1-2 2A15 15 0 0 1 3 5a2 2 0 0 1 2-2"/><path d="M15 3a6 6 0 0 1 6 6M15 6.5A2.5 2.5 0 0 1 17.5 9"/></symbol>
+  <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4" r="1.8"/><path d="M9 21l2.5-6.5L14 17v4M10.5 9.5 13 8l3 3.5h3M11.5 14.5 10 9.5l-3 2v3"/></symbol>
+  <symbol id="i-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.2a2.8 2.8 0 1 1 3.9 2.6c-.8.4-1.2 1-1.2 1.8v.6"/><circle cx="12" cy="17" r=".6"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M5 7h14M12 5l-7 2M12 5l7 2"/><path d="M5 7 2.5 13a2.5 2.5 0 0 0 5 0zM19 7l-2.5 6a2.5 2.5 0 0 0 5 0z"/></symbol>
+  <symbol id="i-ai" viewBox="0 0 24 24"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V5a3 3 0 0 0-3-1zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1"/><path d="M12 9h3M12 14h4"/></symbol>
+  <symbol id="i-factory" viewBox="0 0 24 24"><path d="M2 21V10l6 4V10l6 4V6h3l1-3h2v18z"/><path d="M6 17h2M11 17h2M16 17h2"/></symbol>
+  <symbol id="i-finish" viewBox="0 0 24 24"><path d="M5 21V3"/><path d="M5 4h13l-2.5 4L18 12H5"/><path d="M9 4v8M13 4v8"/></symbol>
+  <symbol id="i-game" viewBox="0 0 24 24"><path d="M7 7h10a5 5 0 0 1 4.6 7l-.9 2.1a2.5 2.5 0 0 1-4.2.5L14 14h-4l-2.5 2.6a2.5 2.5 0 0 1-4.2-.5L2.4 14A5 5 0 0 1 7 7z"/><path d="M7.5 10v3M6 11.5h3"/><circle cx="16" cy="10.5" r=".8"/><circle cx="18" cy="12.5" r=".8"/></symbol>
+  <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6M12 2v3"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-van" viewBox="0 0 24 24"><path d="M2 7h12v9H2zM14 10h4.5l3 3.2V16H14"/><circle cx="6" cy="17" r="1.9"/><circle cx="17.5" cy="17" r="1.9"/><path d="M15.5 10.5v2.5h4"/></symbol>
   <symbol id="i-truck" viewBox="0 0 24 24"><path d="M1 6h13v10H1zM14 10h4l3 3v3h-7"/><circle cx="5.5" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></symbol>
   <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol>
   <symbol id="i-locker" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18M3 9h9M3 15h9M12 12h9"/><circle cx="9" cy="6" r=".6"/><circle cx="15" cy="16" r=".6"/></symbol>
@@ -478,15 +505,38 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
 
 <!-- ============ BOOT ============ -->
 <div id="boot">
- <div class="log" id="bootLog"></div>
- <div class="core">
-  <div class="ring"></div><div class="ring"></div><div class="ring"></div>
-  <div class="pct"><span id="bootPct">0</span>%<small>SYSTEM · LOADING</small></div>
- </div>
- <div class="meta">
-  <h1>LAST MILE · GLOBBING</h1>
-  <button id="startBtn">▶&nbsp;&nbsp;ՍԿՍԵԼ ՆԵՐԿԱՅԱՑՈՒՄԸ</button>
-  <div class="hint">ENTER / ԿՏՏԱՑՐԵՔ · ներկայացումը կբացվի ամբողջ էկրանով</div>
+ <div class="bt">
+  <svg class="bt-art" viewBox="0 0 600 600" aria-hidden="true">
+   <defs>
+    <linearGradient id="btg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00E5FF"/><stop offset="1" stop-color="#B4FF39"/></linearGradient>
+    <radialGradient id="btc" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#0d3550" stop-opacity=".9"/><stop offset="1" stop-color="#04101c" stop-opacity="0"/></radialGradient>
+    <filter id="btgl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+   </defs>
+   <circle cx="300" cy="300" r="210" fill="url(#btc)"/>
+   <g id="bootTicks"></g>
+   <circle cx="300" cy="300" r="246" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="3"/>
+   <circle id="bootRing" cx="300" cy="300" r="246" fill="none" stroke="url(#btg)" stroke-width="3" stroke-linecap="round" transform="rotate(-90 300 300)" stroke-dasharray="1546" stroke-dashoffset="1546" filter="url(#btgl)"/>
+   <g class="orb"><circle cx="300" cy="54" r="5" fill="#00E5FF" filter="url(#btgl)"/></g>
+   <g class="orb2"><circle cx="300" cy="94" r="3" fill="#B4FF39" opacity=".8"/><circle cx="300" cy="506" r="2" fill="#00E5FF" opacity=".6"/></g>
+   <ellipse cx="300" cy="372" rx="170" ry="34" fill="none" stroke="rgba(0,229,255,.18)"/>
+   <!-- hub -->
+   <g filter="url(#btgl)" stroke="url(#btg)" stroke-width="3" fill="rgba(0,229,255,.08)" stroke-linejoin="round">
+    <path d="M150 330 l46 -26 l46 26 v44 l-46 26 l-46 -26z"/><path d="M150 330 l46 26 l46 -26 M196 356 v44" fill="none"/>
+   </g>
+   <!-- house -->
+   <g filter="url(#btgl)" stroke="url(#btg)" stroke-width="3" fill="rgba(180,255,57,.07)" stroke-linejoin="round">
+    <path d="M386 352 l30 -26 l30 26 v38 h-60z"/><rect x="409" y="364" width="14" height="26" rx="2" fill="none"/>
+   </g>
+   <!-- route -->
+   <path id="btRoute" class="route" d="M220 318 C 250 230, 330 200, 360 250 S 400 300, 416 268" fill="none" stroke="#00E5FF" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+   <circle class="pinPulse" cx="416" cy="268" r="10" fill="none" stroke="#B4FF39" stroke-width="2"/>
+   <path d="M416 284 c-8 -10 -14 -16 -14 -24 a14 14 0 0 1 28 0 c0 8 -6 14 -14 24z" fill="#B4FF39" filter="url(#btgl)"/><circle cx="416" cy="260" r="5" fill="#04101c"/>
+   <g filter="url(#btgl)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#fff"/><path d="M-9 -2 h18 M0 -9 v18" stroke="#04101c" stroke-width="2"/>
+    <animateMotion dur="2.6s" repeatCount="indefinite" rotate="auto" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".45 0 .2 1"><mpath href="#btRoute"/></animateMotion></g>
+  </svg>
+  <div class="bt-pct"><span id="bootPct">0</span>%</div>
+  <div class="bt-title">LAST MILE</div>
+  <button id="startBtn"><i>▶</i>ՍԿՍԵԼ</button>
  </div>
 </div>
 
@@ -505,6 +555,10 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
    <div class="glass person tilt" data-a="right"><div class="r">Աշխատանքի ղեկավար</div><div class="n">Պետրոսյան Ելենա Վլադիմիրի</div><div class="x">տնտ.գ.թեկն., դոցենտ</div></div>
   </div>
   <div class="city" data-a="blur">ԵՐԵՎԱՆ · 2026</div>
+  <a class="dl-doc" data-a="up" href="assets/docs/Kursain_LastMile_Globbing_Aslanyan.pdf" download="Kursain_LastMile_Globbing_Aslanyan.pdf" target="_blank" rel="noopener">
+   <i><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 19h14"/></svg></i>
+   <span>Ներբեռնել կուրսային աշխատանքը<small>PDF · 61 էջ · 3,3 ՄԲ</small></span>
+  </a>
  </div>
 </section>
 
@@ -514,7 +568,8 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
   <div class="hd">
    <div class="tag" data-a="left">Ներածություն · <b>01</b></div>
    <h2 class="ttl" data-a="up">Թեմայի <em>արդիականությունը</em></h2>
-   <p class="lead" data-a="up">2026-ին էլեկտրոնային առևտուրը դարձել է սպառման հիմնական ձևերից մեկը, իսկ մրցակցության առանցքը տեղափոխվել է <b>գնից ու տեսականուց</b> դեպի <b>առաքման արագությունը, թափանցիկությունը և ստացման հարմարավետությունը</b>:</p>
+   <div class="illus il-ecom" data-illus="ecom" data-a="right"></div>
+   <p class="lead" data-a="up" style="max-width:1040px">2026-ին էլեկտրոնային առևտուրը դարձել է սպառման հիմնական ձևերից մեկը, իսկ մրցակցության առանցքը տեղափոխվել է <b>գնից ու տեսականուց</b> դեպի <b>առաքման արագությունը, թափանցիկությունը և ստացման հարմարավետությունը</b>:</p>
   </div>
   <div class="g3" style="margin-top:10px">
    <div class="glass stat tilt" data-a="flip"><div class="num"><span class="cnt" data-to="13">0</span>–<span class="cnt" data-to="75">0</span><small>%</small></div><div class="lb">վերջին մղոնի բաժինը լոգիստիկ ընդհանուր ծախսերում՝ ըստ գրականության [3]</div></div>
@@ -523,7 +578,7 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
   </div>
   <div class="g2" style="margin-top:28px">
    <div class="glass" data-a="left"><span class="idx">ԱՃԻ ՇԱՐԺԻՉՆԵՐԸ</span>
-    <div class="chips"><span class="chip">📱 բջջային հավելվածներ</span><span class="chip">🧠 AI-անհատականացում</span><span class="chip">🌐 արտասահմանյան առցանց հարթակներ</span></div>
+    <div class="chips"><span class="chip"><svg class="ei"><use href="#i-phone"/></svg>բջջային հավելվածներ</span><span class="chip"><svg class="ei"><use href="#i-ai"/></svg>AI-անհատականացում</span><span class="chip"><svg class="ei"><use href="#i-globe"/></svg>արտասահմանյան առցանց հարթակներ</span></div>
     <p class="txt" style="margin-top:16px">Սպառողն ակնկալում է <b>ճշգրիտ ժամկետ</b>, իրական ժամանակում հետևելու հնարավորություն և ստացման ձևի ազատ ընտրություն:</p></div>
    <div class="glass" data-a="right"><span class="idx">ՀԱՅԱՍՏԱՆ · ՄՐՑԱԿՑՈՒԹՅՈՒՆ</span>
     <div class="chips"><span class="chip l">Globbing</span><span class="chip">Onex</span><span class="chip">Wilder</span><span class="chip">«ՀայՓոստ» ՓԲԸ</span></div>
@@ -533,18 +588,19 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
 </section>
 
 <!-- ================= NEW · CUSTOMER VOICE ================= -->
-<section class="slide" id="n_voice" data-video="0" data-bgfx="voice" data-ch="1" data-t="Սպառողի ձայնը">
+<section class="slide" id="n_voice" data-video="60" data-ch="1" data-t="Սպառողի ձայնը">
  <div class="canvas">
   <div class="hd" style="margin-bottom:30px">
    <div class="tag" data-a="left">Ներածություն · <b>Խնդրի դեմքը</b></div>
    <h2 class="ttl" data-a="up">Վերջին մղոնը՝ <em>սպառողի աչքերով</em></h2>
-   <p class="lead" data-a="up">Չորս տիպային իրավիճակ, որոնց հետևում կանգնած են աշխատանքում վերլուծված խնդիրները:</p>
+   <div class="illus il-voice" data-illus="voice" data-a="right"></div>
+   <p class="lead" data-a="up" style="max-width:980px">Չորս տիպային իրավիճակ, որոնց հետևում կանգնած են աշխատանքում վերլուծված խնդիրները:</p>
   </div>
   <div class="g4 voice">
-   <div class="glass vq tilt" data-a="flip"><div class="vq-ic">🚪</div><div class="vq-t">«Առաքիչը եկավ, երբ աշխատանքի էի։ Հիմա նորից պետք է սպասեմ…»</div><div class="vq-k"><span>Չկայացած առաքում</span><b>f = 15%</b></div></div>
-   <div class="glass vq tilt" data-a="flip"><div class="vq-ic">📞</div><div class="vq-t">«Զանգում են առավոտյան 9-ին. “10 րոպեից կլինենք”»</div><div class="vq-k"><span>Ժամկետի անորոշություն</span><b>CX</b></div></div>
-   <div class="glass vq tilt" data-a="flip"><div class="vq-ic">🚶</div><div class="vq-t">«Կետը քաղաքի մյուս ծայրում է, իսկ այնտեղ էլ՝ հերթ»</div><div class="vq-k"><span>Ստացման կետի հեռավորություն</span><b>PUDO</b></div></div>
-   <div class="glass vq tilt" data-a="flip"><div class="vq-ic">❓</div><div class="vq-t">«Չգիտեմ՝ ծանրոցս հիմա որտեղ է»</div><div class="vq-k"><span>Թափանցիկության պակաս</span><b>OTIF</b></div></div>
+   <div class="glass vq tilt" data-a="flip"><div class="vq-ic"><svg class=""><use href="#i-door"/></svg></div><div class="vq-t">«Առաքիչը եկավ, երբ աշխատանքի էի։ Հիմա նորից պետք է սպասեմ…»</div><div class="vq-k"><span>Չկայացած առաքում</span><b>f = 15%</b></div></div>
+   <div class="glass vq tilt" data-a="flip"><div class="vq-ic"><svg class=""><use href="#i-call"/></svg></div><div class="vq-t">«Զանգում են առավոտյան 9-ին. “10 րոպեից կլինենք”»</div><div class="vq-k"><span>Ժամկետի անորոշություն</span><b>CX</b></div></div>
+   <div class="glass vq tilt" data-a="flip"><div class="vq-ic"><svg class=""><use href="#i-walk"/></svg></div><div class="vq-t">«Կետը քաղաքի մյուս ծայրում է, իսկ այնտեղ էլ՝ հերթ»</div><div class="vq-k"><span>Ստացման կետի հեռավորություն</span><b>PUDO</b></div></div>
+   <div class="glass vq tilt" data-a="flip"><div class="vq-ic"><svg class=""><use href="#i-question"/></svg></div><div class="vq-t">«Չգիտեմ՝ ծանրոցս հիմա որտեղ է»</div><div class="vq-k"><span>Թափանցիկության պակաս</span><b>OTIF</b></div></div>
   </div>
   <div class="glass vq-bottom" data-a="up">
    <div class="vq-eq"><span class="f">c<sub>c</sub> = c<sub>0</sub> / (1 − f)</span></div>
@@ -563,7 +619,7 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
    <div class="tag" data-a="left">Ներածություն · <b>02</b></div>
    <h2 class="ttl" data-a="up">Աշխատանքի <em>նպատակը</em></h2>
   </div>
-  <div class="glass" data-a="zoom" style="max-width:1400px;padding:34px 40px">
+  <div class="glass" data-a="up" style="max-width:1400px;padding:34px 40px">
    <div class="quote">Բացահայտել վերջին մղոնի լոգիստիկայի տեսական և մեթոդաբանական հիմքերը, վերլուծել դրա արդյունավետության բարձրացման մարքեթինգային գործիքները և «Գլոբբինգ» ՍՊԸ-ի օրինակով մշակել հիմնավորված առաջարկներ՝ <span class="hl">գնահատելով դրանց տնտեսական արդյունավետությունը</span>:</div>
   </div>
   <div class="g3" style="margin-top:30px;max-width:1680px">
@@ -576,7 +632,7 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
 </section>
 
 <!-- ================= 3 · TASKS / METHODS / STRUCTURE ================= -->
-<section class="slide" id="s3" data-video="17" data-vfx="b:7;d:.85" data-ch="1" data-t="Խնդիրներ և մեթոդներ">
+<section class="slide" id="s3" data-video="61" data-ch="1" data-t="Խնդիրներ և մեթոդներ">
  <div class="canvas">
   <div class="hd" style="margin-bottom:26px">
    <div class="tag" data-a="left">Ներածություն · <b>03</b></div>
@@ -590,7 +646,7 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
    <div class="glass card" data-a="up"><span class="idx">05 · 2.2</span><p>Վերջին մղոնի գործընթացների և մարքեթինգային գործիքների վերլուծությունը</p></div>
    <div class="glass card" data-a="up"><span class="idx">06 · 2.3</span><p>Առաջարկներ և դրանց <b class="hl">տնտեսական հիմնավորումը</b></p></div>
   </div>
-  <div class="scene" data-scene="tasks" data-a="up" style="height:80px;margin-top:18px"></div>
+  <div class="illus il-pipe" data-illus="pipeline" data-a="up"></div>
   <div class="row" style="margin-top:26px;align-items:stretch">
    <div class="glass" data-a="left" style="flex:1.25"><span class="idx">ՄԵԹՈԴԱԲԱՆՈՒԹՅՈՒՆ</span>
     <div class="chips"><span class="chip">համակարգային վերլուծություն</span><span class="chip">համեմատական վերլուծություն</span><span class="chip">կշռված կետային գնահատում</span><span class="chip">SWOT</span><span class="chip l">ծախսային մոդելավորում</span><span class="chip l">ներդրումների գնահատում</span></div></div>
@@ -684,7 +740,7 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
 </section>
 
 <!-- ================= 8 · DELIVERY MODELS ================= -->
-<section class="slide" id="s8" data-video="13" data-vfx="b:3" data-ch="2" data-t="1.1 Առաքման մոդելներ">
+<section class="slide" id="s8" data-video="62" data-ch="2" data-t="1.1 Առաքման մոդելներ">
  <div class="canvas">
   <div class="hd">
    <div class="tag" data-a="left">1.1 · <b>Նկար 2 · Աղյուսակ 1</b></div>
@@ -733,7 +789,7 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
 </section>
 
 <!-- ================= 10 · CX ================= -->
-<section class="slide" id="s10" data-video="9" data-vfx="b:3" data-ch="2" data-t="1.2 Սպառողական փորձառություն">
+<section class="slide" id="s10" data-video="63" data-ch="2" data-t="1.2 Սպառողական փորձառություն">
  <div class="canvas">
   <div class="hd">
    <div class="tag" data-a="left">1.2 · <b>Նկար 4</b></div>
@@ -752,7 +808,7 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
 </section>
 
 <!-- ================= 11 · METHODOLOGY ================= -->
-<section class="slide" id="s11" data-video="7" data-vfx="b:5" data-ch="2" data-t="1.2 Հաշվարկային մեթոդաբանություն">
+<section class="slide" id="s11" data-video="64" data-ch="2" data-t="1.2 Հաշվարկային մեթոդաբանություն">
  <div class="canvas">
   <div class="hd" style="margin-bottom:22px">
    <div class="tag" data-a="left">1.2 · <b>Նկար 5 · (1)–(13)</b></div>
@@ -775,7 +831,7 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
 </section>
 
 <!-- ================= 12 · 1.3 KPI ================= -->
-<section class="slide" id="s12" data-video="8" data-vfx="b:7;d:.85" data-ch="2" data-t="1.3 KPI համակարգ">
+<section class="slide" id="s12" data-video="65" data-ch="2" data-t="1.3 KPI համակարգ">
  <div class="canvas">
   <div class="hd" style="margin-bottom:24px">
    <div class="tag" data-a="left">1.3 · <b>Նկար 6 · Աղյուսակ 3</b></div>
@@ -790,7 +846,7 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
    <div class="glass kpi tilt" data-a="flip"><span class="k">U</span><div class="f">L<sub>l</sub> / (N · q) · 100%<span class="no">(17)</span></div><span class="small">Փոստամատի բեռնվածություն</span></div>
    <div class="glass kpi tilt" data-a="flip"><span class="k">NPS</span><div class="f">% P(9–10) − % D(0–6)<span class="no">(18)</span></div><span class="small">Առաջարկելու պատրաստակամություն</span></div>
    <div class="glass kpi tilt" data-a="flip"><span class="k">CSAT</span><div class="f">Σ g<sub>i</sub> / n<span class="no">(19)</span></div><span class="small">Բավարարվածության միջին գնահատական</span></div>
-   <div class="glass kpi" data-a="flip" style="background:linear-gradient(135deg,rgba(0,229,255,.18),rgba(180,255,57,.12))"><span class="k" style="color:var(--lime)">⚖ ՌԱՑԻՈՆԱԼ ԳՈՏԻ</span><span class="txt" style="font-size:19px">Որոշակի կետից հետո լրացուցիչ որակը պահանջում է անհամաչափ ծախս, իսկ հավատարմության աճը դանդաղում է (Գրաֆիկ 3)</span></div>
+   <div class="glass kpi" data-a="flip" style="background:linear-gradient(135deg,rgba(0,229,255,.18),rgba(180,255,57,.12))"><span class="k" style="color:var(--lime)"><svg class="ei"><use href="#i-scale"/></svg>ՌԱՑԻՈՆԱԼ ԳՈՏԻ</span><span class="txt" style="font-size:19px">Որոշակի կետից հետո լրացուցիչ որակը պահանջում է անհամաչափ ծախս, իսկ հավատարմության աճը դանդաղում է (Գրաֆիկ 3)</span></div>
   </div>
   <div class="scene" data-scene="kpi" data-a="up" style="height:90px;margin-top:18px"></div>
   <div class="src">Աղբյուր՝ կազմված է հեղինակի կողմից՝ [9; 28; 29] հիման վրա</div>
@@ -822,13 +878,13 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
    <h2 class="ttl" data-a="up">Փոստամատներն արդեն <em>աշխատում են</em></h2>
   </div>
   <div class="col" style="width:880px;gap:20px;position:relative;z-index:2">
-   <div class="glass wp" data-a="left"><div class="wp-h"><span class="wp-fl">🇵🇱</span><b>InPost</b><i>Լեհաստան → 9 երկիր</i></div>
+   <div class="glass wp" data-a="left"><div class="wp-h"><span class="wp-fl cc">PL</span><b>InPost</b><i>Լեհաստան → 9 երկիր</i></div>
     <div class="wp-row"><div><div class="num l" style="font-size:58px"><span class="cnt" data-to="61196">0</span></div><div class="lb2">փոստամատ (2025 վերջ)</div></div>
     <div><div class="num" style="font-size:58px"><span class="cnt" data-to="1.4" data-dec="1">0</span><small style="font-size:28px"> մլրդ</small></div><div class="lb2">ծանրոց 2025-ին</div></div></div></div>
-   <div class="glass wp" data-a="left"><div class="wp-h"><span class="wp-fl">🚚</span><b>Արդյունավետություն</b><i>InPost · ITF-OECD</i></div>
+   <div class="glass wp" data-a="left"><div class="wp-h"><span class="wp-fl"><svg class=""><use href="#i-truck"/></svg></span><b>Արդյունավետություն</b><i>InPost · ITF-OECD</i></div>
     <div class="wp-row"><div><div class="num g" style="font-size:58px">6–8×</div><div class="lb2">ավելի շատ ծանրոց մեկ առաքիչի համար, քան դռնից դուռ</div></div>
     <div><div class="num m" style="font-size:58px">−21%</div><div class="lb2">CO₂՝ ստացման կետերով առաքման դեպքում (Իտալիա)</div></div></div></div>
-   <div class="glass wp" data-a="left"><div class="wp-h"><span class="wp-fl">🇺🇸</span><b>Amazon Locker</b><i>ԱՄՆ</i></div>
+   <div class="glass wp" data-a="left"><div class="wp-h"><span class="wp-fl cc">US</span><b>Amazon Locker</b><i>ԱՄՆ</i></div>
     <div class="wp-row"><div><div class="num" style="font-size:58px">≈41 000</div><div class="lb2">պահախցային կետ ԱՄՆ-ում (գնահատական)</div></div>
     <div class="wp-note">Եզրահանգում՝ նույն տրամաբանությունը կիրառելի է Երևանում՝ փոքր մասշտաբով → <b>2.3</b></div></div></div>
   </div>
@@ -883,7 +939,7 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
      <div class="glass stat" data-a="flip" style="padding:20px"><div class="num" style="font-size:52px">~<span class="cnt" data-to="700">0</span></div><div class="lb" style="font-size:17px">աշխատող [34]</div></div>
      <div class="glass stat" data-a="flip" style="padding:20px"><div class="num g" style="font-size:52px"><span class="cnt" data-to="150">0</span>+</div><div class="lb" style="font-size:17px">ստացման կետ և փոստամատ [35]</div></div>
     </div>
-    <div class="glass" data-a="up" style="padding:20px 26px"><span class="idx">ԶԱՐԳԱՑՄԱՆ ՔԱՅԼԵՐ</span><div class="chips"><span class="chip">↗ արտահանում ՀՀ → ԱՄՆ</span><span class="chip">▣ ինքնասպասարկման փոստամատներ</span><span class="chip">🚗 Globbing Drive-Thru</span><span class="chip l">🎬 Globbing Creators · 2026 մայիս · 10 000 դրամ կրեդիտ</span></div></div>
+    <div class="glass" data-a="up" style="padding:20px 26px"><span class="idx">ԶԱՐԳԱՑՄԱՆ ՔԱՅԼԵՐ</span><div class="chips"><span class="chip">↗ արտահանում ՀՀ → ԱՄՆ</span><span class="chip">▣ ինքնասպասարկման փոստամատներ</span><span class="chip"><svg class="ei"><use href="#i-van"/></svg> Globbing Drive-Thru</span><span class="chip l"><svg class="ei"><use href="#i-star"/></svg> Globbing Creators · 2026 մայիս · 10 000 դրամ կրեդիտ</span></div></div>
    </div>
    <div class="orbit" id="orbitGlobe" data-a="zoom" style="flex:none;width:600px;height:600px">
     <svg viewBox="0 0 600 600" id="globeLinks"></svg>
@@ -919,19 +975,19 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
   </div>
   <div class="pipe" data-a="blur" style="margin:20px 0 26px"><i></i><span class="pk"></span></div>
   <div class="g6 seq" style="gap:14px">
-   <div class="glass card" data-a="flip" style="padding:20px"><span class="idx">01 · ԱՌԱՋԻՆ ՄՂՈՆ</span><h4 style="font-size:21px">Մատակարար, առցանց հարթակ</h4><p style="font-size:17px">Պատվերի ընդունում, փաթեթավորում, ուղարկում պահեստ</p><p style="font-size:16px;margin-top:10px;color:#ffb3d1">⚠ ուշացում, վնասվածք, անճիշտ հասցե</p></div>
-   <div class="glass card" data-a="flip" style="padding:20px"><span class="idx">02 · ՄԻՋԻՆ ՄՂՈՆ</span><h4 style="font-size:21px">Օդային և բազմամոդալ փոխադրում</h4><p style="font-size:17px">Խմբաքանակների միավորում, փոխադրում դեպի ՀՀ</p><p style="font-size:16px;margin-top:10px;color:#ffb3d1">⚠ չվերթերի խախտում, գների տատանում</p></div>
-   <div class="glass card" data-a="flip" style="padding:20px"><span class="idx">03 · ՄԱՔՍԱՅԻՆ</span><h4 style="font-size:21px">Մաքսային ձևակերպում</h4><p style="font-size:17px">Հայտարարագրում, վճարումների հաշվարկ, թողարկում</p><p style="font-size:16px;margin-top:10px;color:#ffb3d1">⚠ փաստաթղթային անհամապատասխանություն, հերթեր</p></div>
-   <div class="glass card" data-a="flip" style="padding:20px"><span class="idx">04 · ՊԱՀԵՍՏ</span><h4 style="font-size:21px">Կենտրոնական պահեստ, Երևան</h4><p style="font-size:17px">Ընդունում, տեսակավորում, հասցեավորում ըստ ալիքի</p><p style="font-size:16px;margin-top:10px;color:#ffb3d1">⚠ սեզոնային գերծանրաբեռնվածություն</p></div>
-   <div class="glass card" data-a="flip" style="padding:20px;border-color:rgba(180,255,57,.55)"><span class="idx" style="color:var(--lime)">05 · ՎԵՐՋԻՆ ՄՂՈՆ</span><h4 style="font-size:21px">PUDO, փոստամատներ, կուրիեր</h4><p style="font-size:17px">Տեղափոխում ստացման կետեր, կուրիերային առաքում, համալրում</p><p style="font-size:16px;margin-top:10px;color:#ffb3d1">⚠ խցանումներ, չկայացած առաքումներ</p></div>
-   <div class="glass card" data-a="flip" style="padding:20px;border-color:rgba(180,255,57,.55)"><span class="idx" style="color:var(--lime)">06 · ՎԵՐՋԻՆ ՄՂՈՆ</span><h4 style="font-size:21px">Վերջնական սպառող</h4><p style="font-size:17px">Ստացում, վճարում, հետադարձ կապ</p><p style="font-size:16px;margin-top:10px;color:#ffb3d1">⚠ ժամանակի անհամապատասխանություն ակնկալիքներին</p></div>
+   <div class="glass card" data-a="flip" style="padding:20px"><span class="idx">01 · ԱՌԱՋԻՆ ՄՂՈՆ</span><h4 style="font-size:21px">Մատակարար, առցանց հարթակ</h4><p style="font-size:17px">Պատվերի ընդունում, փաթեթավորում, ուղարկում պահեստ</p><p style="font-size:16px;margin-top:10px;color:#ffb3d1"><svg class="ei w"><use href="#i-alert"/></svg>ուշացում, վնասվածք, անճիշտ հասցե</p></div>
+   <div class="glass card" data-a="flip" style="padding:20px"><span class="idx">02 · ՄԻՋԻՆ ՄՂՈՆ</span><h4 style="font-size:21px">Օդային և բազմամոդալ փոխադրում</h4><p style="font-size:17px">Խմբաքանակների միավորում, փոխադրում դեպի ՀՀ</p><p style="font-size:16px;margin-top:10px;color:#ffb3d1"><svg class="ei w"><use href="#i-alert"/></svg>չվերթերի խախտում, գների տատանում</p></div>
+   <div class="glass card" data-a="flip" style="padding:20px"><span class="idx">03 · ՄԱՔՍԱՅԻՆ</span><h4 style="font-size:21px">Մաքսային ձևակերպում</h4><p style="font-size:17px">Հայտարարագրում, վճարումների հաշվարկ, թողարկում</p><p style="font-size:16px;margin-top:10px;color:#ffb3d1"><svg class="ei w"><use href="#i-alert"/></svg>փաստաթղթային անհամապատասխանություն, հերթեր</p></div>
+   <div class="glass card" data-a="flip" style="padding:20px"><span class="idx">04 · ՊԱՀԵՍՏ</span><h4 style="font-size:21px">Կենտրոնական պահեստ, Երևան</h4><p style="font-size:17px">Ընդունում, տեսակավորում, հասցեավորում ըստ ալիքի</p><p style="font-size:16px;margin-top:10px;color:#ffb3d1"><svg class="ei w"><use href="#i-alert"/></svg>սեզոնային գերծանրաբեռնվածություն</p></div>
+   <div class="glass card" data-a="flip" style="padding:20px;border-color:rgba(180,255,57,.55)"><span class="idx" style="color:var(--lime)">05 · ՎԵՐՋԻՆ ՄՂՈՆ</span><h4 style="font-size:21px">PUDO, փոստամատներ, կուրիեր</h4><p style="font-size:17px">Տեղափոխում ստացման կետեր, կուրիերային առաքում, համալրում</p><p style="font-size:16px;margin-top:10px;color:#ffb3d1"><svg class="ei w"><use href="#i-alert"/></svg>խցանումներ, չկայացած առաքումներ</p></div>
+   <div class="glass card" data-a="flip" style="padding:20px;border-color:rgba(180,255,57,.55)"><span class="idx" style="color:var(--lime)">06 · ՎԵՐՋԻՆ ՄՂՈՆ</span><h4 style="font-size:21px">Վերջնական սպառող</h4><p style="font-size:17px">Ստացում, վճարում, հետադարձ կապ</p><p style="font-size:16px;margin-top:10px;color:#ffb3d1"><svg class="ei w"><use href="#i-alert"/></svg>ժամանակի անհամապատասխանություն ակնկալիքներին</p></div>
   </div>
   <div class="src">Աղբյուր՝ կազմված է հեղինակի կողմից՝ ընկերության հրապարակային տվյալների [34; 35] հիման վրա</div>
  </div>
 </section>
 
 <!-- ================= NEW · PARCEL JOURNEY ================= -->
-<section class="slide" id="n_journey" data-video="0" data-bgfx="grid" data-ch="3" data-t="Ծանրոցի ճանապարհը">
+<section class="slide" id="n_journey" data-video="66" data-ch="3" data-t="Ծանրոցի ճանապարհը">
  <div class="canvas">
   <div class="hd" style="margin-bottom:20px">
    <div class="tag" data-a="left">2.1 · <b>Մեկ ծանրոցի ճանապարհը</b></div>
@@ -949,11 +1005,11 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
      <path d="M1200 200 C 1290 200 1300 90 1420 90" stroke="#FF2E88"/><path d="M1200 200 L 1420 200" stroke="#FFC24B"/><path d="M1200 200 C 1290 200 1300 310 1420 310" stroke="#B4FF39"/>
     </g>
     <g class="jr-st">
-     <g transform="translate(70,200)"><g class="jp"><circle r="44"/><text y="12">🏭</text></g></g>
-     <g transform="translate(380,200)"><g class="jp"><circle r="44"/><text y="12">✈️</text></g></g>
-     <g transform="translate(690,200)"><g class="jp"><circle r="44"/><text y="12">🛃</text></g></g>
-     <g transform="translate(1000,200)"><g class="jp"><circle r="44"/><text y="12">📦</text></g></g>
-     <g transform="translate(1200,200)" class="lm"><g class="jp"><circle r="52"/><text y="12">🏁</text></g></g>
+     <g transform="translate(70,200)"><g class="jp"><circle r="44"/><use href="#i-factory" x="-22" y="-22" width="44" height="44" class="jic"/></g></g>
+     <g transform="translate(380,200)"><g class="jp"><circle r="44"/><use href="#i-plane" x="-22" y="-22" width="44" height="44" class="jic"/></g></g>
+     <g transform="translate(690,200)"><g class="jp"><circle r="44"/><use href="#i-customs" x="-22" y="-22" width="44" height="44" class="jic"/></g></g>
+     <g transform="translate(1000,200)"><g class="jp"><circle r="44"/><use href="#i-box" x="-22" y="-22" width="44" height="44" class="jic"/></g></g>
+     <g transform="translate(1200,200)" class="lm"><g class="jp"><circle r="52"/><use href="#i-finish" x="-22" y="-22" width="44" height="44" class="jic"/></g></g>
     </g>
     <g class="jr-end">
      <g transform="translate(1460,90)"><g class="ja"><text class="jt" x="0" y="-8">Կուրիեր</text><text class="jv" x="0" y="30" fill="#FF2E88">1 176 ֏</text></g></g>
@@ -1032,7 +1088,7 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
 </section>
 
 <!-- ================= 20 · CHANNELS ================= -->
-<section class="slide" id="s20" data-video="13" data-vfx="z:1.55;ox:16%;oy:55%;b:1" data-ch="3" data-t="2.2 Առաքման ալիքներ">
+<section class="slide" id="s20" data-video="67" data-ch="3" data-t="2.2 Առաքման ալիքներ">
  <div class="canvas">
   <div class="hd" style="margin-bottom:22px">
    <div class="tag" data-a="left">2.2 · <b>Նկար 9 · Աղյուսակ 6 · Գրաֆիկ 7</b></div>
@@ -1040,7 +1096,7 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
   </div>
   <div class="glass" data-a="zoom" style="padding:20px 26px">
    <table class="tbl heat" style="font-size:21px">
-    <thead><tr><th style="width:26%">Ցուցանիշ</th><th style="text-align:center">🚚 Կուրիերային առաքում</th><th style="text-align:center">🏬 Սպասարկման կենտրոն (PUDO)</th><th style="text-align:center">▣ Փոստամատ</th></tr></thead>
+    <thead><tr><th style="width:26%">Ցուցանիշ</th><th style="text-align:center"><svg class="ei"><use href="#i-truck"/></svg> Կուրիերային առաքում</th><th style="text-align:center"><svg class="ei"><use href="#i-store"/></svg> Սպասարկման կենտրոն (PUDO)</th><th style="text-align:center">▣ Փոստամատ</th></tr></thead>
     <tbody>
      <tr data-a="left"><td>Հարմարավետություն սպառողի համար</td><td class="c lv3">Առավելագույն (դռնից դուռ)</td><td class="c lv2">Միջին (աշխատանքային ժամեր)</td><td class="c lv3">Բարձր (24/7)</td></tr>
      <tr data-a="left"><td>Մեկ առաքման ծախս (CPD)</td><td class="c lv1">Բարձր</td><td class="c lv2">Միջին</td><td class="c lv3">Ցածր</td></tr>
@@ -1093,7 +1149,7 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
 </section>
 
 <!-- ================= 23 · PROPOSAL + TABLE 9 ================= -->
-<section class="slide" id="s23" data-video="5" data-vfx="b:7;d:.85" data-ch="3" data-t="2.3.1 Առաջարկ և մոդել">
+<section class="slide" id="s23" data-video="68" data-ch="3" data-t="2.3.1 Առաջարկ և մոդել">
  <div class="canvas">
   <div class="hd" style="margin-bottom:20px">
    <div class="tag" data-a="left">2.3.1 · <b>Նկար 11 · Աղյուսակ 9</b></div>
@@ -1196,7 +1252,7 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
 </section>
 
 <!-- ================= NEW · BEFORE / AFTER ================= -->
-<section class="slide" id="n_ba" data-video="0" data-bgfx="grid" data-ch="3" data-t="Այսօր և առաջարկ">
+<section class="slide" id="n_ba" data-video="69" data-ch="3" data-t="Այսօր և առաջարկ">
  <div class="canvas">
   <div class="hd" style="margin-bottom:22px">
    <div class="tag" data-a="left">2.3.1 · <b>Աղյուսակ 10</b></div>
@@ -1213,7 +1269,7 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
 </section>
 
 <!-- ================= 26 · COST COMPARISON ================= -->
-<section class="slide" id="s26" data-video="4" data-vfx="b:4" data-ch="3" data-t="2.3.1 Ծախսերի համեմատություն">
+<section class="slide" id="s26" data-video="70" data-ch="3" data-t="2.3.1 Ծախսերի համեմատություն">
  <div class="canvas">
   <div class="hd" style="margin-bottom:20px">
    <div class="tag" data-a="left">2.3.1 · <b>Աղյուսակ 10 · Գրաֆիկ 11–12</b></div>
@@ -1270,7 +1326,7 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
 </section>
 
 <!-- ================= 28 · SENSITIVITY ================= -->
-<section class="slide" id="s28" data-video="14" data-vfx="b:3" data-ch="3" data-t="2.3.1 Զգայունության վերլուծություն">
+<section class="slide" id="s28" data-video="71" data-ch="3" data-t="2.3.1 Զգայունության վերլուծություն">
  <div class="canvas">
   <div class="hd" style="margin-bottom:20px">
    <div class="tag" data-a="left">2.3.1 · <b>Աղյուսակ 11 · Գրաֆիկ 14</b></div>
@@ -1358,7 +1414,7 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
    <div class="tag" data-a="left">2.3.2 · <b>CX և բազմաալիք մոդել</b></div>
    <h2 class="ttl" data-a="up">Վեց <em>գործնական քայլ</em> հաճախորդի համար</h2>
   </div>
-  <div class="g3" style="gap:18px">
+  <div class="row" style="gap:26px;align-items:center"><div class="g2 cx6" style="gap:16px;flex:1">
    <div class="glass card tilt" data-a="up"><span class="idx">01</span><div class="ic"><svg><use href="#i-layers"/></svg></div><h4 style="font-size:24px">Բազմաալիք (օմնիալիք) մոդել</h4><p style="font-size:19px">Միասնական ընտրության միջերես՝ ժամկետ, արժեք. <b class="hl">լռելյայն՝ փոստամատ</b></p></div>
    <div class="glass card tilt" data-a="up"><span class="idx">02</span><div class="ic"><svg><use href="#i-map"/></svg></div><h4 style="font-size:24px">PUDO ցանց մարզերում</h4><p style="font-size:19px">Գործընկեր կետեր (խանութներ, բենզալցակայաններ, դեղատներ)՝ նվազագույն ներդրմամբ</p></div>
    <div class="glass card tilt" data-a="up"><span class="idx">03</span><div class="ic"><svg><use href="#i-bell"/></svg></div><h4 style="font-size:24px">Ժամանակահատվածի հաստատում</h4><p style="font-size:19px">SMS/Viber առաքումից առաջ → <b class="hl">f՝ 15% → 11%</b>, քիչ զանգեր</p></div>
@@ -1366,12 +1422,14 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
    <div class="glass card tilt" data-a="up"><span class="idx">05</span><div class="ic"><svg><use href="#i-db"/></svg></div><h4 style="font-size:24px">Պիկային շրջանների կառավարում</h4><p style="font-size:19px">Մեծ տվյալներով կանխատեսում «Սև ուրբաթի» և Նոր տարվա համար</p></div>
    <div class="glass card tilt" data-a="up"><span class="idx">06</span><div class="ic"><svg><use href="#i-route"/></svg></div><h4 style="font-size:24px">Երթուղիների օպտիմալացում</h4><p style="font-size:19px">Փորձնական կարգով՝ մնացած ~20 000 կուրիերային առաքման համար</p></div>
   </div>
+   <div class="illus il-phone" data-illus="phone" data-a="right"></div>
+  </div>
   <div class="src">CSAT՝ յուրաքանչյուր առաքումից հետո (1–5), NPS՝ եռամսյակային հարցումով (0–10)՝ Ռայխելդի մեթոդաբանությամբ [29]</div>
  </div>
 </section>
 
 <!-- ================= 32 · KPI TARGETS ================= -->
-<section class="slide" id="s32" data-video="33" data-vfx="h:35;s:.9" data-ch="3" data-t="2.3.2 Նպատակային KPI">
+<section class="slide" id="s32" data-video="72" data-ch="3" data-t="2.3.2 Նպատակային KPI">
  <div class="canvas">
   <div class="hd" style="margin-bottom:24px">
    <div class="tag" data-a="left">2.3.2 · <b>Աղյուսակ 12 · Գրաֆիկ 16</b></div>
@@ -1396,7 +1454,7 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
    <p class="lead" data-a="up" style="font-size:23px">Սկզբում՝ քիչ ներդրում պահանջող և տվյալներ տվող քայլերը, հետո՝ կապիտալ ծախսերը. <b>ռիսկը նվազագույն է, ենթադրությունները՝ ստուգված</b>:</p>
   </div>
   <div class="glass" data-a="zoom" style="padding:26px 32px">
-   <div class="gantt" style="position:relative"><div class="gscan"><i></i><span>🚚</span></div>
+   <div class="gantt" style="position:relative"><div class="gscan"><i></i><span><svg class="ei"><use href="#i-truck"/></svg></span></div>
     <div></div><div class="h">I եռամսյակ</div><div class="h">II եռամսյակ</div><div class="h">III եռամսյակ</div><div class="h">IV եռամսյակ</div>
     <div class="t">Ժամանակահատվածի հաստատում + CSAT/NPS</div><div class="b" style="grid-column:2/3;transition-delay:.6s"></div><div></div><div></div><div></div>
     <div class="t">Փոստամատների ընդլայնում (+27)</div><div></div><div class="b" style="grid-column:3/5;transition-delay:.9s;background:linear-gradient(90deg,rgba(180,255,57,.6),rgba(0,229,255,.6))"></div><div></div>
@@ -1410,7 +1468,7 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
 </section>
 
 <!-- ================= 34 · RESULTS ================= -->
-<section class="slide full" id="s34" data-video="16" data-vfx="f;b:3;d:.8" data-ch="3" data-t="Ամփոփ արդյունքներ">
+<section class="slide full" id="s34" data-video="73" data-ch="3" data-t="Ամփոփ արդյունքներ">
  <div class="canvas" style="display:flex;flex-direction:column;justify-content:center">
   <div class="hd" style="text-align:center;margin:0 auto 46px">
    <div class="tag" data-a="blur">Ամփոփում · <b>2.3</b></div>
@@ -1429,7 +1487,7 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
 </section>
 
 <!-- ================= NEW · ONE NUMBER ================= -->
-<section class="slide center" id="n_one" data-video="0" data-bgfx="particles" data-ch="4" data-t="Մեկ թիվ">
+<section class="slide center" id="n_one" data-video="74" data-ch="4" data-t="Մեկ թիվ">
  <canvas class="pm-canvas"></canvas>
  <div class="canvas" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none">
   <div class="tag" data-a="blur" style="justify-content:center">Ամփոփում · <b>մեկ թվով</b></div>
@@ -1439,7 +1497,7 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
 </section>
 
 <!-- ================= NEW · CONTRIBUTION ================= -->
-<section class="slide" id="n_contrib" data-video="0" data-bgfx="grid" data-ch="4" data-t="Հեղինակի ներդրումը">
+<section class="slide" id="n_contrib" data-video="75" data-ch="4" data-t="Հեղինակի ներդրումը">
  <div class="canvas">
   <div class="hd" style="margin-bottom:30px">
    <div class="tag" data-a="left">Եզրակացություն · <b>Նորույթ</b></div>
@@ -1453,11 +1511,12 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
    <div class="glass card tilt" data-a="flip"><span class="idx">05 · ԿԱՌԱՎԱՐՈՒՄ</span><h4>KPI-համակարգ և ճանապարհային քարտեզ</h4><p>OTIF, FTSR, CPD, CSAT, NPS՝ ելակետից մինչև թիրախ, 4 եռամսյակ</p></div>
    <div class="glass card tilt" data-a="flip"><span class="idx">06 · ԳՈՐԾԻՔ</span><h4>Ինտերակտիվ մոդել</h4><p>Հաշվարկը կարելի է ստուգել իրական ժամանակում՝ փոխելով s, f, d և K պարամետրերը</p></div>
   </div>
+  <div class="illus il-blue" data-illus="blueprint" data-a="up"></div>
  </div>
 </section>
 
 <!-- ================= 35 · CONCLUSION ================= -->
-<section class="slide" id="s35" data-video="2" data-vfx="f;h:18" data-ch="4" data-t="Եզրակացություն">
+<section class="slide" id="s35" data-video="76" data-ch="4" data-t="Եզրակացություն">
  <div class="canvas">
   <div class="hd" style="margin-bottom:26px">
    <div class="tag" data-a="left">Եզրակացություն</div>
@@ -1473,7 +1532,7 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
 </section>
 
 <!-- ================= 36 · THANK YOU ================= -->
-<section class="slide center" id="s36" data-video="1" data-vfx="z:1.15;d:.72" data-ch="4" data-t="Շնորհակալություն">
+<section class="slide center" id="s36" data-video="77" data-ch="4" data-t="Շնորհակալություն">
  <canvas class="fluid" data-off="1"></canvas>
  <div class="canvas" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
   <div class="kind" data-a="mask">LAST MILE · GLOBBING</div>
@@ -1485,13 +1544,13 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
   </div>
   <div class="city" data-a="blur" style="margin-top:40px">ՊԱՏՐԱՍՏ ԵՄ ՊԱՏԱՍԽԱՆԵԼ ՀԱՐՑԵՐԻՆ</div>
   <a class="hrw" data-a="up" href="https://t.me/hr_workshop_am" target="_blank">Ներկայացումը մշակվել և հավաքվել է <b>H/R Workshop</b>-ում · <span>t.me/hr_workshop_am</span></a>
-  <a href="game/index.html" target="_blank" class="chip l" data-a="pop" style="margin-top:22px;font-size:22px;padding:14px 26px;text-decoration:none;pointer-events:auto">🎮 Փորձիր ինքդ՝ «Վերջին մղոնի տնօրեն» · G</a>
+  <a href="game/index.html" target="_blank" class="chip l" data-a="pop" style="margin-top:22px;font-size:22px;padding:14px 26px;text-decoration:none;pointer-events:auto"><svg class="ei"><use href="#i-game"/></svg> Փորձիր ինքդ՝ «Վերջին մղոնի տնօրեն» · G</a>
   <div class="scene bare" data-scene="skyline" data-a="up" style="height:180px;width:100%;margin-top:34px"></div>
  </div>
 </section>
 
 <!-- ================= BACKUP · Q&A ================= -->
-<section class="slide" id="n_qa" data-video="0" data-bgfx="grid" data-ch="5" data-t="Պահուստ՝ հարց-պատասխան">
+<section class="slide" id="n_qa" data-video="78" data-ch="5" data-t="Պահուստ՝ հարց-պատասխան">
  <div class="canvas">
   <div class="hd" style="margin-bottom:26px">
    <div class="tag" data-a="left">Պահուստային · <b>Q&amp;A</b></div>
@@ -1509,7 +1568,7 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
 </section>
 
 <!-- ================= BACKUP · ASSUMPTIONS ================= -->
-<section class="slide" id="n_lim" data-video="0" data-bgfx="grid" data-ch="5" data-t="Պահուստ՝ ենթադրություններ">
+<section class="slide" id="n_lim" data-video="79" data-ch="5" data-t="Պահուստ՝ ենթադրություններ">
  <div class="canvas">
   <div class="hd" style="margin-bottom:26px">
    <div class="tag" data-a="left">Պահուստային · <b>Մոդելի սահմանները</b></div>
@@ -1540,12 +1599,13 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
   <button id="bPrev" title="Նախորդ (←)"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
   <button id="bOv" title="Բոլոր սլայդները (O)"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></button>
   <button id="bMus" title="Երաժշտություն (M)"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button>
+  <button id="bSnd" title="Ձայն և ձայնային ուղեկցում (V)"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg></button>
   <button id="bFs" title="Ամբողջ էկրան (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
   <button id="bNext" title="Հաջորդ (→)"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
  </div>
 </div>
 <div id="ov"><h3>ԲՈԼՈՐ ՍԼԱՅԴՆԵՐԸ · O / ESC՝ ՓԱԿԵԼ</h3><div class="grid" id="ovGrid"></div></div>
-<div id="toast"></div><div id="help"><b>→ / Space</b>հաջորդ սլայդ<br><b>←</b>նախորդ սլայդ<br><b>Home / End</b>առաջին / վերջին<br><b>T</b>ցույց տալ տեքստը անմիջապես<br><b>M</b>երաժշտություն միացնել/անջատել<br><b>F</b>ամբողջ էկրան<br><b>O</b>բոլոր սլայդները<br><b>R</b>կրկնել ինտրո վիդեոն<br><b>H</b>այս օգնությունը<br><b>G</b>բացել խաղը<br><b>P</b>պրոյեկտորի ռեժիմ (ավելի կոնտրաստ)<br><b>X</b>shader-անցումներ միացնել/անջատել<br><b>Կլիկ</b>ընդգծել աղյուսակի տողը / գրաֆիկի սյունը</div>
+<div id="toast"></div><div id="help"><b>→ / Space</b>հաջորդ սլայդ<br><b>←</b>նախորդ սլայդ<br><b>Home / End</b>առաջին / վերջին<br><b>T</b>ցույց տալ տեքստը անմիջապես<br><b>M</b>երաժշտություն միացնել/անջատել<br><b>V</b>ձայնային ուղեկցում (դիկտոր)<br><b>S</b>ձայնի կարգավորումներ<br><b>F</b>ամբողջ էկրան<br><b>O</b>բոլոր սլայդները<br><b>R</b>կրկնել ինտրո վիդեոն<br><b>H</b>այս օգնությունը<br><b>G</b>բացել խաղը<br><b>P</b>պրոյեկտորի ռեժիմ (ավելի կոնտրաստ)<br><b>X</b>shader-անցումներ միացնել/անջատել<br><b>Կլիկ</b>ընդգծել աղյուսակի տողը / գրաֆիկի սյունը</div>
 <div id="cur"></div><div id="curDot"></div>
 <audio id="music" src="assets/audio/music-galaxy-map.mp3" loop preload="auto"></audio>
 <audio id="sfx" src="assets/audio/sfx-transition.mp3" preload="auto"></audio>
@@ -1555,7 +1615,9 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
 /* ====================== CONFIG ====================== */
 const REVEAL_DELAY = 650;       // ms: background video plays clean first, then content flies in
 const INTRO_TEXT_BEFORE_END = 1.4; // s: title appears this long before the intro video ends
-const MUSIC_VOL = 0.32, SFX_VOL = 0.28;
+const AUD=(()=>{const d={master:.9,music:.36,voice:1,fx:.8,voiceOn:true};let c={};try{c=JSON.parse(localStorage.getItem('lm-audio')||'{}')}catch(e){}
+  const o=Object.assign({},d,c);o.duck=1;o.save=()=>{try{localStorage.setItem('lm-audio',JSON.stringify({master:o.master,music:o.music,voice:o.voice,fx:o.fx,voiceOn:o.voiceOn}))}catch(e){}};
+  o.mv=()=>o.master*o.music*o.duck;o.sv=()=>o.master*o.fx*.35;o.vv=()=>o.master*o.voice;o.fxg=()=>o.master*o.fx;return window.LMA=o;})();
 const C = {cy:'#00E5FF', li:'#B4FF39', mg:'#FF2E88', go:'#FFC24B', vi:'#8B7BFF', dim:'#9DB0C9'};
 
 const $ = (s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -1633,10 +1695,10 @@ function reveal(s){
 }
 
 /* ====================== AUDIO ====================== */
-function startMusic(){if(musicStarted||!musicOn)return;musicStarted=true;music.volume=0;music.play().then(()=>fadeAudio(music,MUSIC_VOL,2500)).catch(()=>{musicStarted=false;});}
+function startMusic(){if(musicStarted||!musicOn)return;musicStarted=true;music.volume=0;music.play().then(()=>fadeAudio(music,AUD.mv(),2500)).catch(()=>{musicStarted=false;});}
 function setMusic(on){musicOn=on;$('#bMus').classList.toggle('off',!on);
   if(on){if(!introPlaying){musicStarted=false;startMusic();}}else{fadeAudio(music,0,500,()=>music.pause());musicStarted=false;}}
-function playSfx(){if(!musicOn)return;try{sfx.currentTime=0;sfx.volume=SFX_VOL;sfx.play().catch(()=>{});}catch(e){}}
+function playSfx(){if(!musicOn)return;try{sfx.currentTime=0;sfx.volume=Math.min(1,AUD.sv());sfx.play().catch(()=>{});}catch(e){}}
 
 /* ====================== INTRO (slide 1, own sound) ====================== */
 const v0=slides[0]._v;
@@ -1650,7 +1712,7 @@ function startIntro(){
   clearTimeout(revealTimer);introRevealed=false;introPlaying=true;slides[0].classList.remove('revealed');
   body.classList.add('intro');
   fadeAudio(music,0,400,()=>{music.pause();musicStarted=false;});
-  ensureSrc(0,true);v0.loop=false;v0.muted=false;v0.volume=1;v0.currentTime=0;
+  ensureSrc(0,true);v0.loop=false;v0.muted=false;v0.volume=Math.min(1,AUD.master);v0.currentTime=0;
   v0.play().catch(()=>{v0.muted=true;v0.play().catch(()=>{});});
 }
 function revealIntro(){
@@ -1695,11 +1757,10 @@ const next=()=>{if(cur===0&&introPlaying&&!introRevealed){revealIntro();return;}
 const prevS=()=>goTo(cur-1);
 
 /* ====================== BOOT ====================== */
-const bootLines=['> init render core · 1920×1080',`> mount ${N} scenes · 3D · WebGL`,'> link economic model (2)–(13)','> calibrate KPI matrix · OTIF FTSR CPD NPS','> globbing.am · last-mile module ready'];
-bootLines.forEach((l,i)=>{const d=document.createElement('div');d.textContent=l;d.style.animationDelay=(0.4+i*0.45)+'s';$('#bootLog').appendChild(d);});
+(()=>{const g=$('#bootTicks');let h='';for(let i=0;i<72;i++){const a=i/72*Math.PI*2,r1=262,r2=i%6?270:278;h+=`<line class="tk" x1="${300+Math.sin(a)*r1}" y1="${300-Math.cos(a)*r1}" x2="${300+Math.sin(a)*r2}" y2="${300-Math.cos(a)*r2}"/>`;}g.innerHTML=h;})();
 let bootP=0,bootReady=false;
 ensureSrc(0,true);v0.load();
-function setBoot(p){bootP=Math.max(bootP,p);$('#bootPct').textContent=Math.round(bootP);if(bootP>=100&&!bootReady){bootReady=true;$('#startBtn').classList.add('ready');}}
+function setBoot(p){bootP=Math.max(bootP,p);$('#bootPct').textContent=Math.round(bootP);$('#bootRing').style.strokeDashoffset=1546*(1-bootP/100);const tk=$$('#bootTicks .tk'),on=Math.round(bootP/100*tk.length);tk.forEach((t,i)=>t.classList.toggle('on',i<on));if(bootP>=100&&!bootReady){bootReady=true;$('#startBtn').classList.add('ready');}}
 const fake=setInterval(()=>setBoot(Math.min(bootP+Math.random()*7,92)),180);
 v0.addEventListener('progress',()=>{try{if(v0.duration&&v0.buffered.length)setBoot(v0.buffered.end(v0.buffered.length-1)/v0.duration*100);}catch(e){}});
 v0.addEventListener('canplaythrough',()=>{clearInterval(fake);setBoot(100);},{once:true});
@@ -2014,21 +2075,21 @@ world(){const W=1680,H=360;let s=DEFS;
   air.forEach(([n,x,y],i)=>{const cx=(x+hub[0])/2,cy=Math.min(y,hub[1])-130-(Math.abs(x-hub[0])>600?60:0);const p=`M${x} ${y} Q${cx} ${cy} ${hub[0]} ${hub[1]}`;
     s+=`<path d="${p}" fill="none" stroke="#00E5FF" stroke-opacity=".5" stroke-width="1.6" class="sc-dash"/>`;
     s+=mover(`<g transform="scale(.8)">${PLANE()}</g>`,p,R(5.2,7),-i*1.3);
-    s+=`<circle cx="${x}" cy="${y}" r="5" fill="#00E5FF" class="sc-pulse"/>`+tlabel(x,y-14,'✈ '+n,'#dff6ff','middle',15,700);});
+    s+=`<circle cx="${x}" cy="${y}" r="5" fill="#00E5FF" class="sc-pulse"/>`+tlabel(x,y-14,n,'#dff6ff','middle',15,700);});
   land.forEach(([n,x,y],i)=>{const p=`M${x} ${y} Q${(x+hub[0])/2+60} ${(y+hub[1])/2} ${hub[0]} ${hub[1]}`;
     s+=`<path d="${p}" fill="none" stroke="#B4FF39" stroke-opacity=".7" stroke-width="2.4" stroke-dasharray="14 8"/>`;
     s+=mover(`<rect x="-14" y="-6" width="28" height="12" rx="6" fill="#B4FF39" filter="url(#glw)"/><circle cx="12" cy="0" r="2.5" fill="#fff"/>`,p,4.5,-i*2);
     s+=`<circle cx="${x}" cy="${y}" r="5" fill="#B4FF39" class="sc-pulse"/>`+tlabel(x+(i?40:0),y+(i?-12:-12),'▬ '+n,'#efffd0','middle',15,700);});
   s+=`<circle cx="${hub[0]}" cy="${hub[1]}" r="60" fill="url(#hubg)" opacity=".5"/><circle cx="${hub[0]}" cy="${hub[1]}" r="18" fill="none" stroke="#B4FF39" stroke-width="2" class="sc-ring"/><circle cx="${hub[0]}" cy="${hub[1]}" r="18" fill="none" stroke="#00E5FF" stroke-width="2" class="sc-ring" style="animation-delay:-1.2s"/><circle cx="${hub[0]}" cy="${hub[1]}" r="11" fill="#fff" filter="url(#glw)"/>`;
   s+=tlabel(hub[0],hub[1]+44,'ԵՐԵՎԱՆ · «ԶՎԱՐԹՆՈՑ»','#ffffff','middle',19,800)+tlabel(hub[0],hub[1]+66,'ԵԱՏՄ մաքսային ձևակերպում','#FFC24B','middle',14,600);
-  s+=label(24,336,'✈ օդային + կոնսոլիդացիա','#00E5FF','start',13)+label(300,336,'▬ ցամաքային / բազմամոդալ','#B4FF39','start',13);
+  s+=label(24,336,'— օդային + կոնսոլիդացիա','#00E5FF','start',13)+label(300,336,'▬ ցամաքային / բազմամոդալ','#B4FF39','start',13);
   return [W,H,s];},
 
 journey(el){const W=1680,H=200;const xs=[201,627,1053,1479];let s=DEFS;
   s+=`<path d="M${xs[0]} 150 H${xs[3]}" stroke="rgba(0,229,255,.25)" stroke-width="4" stroke-linecap="round"/><path d="M${xs[0]} 150 H${xs[3]}" stroke="url(#cost)" stroke-width="4" stroke-linecap="round" pathLength="1" class="sc-draw" filter="url(#glw)"/>`;
   xs.forEach((x,i)=>{s+=`<circle cx="${x}" cy="150" r="22" fill="none" stroke="${['#00E5FF','#00E5FF','#B4FF39','#FFC24B'][i]}" class="sc-ring" style="animation-delay:${i*2}s"/><circle cx="${x}" cy="150" r="12" fill="#06101e" stroke="#00E5FF" stroke-width="3"/><circle cx="${x}" cy="150" r="5" fill="#fff"/>`;});
   s+=mover(`<g filter="url(#glw)"><rect x="-13" y="-13" width="26" height="26" rx="5" fill="#FFC24B"/><path d="M-13 -4 H13 M0 -13 V13" stroke="#06101e" stroke-width="2"/></g>`,`M${xs[0]} 150 H${xs[3]}`,8,0,{rot:false,fade:false,kp:'0;0;.3333;.3333;.6667;.6667;1;1',kt:'0;.12;.25;.37;.5;.62;.75;1'});
-  const B=[['📦 Ժամկետ՝ 2 օր · արժեք՝ ցուցադրված','',0],['🚚 Առաքիչը ճանապարհին է · 14:20','',2],['✓ Հանձնված է · անվնաս','l',4],['★★★★★ Գնահատեք առաքումը','l',6]];
+  const B=[['Ժամկետ՝ 2 օր · արժեք՝ ցուցադրված','',0],['Առաքիչը ճանապարհին է · 14:20','',2],['✓ Հանձնված է · անվնաս','l',4],['★★★★★ Գնահատեք առաքումը','l',6]];
   B.forEach(([t,c,d],i)=>{const b=document.createElement('div');b.className='bub sq '+c;b.textContent=t;b.style.left=(xs[i]/W*100)+'%';b.style.top='38px';b.style.setProperty('--cyc','8s');b.style.setProperty('--bd',(d+.6)+'s');el.appendChild(b);});
   return [W,H,s];},
 
@@ -2047,7 +2108,7 @@ jam(el){const W=1680,H=210;let s=DEFS;
   // door + retry
   s+=`<g transform="translate(1440,40)"><rect x="0" y="0" width="200" height="110" fill="#081426" stroke="rgba(0,229,255,.3)"/><rect x="82" y="38" width="38" height="72" rx="3" fill="#0d2440" stroke="#FF2E88" stroke-width="2"/><circle cx="112" cy="76" r="3" fill="#FFC24B"/><rect x="20" y="20" width="40" height="30" fill="#00E5FF" opacity=".15"/><rect x="140" y="20" width="40" height="30" fill="#00E5FF" opacity=".08"/></g>`;
   s+=`<g transform="translate(1340,170)"><path d="M-22 0 A22 22 0 1 1 0 22" fill="none" stroke="#FF2E88" stroke-width="3" class="sc-spin"/><path d="M-6 16 L0 22 L-8 27" fill="none" stroke="#FF2E88" stroke-width="3"/></g>`;
-  [['⏱ +10 րոպե խցանում','m',32,2],['✕ Ստացողը բացակա է','m',85.5,3.4],['↻ կրկնակի փորձ · ծախս ×2','m',79.7,5]].forEach(([t,c,l,d])=>{const b=document.createElement('div');b.className='bub '+c;b.textContent=t;b.style.left=l+'%';b.style.top=(d===2?'22px':d===3.4?'4px':'62px');b.style.setProperty('--cyc','7s');b.style.setProperty('--bd',d+'s');el.appendChild(b);});
+  [['+10 րոպե խցանում','m',32,2],['✕ Ստացողը բացակա է','m',85.5,3.4],['↻ կրկնակի փորձ · ծախս ×2','m',79.7,5]].forEach(([t,c,l,d])=>{const b=document.createElement('div');b.className='bub '+c;b.textContent=t;b.style.left=l+'%';b.style.top=(d===2?'22px':d===3.4?'4px':'62px');b.style.setProperty('--cyc','7s');b.style.setProperty('--bd',d+'s');el.appendChild(b);});
   return [W,H,s];},
 
 locker(el){const W=760,H=400;let s=DEFS+stars(18,W,120);
@@ -2124,7 +2185,7 @@ kpi(){const W=1680,H=90;let s=DEFS;
   s+=`<circle cx="1520" cy="45" r="6" fill="#FF2E88" class="sc-blink"/>`+label(1536,51,'LIVE KPI','#ffffff','start',15);
   return [W,H,s];},
 channels(){const W=1680,H=132;let s=DEFS;
-  const L=[[28,'🚚 Կուրիեր','#FF2E88','1 176 դրամ'],[70,'🏬 PUDO','#FFC24B','480 դրամ'],[112,'▣ Փոստամատ','#B4FF39','353 դրամ']];
+  const L=[[28,'Կուրիեր','#FF2E88','1 176 դրամ'],[70,'PUDO','#FFC24B','480 դրամ'],[112,'▣ Փոստամատ','#B4FF39','353 դրամ']];
   L.forEach(([y,n,c,v])=>{s+=`<line x1="260" y1="${y}" x2="1440" y2="${y}" stroke="${c}" stroke-opacity=".25" stroke-width="2" stroke-dasharray="10 10"/>`+tlabel(30,y+6,n,'#ffffff','start',17,700)+label(1650,y+6,v,c,'end',17);});
   s+=ICON(1440,28,'#i-store',26,'#FF2E88')+ICON(1440,70,'#i-store',26,'#FFC24B')+ICON(1440,112,'#i-locker',26,'#B4FF39');
   // courier: one parcel, goes, fails, returns, goes again
@@ -2176,8 +2237,8 @@ syncScenes(-1);
 /* ambient dust */
 (function(){const cv=document.createElement('canvas');cv.id='dust';document.body.appendChild(cv);const x=cv.getContext('2d');let W,H;const rs=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight;};rs();addEventListener('resize',rs);
   const P=Array.from({length:70},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.6+.4,v:Math.random()*.35+.08,a:Math.random()*.35+.1,c:Math.random()<.7?'0,229,255':'180,255,57',ph:Math.random()*6}));
-  (function f(t){x.clearRect(0,0,W,H);if(body.classList.contains('started')&&!body.classList.contains('intro')){P.forEach(p=>{p.y-=p.v;p.x+=Math.sin(t/2000+p.ph)*.15;if(p.y<-5){p.y=H+5;p.x=Math.random()*W;}
-    x.fillStyle=`rgba(${p.c},${(p.a*(.6+.4*Math.sin(t/700+p.ph))).toFixed(3)})`;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();});}requestAnimationFrame(f);})(0);})();
+  let lt=0;(function f(t){requestAnimationFrame(f);if(t-lt<32||document.body.classList.contains('lite'))return;lt=t;x.clearRect(0,0,W,H);if(body.classList.contains('started')&&!body.classList.contains('intro')){P.forEach(p=>{p.y-=p.v;p.x+=Math.sin(t/2000+p.ph)*.15;if(p.y<-5){p.y=H+5;p.x=Math.random()*W;}
+    x.fillStyle=`rgba(${p.c},${(p.a*(.6+.4*Math.sin(t/700+p.ph))).toFixed(3)})`;x.beginPath();x.arc(p.x,p.y,p.r*1,0,7);x.fill();p.y-=p.v;});}})(0);})();
 
 
 /* tech cursor trail + click pulse */
@@ -2185,10 +2246,10 @@ syncScenes(-1);
   const rs=()=>{W=cv.width=innerWidth*devicePixelRatio;H=cv.height=innerHeight*devicePixelRatio;};rs();addEventListener('resize',rs);
   const pts=[];addEventListener('mousemove',e=>{pts.push({x:e.clientX*devicePixelRatio,y:e.clientY*devicePixelRatio,t:performance.now()});});
   addEventListener('mousedown',e=>{['','b'].forEach(c=>{const d=document.createElement('div');d.className='clickfx '+c;d.style.left=e.clientX+'px';d.style.top=e.clientY+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),800);});});
-  (function f(){const now=performance.now();while(pts.length&&now-pts[0].t>260)pts.shift();x.clearRect(0,0,W,H);
+  let dirty=false;(function f(){requestAnimationFrame(f);const now=performance.now();while(pts.length&&now-pts[0].t>260)pts.shift();if(!pts.length){if(dirty){x.clearRect(0,0,W,H);dirty=false;}return;}dirty=true;x.clearRect(0,0,W,H);
     for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],k=1-(now-b.t)/260;x.strokeStyle=`rgba(${Math.round(180*(1-k))},${Math.round(229+26*(1-k))},${Math.round(255*k+57*(1-k))},${(k*.75).toFixed(3)})`;
       x.lineWidth=(1+k*4)*devicePixelRatio;x.lineCap='round';x.shadowColor='#00E5FF';x.shadowBlur=10*k;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();}
-    requestAnimationFrame(f);})();})();
+    })();})();
 
 /* per-slide hooks */
 const hooks={};
@@ -2199,10 +2260,13 @@ document.fonts&&document.fonts.ready.then(()=>{});
 })();
 </script>
 <script src="assets/js/city-data.js"></script>
+<script src="assets/js/terrain-data.js"></script>
 <script src="assets/js/earth-data.js"></script>
 <script src="assets/js/lm3d.js"></script>
 <script src="assets/js/webgl-fluid.js"></script>
 <script src="assets/js/poster-thumbs.js"></script>
 <script src="assets/js/lm-extra.js"></script>
+<script src="assets/js/lm-illus.js"></script>
+<script src="assets/js/lm-audio.js"></script>
 </body>
 </html>

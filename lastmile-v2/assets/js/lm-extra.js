@@ -28,13 +28,13 @@ on('lm:slide',({el})=>{if(el.id!=='n_map')$$('#n_map .mp-it .bar i').forEach(b=>
   function rnd(seed){return()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};}
   function city(after){const r=rnd(7);const W=1100,H=690;let g=`<svg class="ba-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice">`;
     for(let x=40;x<W;x+=78)for(let y=40;y<H;y+=78){const w=50+r()*14,h=50+r()*14;g+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="rgba(255,255,255,${.035+r()*.04})"/>`;}
-    const hub=[W*.5,H*.52];g+=`<circle cx="${hub[0]}" cy="${hub[1]}" r="26" fill="rgba(0,229,255,.25)" stroke="#00E5FF" stroke-width="3"/><text x="${hub[0]}" y="${hub[1]+9}" font-size="26" text-anchor="middle">📦</text>`;
+    const hub=[W*.5,H*.52];g+=`<circle cx="${hub[0]}" cy="${hub[1]}" r="26" fill="rgba(0,229,255,.25)" stroke="#00E5FF" stroke-width="3"/><use href="#i-box" x="${hub[0]-15}" y="${hub[1]-15}" width="30" height="30" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>`;
     const vans=after?14:20, lock=after?67:40;const pts=[];
     for(let i=0;i<lock;i++){const a=r()*6.283,d=120+r()*300;pts.push([hub[0]+Math.cos(a)*d*1.55,hub[1]+Math.sin(a)*d*.95]);}
     for(let i=0;i<vans;i++){const a=r()*6.283,d=90+r()*320;const x=hub[0]+Math.cos(a)*d*1.6,y=hub[1]+Math.sin(a)*d*.95;
       g+=`<path d="M${hub[0]} ${hub[1]} Q ${(hub[0]+x)/2+(r()-.5)*160} ${(hub[1]+y)/2+(r()-.5)*120} ${x} ${y}" fill="none" stroke="${after?'rgba(255,46,136,.45)':'rgba(255,46,136,.85)'}" stroke-width="${after?2:3}" stroke-dasharray="8 8"><animate attributeName="stroke-dashoffset" from="64" to="0" dur="${1.2+r()}s" repeatCount="indefinite"/></path>`;
-      g+=`<text x="${x}" y="${y+8}" font-size="24" text-anchor="middle">🚐</text>`;
-      if(!after&&i%3===0)g+=`<text x="${x+18}" y="${y-14}" font-size="20">✕</text>`;}
+      g+=`<use href="#i-van" x="${x-13}" y="${y-13}" width="26" height="26" fill="none" stroke="${after?'#B4FF39':'#FFC24B'}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`;
+      if(!after&&i%3===0)g+=`<use href="#i-x" x="${x+12}" y="${y-26}" width="16" height="16" fill="none" stroke="#FF2E88" stroke-width="3" stroke-linecap="round"/>`;}
     pts.forEach(([x,y],i)=>{g+=`<rect x="${x-9}" y="${y-9}" width="18" height="18" rx="4" fill="${after?'#B4FF39':'#FFC24B'}" opacity="${after?.95:.75}"${after?` style="filter:drop-shadow(0 0 8px #B4FF39)"`:''}/>`;});
     return g+'</svg>';}
   const A={t:'ԱՅՍՕՐ',c:'28 000',p:'40 000',l:'12 000',n:'40',cpd:'704,76',C:'56,38'},B={t:'ԱՌԱՋԱՐԿ',c:'20 160',p:'40 000',l:'19 840',n:'67',cpd:'632,77',C:'50,62'};
@@ -96,7 +96,7 @@ document.addEventListener('click',e=>{
 /* ---------- sound design (WebAudio, no files) ---------- */
 (function(){let ac;const ok=()=>{const b=$('#bMus');return !(b&&b.classList.contains('off'));};
   const ctx=()=>{if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(ac&&ac.state==='suspended')ac.resume();return ac;};
-  function tone(f,dur,type='sine',vol=.05,glide=0,delay=0){const a=ctx();if(!a||!ok())return;const t=a.currentTime+delay;const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);
+  function tone(f,dur,type='sine',vol=.05,glide=0,delay=0){const a=ctx();vol*=(window.LMA?LMA.fxg():1);if(vol<=0)return;if(!a||!ok())return;const t=a.currentTime+delay;const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);
     if(glide)o.frequency.exponentialRampToValueAtTime(glide,t+dur);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(a.destination);o.start(t);o.stop(t+dur+.02);}
   const S={tick:()=>tone(1800,.05,'square',.018),ding:()=>{tone(1318,.9,'sine',.05);tone(1975,1.1,'sine',.03,0,.07);tone(2637,1.2,'triangle',.015,0,.12);},
     rise:()=>tone(220,.5,'sine',.035,880),count:(n)=>{for(let i=0;i<n;i++)tone(2200+i*40,.035,'square',.01,0,i*.06);}};
@@ -221,3 +221,14 @@ document.addEventListener('click',e=>{
 (function(){try{if(localStorage.getItem('lm-nofx')==='1')document.body.classList.add('no-fx');}catch(e){}
   document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;if(e.code!=='KeyX')return;const off=document.body.classList.toggle('no-fx');try{localStorage.setItem('lm-nofx',off?'1':'0');}catch(_){}
     const t=document.getElementById('toast');if(t){t.textContent=off?'Անցումներ՝ պարզ':'Անցումներ՝ shader';t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),1400);}});})();
+
+/* ---------- performance governor: turns on lite mode when frames are slow ---------- */
+(function(){let last=performance.now(),acc=0,n=0,bad=0;const forced=(()=>{try{return localStorage.getItem('lm-lite');}catch(e){return null;}})();
+  if(forced==='1')document.body.classList.add('lite');if(forced)return;
+  (function f(now){const dt=now-last;last=now;if(!document.hidden&&dt<200){acc+=dt;n++;}
+    if(n>=90){const avg=acc/n;acc=0;n=0;if(avg>21)bad++;else bad=Math.max(0,bad-1);
+      if(bad>=2&&!document.body.classList.contains('lite')){document.body.classList.add('lite');console.info('[LM] lite mode on, avg frame',avg.toFixed(1));}}
+    requestAnimationFrame(f);})(last);
+  document.addEventListener('keydown',e=>{if(e.code!=='KeyL'||e.target.closest&&e.target.closest('input,textarea'))return;const on=document.body.classList.toggle('lite');try{localStorage.setItem('lm-lite',on?'1':'0');}catch(_){}
+    const t=document.getElementById('toast');if(t){t.textContent=on?'Թեթև ռեժիմ՝ միացված':'Թեթև ռեժիմ՝ անջատված';t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),1400);}});
+})();

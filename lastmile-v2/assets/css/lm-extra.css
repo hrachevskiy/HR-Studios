@@ -191,3 +191,53 @@ body.proj .site-qr{background:#000}
 .ba-svg{overflow:hidden}
 .ba-side{position:relative;z-index:2;background:rgba(3,8,14,.55);backdrop-filter:blur(6px);padding:72px 40px 40px 44px!important}
 .ba-big .num{font-size:60px!important}
+/* ===== lite mode (auto on slow GPUs): same look, no live backdrop blur ===== */
+body.lite .glass{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:linear-gradient(160deg,rgba(10,22,40,.86),rgba(5,12,24,.9))!important}
+body.lite .scene{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body.lite .ctrls button,body.lite .ba-side{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body.lite #dust{display:none}
+/* ===== icon system (replaces emoji) ===== */
+svg.ei{width:1.05em;height:1.05em;vertical-align:-.17em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-right:.25em;filter:drop-shadow(0 0 6px rgba(0,229,255,.35))}
+svg.ei.w{color:var(--gold,#FFC24B)}
+.chip svg.ei{color:var(--cyan)}.chip.l svg.ei{color:var(--lime)}
+th svg.ei{color:var(--cyan)}
+.vq-ic{font-size:0;width:74px;height:74px;border-radius:20px;display:grid;place-items:center;position:relative;filter:none;
+  background:radial-gradient(circle at 30% 25%,rgba(0,229,255,.35),rgba(0,229,255,.06) 60%),rgba(4,12,22,.6);border:1px solid rgba(0,229,255,.45);box-shadow:0 0 30px rgba(0,229,255,.25),inset 0 0 18px rgba(0,229,255,.15)}
+.vq-ic::after{content:"";position:absolute;inset:-6px;border-radius:24px;border:1px solid rgba(180,255,57,.5);opacity:0;animation:vqPulse 2.6s ease-out infinite}
+.vq:nth-child(2) .vq-ic::after{animation-delay:.6s}.vq:nth-child(3) .vq-ic::after{animation-delay:1.2s}.vq:nth-child(4) .vq-ic::after{animation-delay:1.8s}
+@keyframes vqPulse{0%{opacity:.9;transform:scale(.9)}100%{opacity:0;transform:scale(1.25)}}
+.vq-ic svg{width:40px;height:40px;fill:none;stroke:#e9fbff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 8px rgba(0,229,255,.8))}
+.slide.revealed .vq-ic svg{animation:vqDraw 1.4s var(--ease) both}
+@keyframes vqDraw{from{stroke-dasharray:90;stroke-dashoffset:90}to{stroke-dasharray:90;stroke-dashoffset:0}}
+.wp-fl{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(0,229,255,.12);border:1px solid rgba(0,229,255,.4)}
+.wp-fl svg{width:26px;height:26px;fill:none;stroke:var(--cyan);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wp-fl.cc{font:800 16px var(--mono);color:#fff;letter-spacing:.06em;background:linear-gradient(135deg,rgba(255,46,136,.3),rgba(0,229,255,.2))}
+.jp .jic{fill:none;stroke:#eafcff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+/* ===== illustrations ===== */
+.illus svg{width:100%;height:100%;display:block;overflow:visible}
+.hd{position:relative}
+.il-ecom{position:absolute;right:-20px;top:-30px;width:680px;height:295px;pointer-events:none}
+.il-voice{position:absolute;right:0;top:92px;width:600px;height:130px;pointer-events:none}
+.il-pipe{height:150px;margin-top:14px}
+.il-phone{width:380px;height:640px;flex:0 0 380px}
+.il-blue{height:170px;margin-top:24px}
+.cx6 .card{padding:18px 22px!important}.cx6 .card .ic{width:46px;height:46px;margin-bottom:8px}.cx6 .card .ic svg{width:26px;height:26px}
+.cx6 .card h4{font-size:22px!important}.cx6 .card p{font-size:17px!important}
+/* richer existing scenes: light sweep + inner glow */
+.scene:not(.bare)::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(105deg,transparent 35%,rgba(0,229,255,.10) 48%,rgba(180,255,57,.08) 52%,transparent 65%);background-size:250% 100%;background-position:120% 0;opacity:0}
+.slide.revealed .scene:not(.bare)::after{animation:scSweep 7s 1.2s ease-in-out infinite}
+@keyframes scSweep{0%{background-position:120% 0;opacity:0}10%{opacity:1}45%{background-position:-20% 0;opacity:1}55%,100%{background-position:-20% 0;opacity:0}}
+
+body.lite .scene svg{filter:none}
+
+/* download coursework button (slide 1) */
+#s0 .dl-doc{display:inline-flex;align-items:center;gap:18px;margin-top:30px;padding:12px 34px 12px 12px;border-radius:999px;text-decoration:none;
+ border:1px solid rgba(0,229,255,.4);background:linear-gradient(135deg,rgba(0,229,255,.12),rgba(180,255,57,.06));color:#eaf9ff;text-align:left;
+ box-shadow:0 0 30px rgba(0,229,255,.18),inset 0 0 18px rgba(0,229,255,.08);transition:transform .25s,box-shadow .3s,background .3s;pointer-events:auto;position:relative;z-index:5}
+#s0 .dl-doc:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 0 50px rgba(0,229,255,.45);background:linear-gradient(135deg,rgba(0,229,255,.22),rgba(180,255,57,.12))}
+#s0 .dl-doc i{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--lime));box-shadow:0 0 22px rgba(0,229,255,.6)}
+#s0 .dl-doc i svg{width:22px;height:22px;stroke:#03121c;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;animation:dlBob 1.8s ease-in-out infinite}
+@keyframes dlBob{50%{transform:translateY(2px)}}
+#s0 .dl-doc span{font:700 23px var(--arm);letter-spacing:.02em}
+#s0 .dl-doc small{display:block;margin-top:4px;font:500 15px var(--mono);letter-spacing:.14em;color:var(--lime);opacity:.85}
