@@ -109,7 +109,7 @@ document.addEventListener('click',e=>{
 /* ---------- 3D city scenes (map + chapter fly-through) ---------- */
 (function(){if(!window.LM3D||!window.LM_CITY)return;const S=new Map();
   function get(host){if(S.has(host))return S.get(host);let sc;try{sc=new LM3D.CityScene(host,host.dataset.city);}catch(e){console.warn('3D off',e);S.set(host,null);return null;}
-    if(host.dataset.city==='map'){const lay=document.createElement('div');lay.style.cssText='position:absolute;inset:0;pointer-events:none;z-index:2';host.appendChild(lay);sc.addLabels(lay);}
+    {const lay=document.createElement('div');lay.style.cssText='position:absolute;inset:0;pointer-events:none;z-index:2';host.appendChild(lay);if(host.dataset.city==='map'&&host.closest('#n_map'))sc.addLabels(lay);else sc.addBeamLabels(lay);}
     S.set(host,sc);return sc;}
   document.addEventListener('lm:slide',e=>{const el=e.detail.el;S.forEach((sc,h)=>{if(sc&&!el.contains(h))sc.stop();});
     el.querySelectorAll('.city-host').forEach(h=>{const sc=get(h);sc&&sc.start();});});
@@ -128,7 +128,7 @@ document.addEventListener('click',e=>{
   function cine(sl){cineT.forEach(clearTimeout);cineT=[];const L=[...sl.querySelectorAll('.cine-l')],C=[...sl.querySelectorAll('.cine-cap')],F=sl.querySelector('.cine-flash');
     L.forEach(l=>l.classList.remove('on'));C.forEach(c=>c.classList.remove('on'));
     const v=sl.querySelector('.cine-vid');const ch=sl.querySelector('.city-host');const dh=sl.querySelector('.door-host');
-    if(!city){try{city=new LM3D.CityScene(ch,'dive');}catch(e){}}if(!door){try{door=new LM3D.DoorScene(dh);door.load();}catch(e){console.warn(e)}}
+    if(!city){try{city=new LM3D.CityScene(ch,'dive');const lay=document.createElement('div');lay.style.cssText='position:absolute;inset:0;pointer-events:none;z-index:2';ch.appendChild(lay);city.addBeamLabels(lay);}catch(e){}}if(!door){try{door=new LM3D.DoorScene(dh);door.load();}catch(e){console.warn(e)}}
     if(v){try{v.currentTime=0;v.playbackRate=1;const pr=v.play();pr&&pr.catch(()=>{});}catch(e){}}L[0].classList.add('on');
     const at=(ms,f)=>cineT.push(setTimeout(f,ms));
     at(700,()=>C[0].classList.add('on'));

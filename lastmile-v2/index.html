@@ -540,6 +540,7 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
  </div>
 </div>
 
+<div id="promoModal" aria-hidden="true"><div class="pm-box"><button class="pm-x" type="button" aria-label="Փակել">✕</button><video id="promoVid" controls playsinline preload="none" poster="assets/poster/promo.jpg"><source src="assets/video/promo.mp4" type="video/mp4"></video></div></div>
 <main id="deck">
 
 <!-- ================= 0 · TITLE (intro video with sound) ================= -->
@@ -559,6 +560,10 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
    <i><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 19h14"/></svg></i>
    <span>Ներբեռնել կուրսային աշխատանքը<small>PDF · 61 էջ · 3,3 ՄԲ</small></span>
   </a>
+  <button class="dl-doc promo-btn" data-a="up" type="button" id="promoBtn">
+   <i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i>
+   <span>Դիտել պրոմո-հոլովակը<small>ՄՈՒԼՏՖԻԼՄ · 3:19</small></span>
+  </button>
  </div>
 </section>
 
@@ -1429,7 +1434,7 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
 </section>
 
 <!-- ================= 32 · KPI TARGETS ================= -->
-<section class="slide" id="s32" data-video="72" data-ch="3" data-t="2.3.2 Նպատակային KPI">
+<section class="slide" id="s32" data-video="64" data-ch="3" data-t="2.3.2 Նպատակային KPI">
  <div class="canvas">
   <div class="hd" style="margin-bottom:24px">
    <div class="tag" data-a="left">2.3.2 · <b>Աղյուսակ 12 · Գրաֆիկ 16</b></div>
@@ -2268,5 +2273,10 @@ document.fonts&&document.fonts.ready.then(()=>{});
 <script src="assets/js/lm-extra.js"></script>
 <script src="assets/js/lm-illus.js"></script>
 <script src="assets/js/lm-audio.js"></script>
+<script>(function(){const m=document.getElementById("promoModal"),v=document.getElementById("promoVid"),b=document.getElementById("promoBtn");if(!m||!b)return;let mu=false;
+function open(){m.classList.add("on");m.setAttribute("aria-hidden","false");const mus=document.getElementById("music");mu=mus&&!mus.paused;if(mu)mus.pause();document.dispatchEvent(new CustomEvent("lm:promo",{detail:true}));v.currentTime=0;v.volume=Math.min(1,(window.LMA?LMA.master:1));v.play().catch(()=>{});}
+function close(){v.pause();m.classList.remove("on");m.setAttribute("aria-hidden","true");const mus=document.getElementById("music");if(mu&&mus)mus.play().catch(()=>{});}
+b.addEventListener("click",e=>{e.stopPropagation();open();});m.addEventListener("click",e=>{if(e.target===m||e.target.classList.contains("pm-x"))close();});
+addEventListener("keydown",e=>{if(!m.classList.contains("on"))return;e.stopImmediatePropagation();if(e.key==="Escape")close();if(e.key===" "){e.preventDefault();v.paused?v.play():v.pause();}},true);})();</script>
 </body>
 </html>

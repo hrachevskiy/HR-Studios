@@ -26,6 +26,7 @@
   vo.addEventListener('error',()=>{ok[curN]=false;speaking=false;ui();setDuck(1,500);});
   vo.addEventListener('ended',()=>{speaking=false;ui();setDuck(1,1200);});
 
+  document.addEventListener('lm:promo',()=>stopVoice());
   document.addEventListener('lm:slide',e=>{const n=e.detail.n;curN=n;stopVoice(true);
     if(n>0)playVoice(n,850);});
   document.addEventListener('lm:reveal',e=>{const el=e.detail.el;if(el&&el.id==='s0'&&curN<=0){curN=0;playVoice(0,900);}});
