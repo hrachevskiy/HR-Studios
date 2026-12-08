@@ -562,7 +562,7 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
   </a>
   <button class="dl-doc promo-btn" data-a="up" type="button" id="promoBtn">
    <i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i>
-   <span>Դիտել պրոմո-հոլովակը<small>ՄՈՒԼՏՖԻԼՄ · 3:19</small></span>
+   <span>Դիտել պրոմո-հոլովակը<small>ՄՈՒԼՏՖԻԼՄ · 3:41</small></span>
   </button>
  </div>
 </section>
@@ -1603,7 +1603,7 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
  <div class="ctrls">
   <button id="bPrev" title="Նախորդ (←)"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
   <button id="bOv" title="Բոլոր սլայդները (O)"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></button>
-  <button id="bMus" title="Երաժշտություն (M)"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button>
+  <button id="bMus" class="off" title="Երաժշտություն (M)"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button>
   <button id="bSnd" title="Ձայն և ձայնային ուղեկցում (V)"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg></button>
   <button id="bFs" title="Ամբողջ էկրան (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
   <button id="bNext" title="Հաջորդ (→)"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -1620,15 +1620,15 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
 /* ====================== CONFIG ====================== */
 const REVEAL_DELAY = 650;       // ms: background video plays clean first, then content flies in
 const INTRO_TEXT_BEFORE_END = 1.4; // s: title appears this long before the intro video ends
-const AUD=(()=>{const d={master:.9,music:.36,voice:1,fx:.8,voiceOn:true};let c={};try{c=JSON.parse(localStorage.getItem('lm-audio')||'{}')}catch(e){}
-  const o=Object.assign({},d,c);o.duck=1;o.save=()=>{try{localStorage.setItem('lm-audio',JSON.stringify({master:o.master,music:o.music,voice:o.voice,fx:o.fx,voiceOn:o.voiceOn}))}catch(e){}};
+const AUD=(()=>{const d={master:.9,music:.36,voice:1,fx:0,voiceOn:false};let c={};try{c=JSON.parse(localStorage.getItem('lm-audio2')||'{}')}catch(e){}
+  const o=Object.assign({},d,c);o.duck=1;o.save=()=>{try{localStorage.setItem('lm-audio2',JSON.stringify({master:o.master,music:o.music,voice:o.voice,fx:o.fx,voiceOn:o.voiceOn}))}catch(e){}};
   o.mv=()=>o.master*o.music*o.duck;o.sv=()=>o.master*o.fx*.35;o.vv=()=>o.master*o.voice;o.fxg=()=>o.master*o.fx;return window.LMA=o;})();
 const C = {cy:'#00E5FF', li:'#B4FF39', mg:'#FF2E88', go:'#FFC24B', vi:'#8B7BFF', dim:'#9DB0C9'};
 
 const $ = (s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const body=document.body, deck=$('#deck'), slides=$$('.slide'), N=slides.length;
 const music=$('#music'), sfx=$('#sfx');
-let cur=-1, started=false, musicOn=true, musicStarted=false, introRevealed=false, introPlaying=false;
+let cur=-1, started=false, musicOn=false, musicStarted=false, introRevealed=false, introPlaying=false;
 let revealTimer=null, navLock=0, t0=0;
 const startHash=parseInt(location.hash.slice(1),10);
 const chapters=['Տիտղոսաթերթ','Ներածություն','Գլուխ 1','Գլուխ 2','Եզրակացություն','Պահուստային'];

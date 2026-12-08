@@ -78,7 +78,7 @@ body.lite #sndPanel{backdrop-filter:none}`;
   function paint(){P.querySelectorAll('input[type=range]').forEach(r=>{const k=r.dataset.k,v=Math.round(A[k]*100);r.value=v;r.style.setProperty('--p',v+'%');r.nextElementSibling.textContent=v;});
     P.querySelector('.tg').classList.toggle('on',!!A.voiceOn);}
   function ui(){btn&&btn.classList.toggle('speak',speaking);}
-  P.addEventListener('input',e=>{const r=e.target;if(!r.dataset.k)return;A[r.dataset.k]=r.value/100;A.save();paint();
+  P.addEventListener('input',e=>{const r=e.target;if(!r.dataset.k)return;A[r.dataset.k]=r.value/100;A.save();paint();if(r.dataset.k==='music'&&typeof musicOn!=='undefined'&&!musicOn&&A.music>0&&typeof setMusic==='function')setMusic(true);
     applyMusic();if(!vo.paused)vo.volume=Math.min(1,A.vv());});
   P.querySelector('.tg').addEventListener('click',()=>{setVoice(!A.voiceOn);});
   P.addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.a;if(a==='replay'){A.voiceOn||setVoice(true);ok[curN]=undefined;playVoice(Math.max(0,curN),0);}if(a==='stop')stopVoice();});
