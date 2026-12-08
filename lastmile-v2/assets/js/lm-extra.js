@@ -108,6 +108,7 @@ document.addEventListener('click',e=>{
 
 /* ---------- 3D city scenes (map + chapter fly-through) ---------- */
 (function(){if(!window.LM3D||!window.LM_CITY)return;const S=new Map();
+  {const warm=()=>{if(window.__noWarm)return;try{const t=performance.now();LM3D.warmCity&&LM3D.warmCity();window.__warmMs=performance.now()-t;}catch(e){console.warn(e)}};if('requestIdleCallback' in window)requestIdleCallback(warm,{timeout:2000});else setTimeout(warm,1200);}
   function get(host){if(S.has(host))return S.get(host);let sc;try{sc=new LM3D.CityScene(host,host.dataset.city);}catch(e){console.warn('3D off',e);S.set(host,null);return null;}
     {const lay=document.createElement('div');lay.style.cssText='position:absolute;inset:0;pointer-events:none;z-index:2';host.appendChild(lay);if(host.dataset.city==='map'&&host.closest('#n_map'))sc.addLabels(lay);else sc.addBeamLabels(lay);}
     S.set(host,sc);return sc;}
