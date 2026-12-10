@@ -2,7 +2,7 @@
    (next / back / voice / blackout) that also shows the current slide title and timer.
    Peer-to-peer over WebRTC (PeerJS public broker); needs internet in the room. */
 (function(){
-  const REMOTE_BASE=window.LM_REMOTE_BASE||'https://hrachevskiy.github.io/hr-studios/lastmile-v2/';
+  const REMOTE_BASE=window.LM_REMOTE_BASE||'https://hrachevskiy.github.io/HR-Studios/lastmile-v2/';
   let peer=null,conns=[],box=null;
   const load=src=>new Promise((r,j)=>{if(document.querySelector(`script[src="${src}"]`))return r();const s=document.createElement('script');s.src=src;s.onload=r;s.onerror=j;document.head.appendChild(s);});
   const key=k=>{document.dispatchEvent(new KeyboardEvent('keydown',{key:k,bubbles:true}));window.dispatchEvent(new KeyboardEvent('keydown',{key:k,bubbles:true}));};
