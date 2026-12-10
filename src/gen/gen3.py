@@ -166,7 +166,7 @@ def build_lesson(i, L):
         stx = "".join(f'<div><b data-count="{a}">{a}</b><span>{E(b)}</span></div>' for a, b in hw["stats"])
         rs = "".join(f'<div class="rr"><span>{E(a)}</span><b>{E(b)}</b></div>' for a, b in hw["result"])
         hwh = f'''<div class="hwg"><div class="glass hwc rv"><span class="kick">Առաջադրանք</span><p class="big">{E(hw["task"])}</p><div class="hst">{stx}</div>
-<div class="ctas"><a class="btn pri" href="{hw["deck"]}">{I("play", 16)}Բացել լուծումը</a><a class="btn" href="{hw["file"]}" download>{I("table", 16)}Excel լուծումը</a>{f'<a class="btn" href="{hw["tpl"]}" download>{I("dl", 16)}Դատարկ ձևանմուշ</a>' if hw.get("tpl") else ""}</div></div>
+<div class="ctas"><a class="btn pri" href="{hw["deck"]}">{I("play", 16)}Բացել լուծումը</a><a class="btn" href="{hw["file"]}" download>{I("table", 16)}Excel լուծումը</a>{f'<a class="btn" href="{hw["tpl"]}" download>{I("dl", 16)}Դատարկ ձևանմուշ</a>' if hw.get("tpl") else ""}{f'<a class="btn" href="{hw["tool"]}">🧮 Հաշվիչ՝ լրացրու քո թվերը</a>' if hw.get("tool") else ""}</div></div>
 <div class="glass hwr rv"><span class="kick">Գլխավոր արդյունքները</span>{rs}</div></div>'''
     else:
         hwh = f'<div class="glass empty rv">{I("book", 28)}<div><b>Այս դասը տեսական է</b><p>Տնային աշխատանք չկա. կարդացեք բացատրությունը, ստուգեք ձեզ թեստով և օգտագործեք հաշվիչը։</p></div></div>'
@@ -184,7 +184,7 @@ def build_lesson(i, L):
     quiz = extras.quiz_html(n).replace('<div class="kick rv">Ստուգիր քեզ</div><h2 class="rv">Թեստ և քարտեր</h2>', sec_head("Ստուգիր քեզ", "Թեստ և քարտեր"))
     body = f'''{header('lessons')}<main style="--acc:{acc}" data-lesson-page>
 <section class="lhero"><div class="wrap lhg"><div><a class="back rv" href="index.html#lessons">{I("arrowl", 15)}Բոլոր դասերը</a><span class="lnum rv">ԴԱՍ {n:02d}</span><h1 class="tl">{words(L["t"])}</h1><p class="lead fu">{E(L["idea"])}</p>
-<div class="ctas fu">{f'<a class="btn pri mag" href="{hw["deck"]}">{I("play", 16)}Դիտել լուծումը</a>' if hw else f'<a class="btn pri mag" href="#simple">{I("book", 16)}Սկսել կարդալ</a>'}<a class="btn mag" href="#files">{I("dl", 16)}Ֆայլեր</a></div>
+<div class="ctas fu">{f'<a class="btn pri mag" href="{hw["deck"]}">{I("play", 16)}Դիտել լուծումը</a>' if hw else f'<a class="btn pri mag" href="#simple">{I("book", 16)}Սկսել կարդալ</a>'}<a class="btn mag" href="#files">{I("dl", 16)}Ֆայլեր</a>{f'<a class="btn mag" href="{hw["tool"]}">🧮 Իմ թվերով հաշվիչ</a>' if hw and hw.get("tool") else ""}</div>
 <div class="facts fu">{"".join(f"<span>{a}{E(b)}</span>" for a, b in facts)}</div></div><div class="lvis fu" data-par><div class="glass lcov"><img src="{COVER(n)}" alt=""></div><span class="bign">{n:02d}</span></div></div></section>
 <nav class="lnav"><div class="wrap"><div class="lnin">{sn}</div></div></nav>
 <section class="sec" id="simple"><div class="wrap">{sec_head("Դասը պարզ լեզվով", "Ի՞նչ ենք սովորում")}

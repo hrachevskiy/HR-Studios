@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="hy"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Թեմա 12 · Հաշվիչ համակուրսեցիների համար · H/R Studios</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050908'/%3E%3Ctext x='32' y='41' font-family='Arial' font-weight='800' font-size='22' fill='%23fff' text-anchor='middle'%3EH/R%3C/text%3E%3Cpath d='M40 10 24 54' stroke='%233dff8f' stroke-width='3'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'"></script>
+<style>
+:root{--bg:#050908;--bg2:#0b1411;--card:#0f1b17;--line:#1e3029;--tx:#e8f2ec;--mu:#8aa398;--g:#3dff8f;--g2:#16c172;--y:#ffd34d;--r:#ff6b6b;--b:#6cb6ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,rgba(61,255,143,.08),transparent),var(--bg);color:var(--tx);font:400 15px/1.55 'Noto Sans Armenian',system-ui,sans-serif}
+a{color:var(--g)}
+header{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;padding:10px 20px;background:rgba(5,9,8,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .logo{font-weight:800;letter-spacing:.02em}header .logo b{color:var(--g)}
+header .sp{flex:1}.hb{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--tx);font:600 13.5px inherit;cursor:pointer;text-decoration:none;font-family:inherit}
+.hb:hover{border-color:var(--g)}.hb.pri{background:var(--g);color:#04130b;border-color:var(--g)}
+.wrap{max-width:1240px;margin:0 auto;padding:26px 18px 90px}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.1;margin:.2em 0}h1 em{font-style:normal;color:var(--g)}
+.sub{color:var(--mu);max-width:820px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 18px}
+.tab{padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--mu);font:600 14px inherit;cursor:pointer;font-family:inherit}
+.tab.on{color:#04130b;background:var(--g);border-color:var(--g)}
+.tab small{display:block;font-weight:500;font-size:11px;opacity:.8}
+.pane{display:none}.pane.on{display:block;animation:fi .35s}@keyframes fi{from{opacity:0;transform:translateY(8px)}}
+.cols{display:grid;grid-template-columns:minmax(330px,.9fr) 1.3fr;gap:18px;align-items:start}
+@media(max-width:940px){.cols{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.card h3{margin:0 0 10px;font-size:16px;display:flex;align-items:center;gap:8px}
+.card h3 .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;background:rgba(61,255,143,.14);color:var(--g);font:700 12px 'JetBrains Mono'}
+.inp{width:100%;border-collapse:collapse}.inp td{padding:3px 4px;vertical-align:middle}.inp td:first-child{font-size:13px;color:#cfe0d7;padding-right:8px}
+.inp th{font:600 11px 'JetBrains Mono';color:var(--mu);text-align:right;padding:2px 4px}
+.inp input{width:100%;min-width:90px;background:#07100d;border:1px solid var(--line);border-radius:8px;color:var(--b);font:600 14px 'JetBrains Mono';padding:7px 9px;text-align:right}
+.inp input:focus{outline:none;border-color:var(--g);box-shadow:0 0 0 3px rgba(61,255,143,.15)}
+.inp input.yr{color:var(--y);text-align:center}
+.inp tr.grp td{padding-top:10px;font-weight:700;color:var(--g);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.hint{font-size:12px;color:var(--mu);margin-top:8px}
+.out{width:100%;border-collapse:collapse;font-size:14px}.out th{font:600 11px 'JetBrains Mono';letter-spacing:.06em;color:var(--mu);text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);text-transform:uppercase}
+.out td{padding:7px 8px;border-bottom:1px solid rgba(30,48,41,.6)}.out td.v{text-align:right;font:700 13.5px 'JetBrains Mono'}
+.ok{color:var(--g)}.bad{color:var(--r)}.mid{color:var(--y)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:#0a1512;border:1px solid var(--line);border-radius:12px;padding:10px 12px}.kpi span{font-size:12px;color:var(--mu)}.kpi b{display:block;font:800 22px 'JetBrains Mono';margin-top:2px}
+.concl{margin-top:14px;border-left:3px solid var(--g);background:rgba(61,255,143,.06);border-radius:0 12px 12px 0;padding:10px 14px}.concl p{margin:.35em 0}
+.concl h4{margin:.2em 0;color:var(--g);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.copy{float:right;font-size:12px;padding:4px 10px}
+.cat{display:inline-block;min-width:24px;text-align:center;border-radius:6px;font:700 12px 'JetBrains Mono';padding:2px 6px}.c1{background:rgba(61,255,143,.18);color:var(--g)}.c2{background:rgba(255,211,77,.18);color:var(--y)}.c3{background:rgba(255,107,107,.18);color:var(--r)}
+.warn{display:none;margin:8px 0;padding:8px 12px;border-radius:10px;background:rgba(255,107,107,.12);color:#ffc2c2;font-size:13px}.warn.on{display:block}
+.okb{background:rgba(61,255,143,.1);color:#bff5d6}
+.steps{counter-reset:s;display:grid;gap:10px}.step{position:relative;padding:12px 14px 12px 52px;background:#0a1512;border:1px solid var(--line);border-radius:12px}
+.step:before{counter-increment:s;content:counter(s);position:absolute;left:12px;top:12px;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--g);color:#04130b;font:800 14px 'JetBrains Mono'}
+.step b{color:#fff}
+.guide{margin-top:34px}.guide h2{font-size:26px;margin:0 0 6px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:10px 0;padding:0 16px}
+summary{cursor:pointer;padding:14px 0;font-weight:700;font-size:15px;list-style:none}summary::-webkit-details-marker{display:none}summary:before{content:'＋ ';color:var(--g)}details[open] summary:before{content:'− '}
+details .in{padding:0 0 14px;color:#d3e3da}
+.fx{font:600 13px 'JetBrains Mono';background:rgba(108,182,255,.1);color:var(--b);padding:1px 6px;border-radius:5px}
+.map{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0}.map td,.map th{border:1px solid var(--line);padding:6px 8px;text-align:left}.map th{background:#0a1512;color:var(--mu);font-weight:600}
+.bar{height:10px;border-radius:6px;background:#0a1512;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--g2),var(--g));transition:width .4s}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--g);color:#04130b;font-weight:700;padding:10px 18px;border-radius:12px;transition:.3s;z-index:50}.toast.on{transform:translateX(-50%)}
+.who{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.who input{background:#07100d;border:1px solid var(--line);border-radius:10px;color:var(--tx);padding:9px 12px;font:500 14px inherit;font-family:inherit;min-width:240px}
+@media print{header,.tabs,.guide,.hb,.who,.copy{display:none!important}body{background:#fff;color:#000}.pane{display:block!important;page-break-after:always}.card,.kpi,.concl{background:#fff!important;border-color:#bbb!important;color:#000}.inp input{color:#000;border:none;background:#fff}.cols{grid-template-columns:1fr 1.3fr}.out td,.concl p{color:#000}#printHead{display:block!important}}
+#printHead{display:none;margin-bottom:10px}
+</style></head><body>
+<header><a class="logo" href="../index.html" style="color:inherit;text-decoration:none">H<b>/</b>R Studios</a><span style="color:var(--mu);font-size:13px">· Թեմա 12 · Հաշվիչ</span><span class="sp"></span>
+<button class="hb" onclick="go('guide')">📖 Ուղեցույց</button><button class="hb" onclick="resetAll()">↺ Դասախոսի տարբերակ</button><button class="hb" onclick="window.print()">🖨 Տպել / PDF</button><button class="hb pri" onclick="exportXlsx()">⬇ Excel</button></header>
+<div class="wrap">
+<div id="printHead"><b>Թեմա 12 · Տնային աշխատանք</b> · <span id="phName"></span></div>
+<div style="color:var(--g);font:700 12px 'JetBrains Mono';letter-spacing:.2em">ԴԱՍ 11 · ԹԵՄԱ 12 · ՀԱՄԱԿՈՒՐՍԵՑԻՆԵՐԻ ՀԱՄԱՐ</div>
+<h1>Լրացրու <em>քո թվերը</em>՝ ստացիր պատրաստի լուծումը</h1>
+<p class="sub">Բոլոր 4 տնայինները մեկ տեղում․ մարժաներ ու ROE/ROA, իրացվելիություն, ֆինանսական կայունություն, վարկունակություն (K1–K6, S, կարգ) և շահույթի ու ROA/ROE-ի գործոնային վերլուծություն։ Դաշտերում արդեն դասախոսի տարբերակն է․ փոխիր քո տվյալներով, և ամեն ինչ կհաշվարկվի ակնթարթորեն, եզրակացություններն էլ կգրվեն ինքնաբերաբար։ Թվերը պահվում են քո բրաուզերում։</p>
+<div class="who"><input id="stName" placeholder="Անուն Ազգանուն, խումբ (Excel-ի համար)" oninput="save()"><a class="hb" href="../hw/dasi-11/index.html">👀 Լուծված օրինակ</a><a class="hb" href="../lesson-11.html">📚 Դաս 11</a></div>
+<div class="tabs" id="tabs"></div>
+<div id="panes"></div>
+<section class="guide" id="guide">
+<h2>📖 Մանրամասն ուղեցույց</h2>
+<p class="sub">Կարդա մեկ անգամ, և 10 րոպեում կլրացնես բոլոր տնայինները։</p>
+<div class="steps" style="margin:14px 0 18px">
+<div class="step"><b>Բացիր դասախոսի Excel-ը</b> (կամ քո տարբերակի ֆայլը) և գտիր ելակետային թվերը․ դրանք սովորաբար «Հաշվեկշիռ» աղյուսակում են և «Ֆինանսական արդյունքներ» տողերում։</div>
+<div class="step"><b>Ընտրիր ներդիրը</b> վերևում (Խնդիր 2, Իրացվելիություն, Կայունություն, Վարկունակություն, Շահութաբերություն) և լրացրու ձախ կողմի կապույտ դաշտերը։ Տարիները (դեղին) նույնպես կարող ես փոխել։</div>
+<div class="step"><b>Ստուգիր կանաչ/կարմիր նշանը</b>․ եթե գրված է «Ակտիվ ≠ Պասիվ», ուրեմն թիվը սխալ ես մուտքագրել։ Ակտիվների և պասիվների հանրագումարները պետք է հավասար լինեն։</div>
+<div class="step"><b>Արտագրիր արդյունքները</b> դասախոսի ձևանմուշի դեղին/դատարկ բջիջներում կամ սեղմիր «⬇ Excel»՝ բոլոր հաշվարկներով և եզրակացություններով պատրաստի ֆայլ ներբեռնելու համար։</div>
+<div class="step"><b>Եզրակացությունները</b> գրվում են ինքնաբերաբար ըստ քո թվերի։ Սեղմիր «Պատճենել», տեղադրիր Excel-ի «Եզրակացություն» դաշտում և մի փոքր խմբագրիր քո բառերով։</div>
+</div>
+<details><summary>Որտեղից վերցնել թվերը (համապատասխանության աղյուսակ)</summary><div class="in">
+<table class="map"><tr><th>Հաշվիչի դաշտ</th><th>Դասախոսի ֆայլում</th><th>Կրճատում</th></tr>
+<tr><td>Ոչ ընթացիկ ակտիվներ</td><td>Ակտիվ, տող 1</td><td>ՈԸԱ (Ա4)</td></tr>
+<tr><td>Պաշարներ</td><td>Ընթացիկ ակտիվներ → պաշարներ</td><td>Ա3</td></tr>
+<tr><td>Դեբիտորական պարտքեր</td><td>Ընթացիկ ակտիվներ → ԴՊ</td><td>ԴՊ, Ա2</td></tr>
+<tr><td>Ընթացիկ ֆին. ներդրումներ</td><td>Ընթացիկ ակտիվներ → ԸՖՆ / ԿՖՆ</td><td>ԿՖՆ</td></tr>
+<tr><td>Դրամական միջոցներ</td><td>Ընթացիկ ակտիվներ → ԴՄ</td><td>ԴՄ</td></tr>
+<tr><td>Սեփական կապիտալ</td><td>Պասիվ, տող 3</td><td>ՍԿ (Պ4)</td></tr>
+<tr><td>Ոչ ընթացիկ պարտավորություններ</td><td>Պասիվ, տող 4</td><td>ՈԸՊ (Պ3)</td></tr>
+<tr><td>Կրեդիտորական պարտքեր</td><td>Ընթացիկ պարտավորություններ → ԿՊ</td><td>Պ1</td></tr>
+<tr><td>Կարճաժամկետ վարկ</td><td>Ընթացիկ պարտավորություններ → վարկ</td><td>Պ2</td></tr>
+<tr><td>ԻՀ, ԻՇ, ՀՇ</td><td>Վարկունակության թերթի ներքևի տողերը</td><td>հասույթ, իրացման շահույթ, համախառն շահույթ</td></tr></table>
+Ընթացիկ ակտիվների (ԸԱ) և ընթացիկ պարտավորությունների (ԸՊ) հանրագումարները հաշվիչը հաշվում է ինքը․ դրանք մուտքագրելու կարիք չկա։</div></details>
+<details><summary>Խնդիր 2 · մարժաներ, ROE, ROA</summary><div class="in">
+<p>Շղթան՝ <span class="fx">Հասույթ − COGS = Համախառն շահույթ</span> → <span class="fx">− գործառնական − SG&A − R&D = Գործառնական շահույթ</span> → <span class="fx">− տոկոսներ − հարկեր = Զուտ շահույթ</span>։</p>
+<p>Մարժա = շահույթ ÷ հասույթ (տոկոսով)։ <span class="fx">ROE = ԶՇ ÷ ՍԿ</span>, <span class="fx">ROA = ԶՇ ÷ Ակտիվներ</span>։ Դյուպոն՝ <span class="fx">ROE = Զուտ մարժա × (Հասույթ ÷ Ակտիվներ) × (Ակտիվներ ÷ ՍԿ)</span>։</p>
+<p>Եթե հաշվարկված զուտ շահույթը չի համընկնում խնդրում տրվածի հետ, հաշվիչը ցույց կտա նախազգուշացում․ ստուգիր ծախսերը։ Ուղենիշներ (ոչ խիստ նորմա)՝ համախառն ≥30%, գործառնական ≥10%, զուտ ≥5%, ROE ≥10%, ROA ≥5%։</p></div></details>
+<details><summary>Իրացվելիություն · Ա1–Ա4, Պ1–Պ4</summary><div class="in">
+<p>Ակտիվները խմբավորվում են ըստ իրացման արագության՝ <b>Ա1</b> = ԴՄ + ԿՖՆ, <b>Ա2</b> = ԴՊ, <b>Ա3</b> = պաշարներ, <b>Ա4</b> = ՈԸԱ։ Պասիվները՝ ըստ մարման հրատապության՝ <b>Պ1</b> = ԿՊ, <b>Պ2</b> = կարճաժամկետ վարկ, <b>Պ3</b> = ՈԸՊ, <b>Պ4</b> = ՍԿ։</p>
+<p>Հաշվեկշիռը <b>բացարձակ իրացվելի</b> է, եթե միաժամանակ Ա1≥Պ1, Ա2≥Պ2, Ա3≥Պ3, Ա4≤Պ4։ Ընթացիկ իրացվելիություն՝ <span class="fx">(Ա1+Ա2)−(Պ1+Պ2)</span>, հեռանկարային՝ <span class="fx">Ա3−Պ3</span>։</p>
+<p>Գործակիցներ՝ ԳԲԻ = (ԴՄ+ԿՖՆ)÷ԸՊ (≥0.2), ԳԱԻ = (ԴՄ+ԿՖՆ+ԴՊ)÷ԸՊ (≥1), ԳԸԻ = ԸԱ÷ԸՊ (≥2)։</p></div></details>
+<details><summary>Ֆինանսական կայունություն · ΔԳ(1–3) և 7 գործակից</summary><div class="in">
+<p>Սեփական շրջանառու միջոցներ՝ <span class="fx">ՍՇՄ = ՍԿ + ՈԸՊ − ՈԸԱ</span>։</p>
+<p><span class="fx">ΔԳ(1) = ՍՇՄ + ԿՊ − Պաշարներ</span>, <span class="fx">ΔԳ(2) = ՍՇՄ + ԸՊ − Պաշարներ</span>, <span class="fx">ΔԳ(3) = ՍՇՄ + ԸՊ + ՈԸՊ − Պաշարներ</span> (ձևանմուշի սխեմայով)։ Քանի՞ ΔԳ է ≥ 0՝ 3 → բացարձակ կայունություն, 2 → կայուն, 1 → անկայուն, 0 → ճգնաժամային։</p>
+<p>Գործակիցներ՝ Գսըա = ՍՇՄ÷ԸԱ (≥0.1), Գպա = ՍՇՄ÷Պաշարներ (≥0.7), անկախություն = ՍԿ÷Հաշվեկշիռ (≥0.5), կախվածություն = (ՈԸՊ+ԸՊ)÷Հաշվեկշիռ (≤0.5), ռիսկ = (ՈԸՊ+ԸՊ)÷ՍԿ (≤1), շարժունակություն = (ԸԱ−ԸՊ)÷ՍԿ (≥0.5)։</p></div></details>
+<details><summary>Վարկունակություն · K1–K6, S, կարգ (ամենաշատ սխալվող մասը)</summary><div class="in">
+<p>1) Հաշվիր 6 գործակիցը։ 2) Յուրաքանչյուրին տուր <b>կատեգորիա</b> 1, 2 կամ 3 ըստ դասախոսի աղյուսակի (ոչ առևտրային ընկերության համար K4-ի սահմանները 0.4 և 0.25 են, առևտրայինի համար՝ 0.25 և 0.15. նշիր «Առևտրային» վանդակը, եթե պետք է)։</p>
+<p>3) <span class="fx">S = 0.05·k1 + 0.10·k2 + 0.40·k3 + 0.20·k4 + 0.15·k5 + 0.10·k6</span>, որտեղ k-ն <b>կատեգորիայի համարն է</b>, ոչ թե գործակցի արժեքը։</p>
+<p>4) Կարգ՝ 1-ին, եթե S ≤ 1.25 <b>և</b> K5 ≥ 0.1 · 2-րդ, եթե 1.25 &lt; S ≤ 2.35 <b>և</b> K5 &gt; 0 · 3-րդ, եթե S &gt; 2.35։ ⚠ Հաճախ մոռանում են K5-ի պայմանը․ օրինակ՝ S = 1.15, բայց K5 = 0.077 → ընկերությունը 2-րդ կարգ է, ոչ թե 1-ին։ Հաշվիչն այդ դեպքում ցույց է տալիս դեղին նշում։</p></div></details>
+<details><summary>Տնային 3 և 4 · գործոնային վերլուծություն (շղթայական տեղադրում)</summary><div class="in">
+<p>Մոդել՝ <span class="fx">Շ = ԸԱ × ՇՐՋԸԱ × ՇԲԹԻՐ</span>, որտեղ ՇԲԹԻՐ = Շ÷ԻՀ, ՇՐՋԸԱ = ԻՀ÷ԸԱ։</p>
+<p><span class="fx">ΔՇ(ԸԱ) = ΔԸԱ × ՇԲԹԻՐ₀ × ՇՐՋԸԱ₀</span>, <span class="fx">ΔՇ(ՇԲԹԻՐ) = ԸԱ₁ × ΔՇԲԹԻՐ × ՇՐՋԸԱ₀</span>, <span class="fx">ΔՇ(ՇՐՋԸԱ) = ԸԱ₁ × ՇԲԹԻՐ₁ × ΔՇՐՋԸԱ</span>։ Գումարը պետք է հավասար լինի ΔՇ-ին (հաշվիչը ստուգում է)։</p>
+<p>ROA = ՇԲԹԻՐ × ՇՐՋԱԿ (ԻՀ÷Ա), ROE = ՇԲԹԻՐ × ՇՐՋԱԿ × ԿՖԿ (Ա÷ՍԿ)։ Տնային 3-ում պետք են միայն 1–5 տողերը, Տնային 4-ում՝ 1–14-ը։ Ուշադրություն՝ Տնային 4-ի ֆայլում տարիները գրված են 2020/2021, իսկ թվերը նույնն են։</p></div></details>
+<details><summary>Հաճախ տրվող հարցեր</summary><div class="in">
+<p><b>Թվերս կկորե՞ն, եթե փակեմ էջը։</b> Ոչ, դրանք պահվում են այս բրաուզերում։ «↺ Դասախոսի տարբերակ» կոճակը վերադարձնում է սկզբնական թվերը։</p>
+<p><b>Ինչպե՞ս մուտքագրել մեծ թվեր։</b> Առանց բացատների կամ ստորակետների․ 3300000։ Տասնորդականների համար օգտագործիր կետ։</p>
+<p><b>Excel-ը բացվում է առանց ձևաչափման։</b> Ներբեռնված ֆայլը պարունակում է արժեքներ և եզրակացություններ բոլոր թերթերում․ դասախոսին հանձնելու համար արտագրիր դրանք նրա ձևանմուշում կամ օգտվիր <a href="../files/Tema12_Shahutaberutyun_Varkunakutyun_Hrachya_Aslanyan.xlsx">մեր լուծման Excel-ից</a>՝ փոխելով կապույտ բջիջները (այնտեղ ամեն ինչ բանաձևերով է)։</p>
+<p><b>Կարո՞ղ եմ արտագրել եզրակացությունները բառացի։</b> Ավելի լավ է մի փոքր վերաձևակերպել․ տարբեր ուսանողների նույն տեքստերը աչքի են ընկնում։</p></div></details>
+</section>
+</div>
+<div class="toast" id="toast"></div>
+<script src="engine.js"></script>
+<script>
+const T=T12,nf=T.nf,pc=T.pc,sg=T.sg,KEY='hr_t12_v1';
+let S=load();
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.m&&s.prof)return s;}catch(e){}return T.clone(T.DEF);}
+function save(){try{S._name=document.getElementById('stName').value;localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1800);}
+function resetAll(){const nm=S._name;S=T.clone(T.DEF);S._name=nm;save();build();toast('Վերադարձվեց դասախոսի տարբերակը');}
+function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+const TABS=[['m','Խնդիր 2','Մարժաներ · ROE · ROA'],['liq','Տնային 2 · 1','Իրացվելիություն'],['stab','Տնային 2 · 2','Ֆին. կայունություն'],['cred','Տնային 2 · 3','Վարկունակություն'],['prof','Տնային 3–4','Գործոնային վերլուծություն']];
+let cur='m';
+const BAL=[['ԱԿՏԻՎ'],['noa','Ոչ ընթացիկ ակտիվներ (ՈԸԱ)'],['inv','Պաշարներ'],['rec','Դեբիտորական պարտքեր (ԴՊ)'],['cfi','Ընթացիկ ֆին. ներդրումներ (ԿՖՆ)'],['cash','Դրամական միջոցներ (ԴՄ)'],['ՊԱՍԻՎ'],['eq','Սեփական կապիտալ (ՍԿ)'],['ltl','Ոչ ընթացիկ պարտավորություններ (ՈԸՊ)'],['pay','Կրեդիտորական պարտքեր (ԿՊ)'],['loan','Կարճաժամկետ վարկ']];
+const FIELDS={m:[['ՖԻՆԱՆՍԱԿԱՆ ԱՐԴՅՈՒՆՔՆԵՐ'],['rev','Հասույթ'],['cogs','Վաճառված ապրանքների արժեք (COGS)'],['opex','Գործառնական ծախսեր'],['sga','Վաճառքի, ընդհ. և վարչական ծախսեր'],['rnd','R&D ծախսեր'],['int','Տոկոսային ծախսեր'],['tax','Հարկեր'],['ՀԱՇՎԵԿՇԻՌ'],['assets','Ընդհանուր ակտիվներ'],['equity','Սեփական կապիտալ'],['given','Զուտ եկամուտ (տրված, ստուգման համար)']],
+ liq:BAL,stab:BAL,cred:[...BAL,['ՖԻՆԱՆՍԱԿԱՆ ԱՐԴՅՈՒՆՔՆԵՐ'],['rev','Իրացումից հասույթ (ԻՀ)'],['sp','Իրացումից շահույթ (ԻՇ)'],['gp','Համախառն շահույթ (ՀՇ)']],
+ prof:[['ԵԼԱԿԵՏԱՅԻՆ ՏՎՅԱԼՆԵՐ'],['rev','Իրացումից հասույթ (ԻՀ)'],['a','Ակտիվներ (Ա)'],['ca','Ընթացիկ ակտիվների միջին արժեք (ԸԱ)'],['e','Սեփական կապիտալ (ՍԿ)'],['p','Շահույթ (Շ)']]};
+if(S.m.given==null)S.m.given=150000;
+function inputs(k){const two=k!=='m',d=S[k];let h='<table class="inp">';
+ if(two)h+=`<tr><td></td><th><input class="yr" data-k="${k}" data-f="y0" value="${d.y0}"></th><th><input class="yr" data-k="${k}" data-f="y1" value="${d.y1}"></th></tr>`;
+ FIELDS[k].forEach(f=>{if(f.length===1){h+=`<tr class="grp"><td colspan="3">${f[0]}</td></tr>`;return;}
+  h+=`<tr><td>${f[1]}</td>`+(two?[0,1].map(i=>`<td><input inputmode="decimal" data-k="${k}" data-f="${f[0]}" data-i="${i}" value="${d[f[0]][i]}"></td>`).join(''):`<td><input inputmode="decimal" data-k="${k}" data-f="${f[0]}" value="${d[f[0]]}"></td>`)+'</tr>';});
+ h+='</table>';if(k==='cred')h+=`<label class="hint" style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="trade" ${d.trade?'checked':''}> Առևտրային ընկերություն (K4-ի սահմանները 0.25 / 0.15)</label>`;
+ return h;}
+function build(){
+ document.getElementById('stName').value=S._name||'';
+ document.getElementById('tabs').innerHTML=TABS.map(([k,a,b])=>`<button class="tab ${k===cur?'on':''}" data-t="${k}">${a}<small>${b}</small></button>`).join('');
+ document.getElementById('panes').innerHTML=TABS.map(([k,a,b])=>`<section class="pane ${k===cur?'on':''}" id="p_${k}"><div class="cols"><div class="card"><h3><span class="n">✎</span>Քո տվյալները · ${b}</h3>${inputs(k)}<p class="hint">Կապույտ թվերը փոփոխելի են։ Հաշվարկը թարմանում է ակնթարթորեն։</p></div><div class="card" id="o_${k}"></div></div></section>`).join('');
+ document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{cur=b.dataset.t;build();});
+ document.querySelectorAll('.inp input').forEach(e=>e.oninput=()=>{const{k,f,i}=e.dataset;if(f==='y0'||f==='y1'){S[k][f]=e.value;}else{const v=parseFloat(String(e.value).replace(/\s/g,'').replace(',','.'));const val=isFinite(v)?v:0;if(i!=null)S[k][f][+i]=val;else S[k][f]=val;}save();render(k);});
+ const tr=document.getElementById('trade');if(tr)tr.onchange=()=>{S.cred.trade=tr.checked;save();render('cred');};
+ TABS.forEach(([k])=>render(k));}
+const CONC={};
+function conclBox(id,title,arr){CONC[id]=arr;return `<div class="concl"><button class="hb copy" onclick="copyC('${id}')">📋 Պատճենել</button><h4>${title}</h4>${arr.map(t=>`<p>${t}</p>`).join('')}</div>`;}
+function copyC(id){const t=CONC[id].join('\n');(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Պատճենվեց')).catch(()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();toast('Պատճենվեց');});}
+const balWarn=(R,y)=>{const bad=R.map((r,i)=>r.balanced?null:`${y[i]}թ. ակտիվ ${nf(r.ta)} ≠ պասիվ ${nf(r.tp)}`).filter(Boolean);return `<div class="warn ${bad.length?'on':'on okb'}">${bad.length?'⚠ '+bad.join(' · ')+' — ստուգիր մուտքագրած թվերը':'✓ Հաշվեկշիռը հավասարակշռված է երկու տարում'}</div>`;};
+function render(k){const o=document.getElementById('o_'+k);if(!o)return;let h='';
+ if(k==='m'){const r=T.margins(S.m);const rows=[['Համախառն շահույթի մարժա','(Հ − COGS) ÷ Հ',r.gm,.3],['Գործառնական շահույթի մարժա','ԳՇ ÷ Հ',r.om,.1],['Զուտ շահույթի մարժա','ԶՇ ÷ Հ',r.nm,.05],['ROE','ԶՇ ÷ ՍԿ',r.roe,.1],['ROA','ԶՇ ÷ Ակտիվներ',r.roa,.05]];
+  h=`<h3><span class="n">=</span>Լուծում</h3><div class="kpis"><div class="kpi"><span>Համախառն շահույթ</span><b>${nf(r.gp)}</b></div><div class="kpi"><span>Գործառնական շահույթ</span><b>${nf(r.op)}</b></div><div class="kpi"><span>Զուտ շահույթ</span><b>${nf(r.np)}</b></div></div>
+  <div class="warn ${Math.abs(r.np-S.m.given)<1?'on okb':'on'}">${Math.abs(r.np-S.m.given)<1?'✓ Հաշվարկված զուտ շահույթը համընկնում է տրվածի հետ':'⚠ Հաշվարկված զուտ շահույթը ('+nf(r.np)+') չի համընկնում տրվածի ('+nf(S.m.given)+') հետ'}</div>
+  <table class="out"><tr><th>Գործակից</th><th>Բանաձև</th><th style="text-align:right">Արժեք</th><th style="text-align:right">Ուղենիշ</th></tr>${rows.map(([a,b,v,n])=>`<tr><td>${a}</td><td><span class="fx">${b}</span></td><td class="v ${v>=n?'ok':'bad'}">${pc(v,2)}</td><td class="v" style="color:var(--mu)">≥ ${pc(n,0)}</td></tr>`).join('')}
+  <tr><td>Դյուպոն ստուգում</td><td><span class="fx">${pc(r.nm,2)} × ${nf(r.at,3)} × ${nf(r.em,3)}</span></td><td class="v">${pc(r.nm*r.at*r.em,2)}</td><td></td></tr></table>
+  ${conclBox('m1','Վերլուծություն',T.textMargins(r))}${conclBox('m2','Առաջարկություններ',T.recMargins(r).map(t=>'• '+t))}`;}
+ if(k==='liq'){const d=S.liq,y=[d.y0,d.y1],L=T.liquidity(d);
+  h=`<h3><span class="n">=</span>Լուծում</h3>${balWarn(L,y)}<div class="kpis">${L.map((r,i)=>`<div class="kpi"><span>${y[i]}թ.</span><b class="${r.abs?'ok':'bad'}" style="font-size:16px">${r.abs?'Բացարձակ իրացվելի':'Բացարձակ իրացվելի չէ'}</b></div>`).join('')}</div>
+  <table class="out"><tr><th>Խումբ</th><th style="text-align:right">${y[0]}</th><th style="text-align:right">${y[1]}</th><th>Խումբ</th><th style="text-align:right">${y[0]}</th><th style="text-align:right">${y[1]}</th><th style="text-align:right">± ${y[0]}</th><th style="text-align:right">± ${y[1]}</th></tr>
+  ${[0,1,2,3].map(j=>`<tr><td>Ա${j+1}</td><td class="v">${nf(L[0].A[j])}</td><td class="v">${nf(L[1].A[j])}</td><td>Պ${j+1}</td><td class="v">${nf(L[0].P[j])}</td><td class="v">${nf(L[1].P[j])}</td><td class="v ${L[0].ok[j]?'ok':'bad'}">${sg(L[0].surplus[j])}</td><td class="v ${L[1].ok[j]?'ok':'bad'}">${sg(L[1].surplus[j])}</td></tr>`).join('')}
+  <tr><td colspan="3">Ընթացիկ իրացվելիություն (Ա1+Ա2−Պ1−Պ2)</td><td colspan="3"></td><td class="v">${sg(L[0].cur)}</td><td class="v">${sg(L[1].cur)}</td></tr>
+  <tr><td colspan="3">Հեռանկարային իրացվելիություն (Ա3−Պ3)</td><td colspan="3"></td><td class="v">${sg(L[0].persp)}</td><td class="v">${sg(L[1].persp)}</td></tr></table>
+  <table class="out" style="margin-top:12px"><tr><th>Գործակից</th><th>Նորմա</th><th style="text-align:right">${y[0]}</th><th style="text-align:right">${y[1]}</th><th style="text-align:right">Փոփ.</th></tr>
+  ${[['ԳԲԻ = (ԴՄ+ԿՖՆ)÷ԸՊ','k1',.2],['ԳԱԻ = (ԴՄ+ԿՖՆ+ԴՊ)÷ԸՊ','k2',1],['ԳԸԻ = ԸԱ÷ԸՊ','k3',2]].map(([a,kk,n])=>`<tr><td>${a}</td><td>≥ ${n}</td><td class="v ${L[0][kk]>=n?'ok':'bad'}">${nf(L[0][kk],3)}</td><td class="v ${L[1][kk]>=n?'ok':'bad'}">${nf(L[1][kk],3)}</td><td class="v">${sg(L[1][kk]-L[0][kk],3)}</td></tr>`).join('')}</table>
+  ${conclBox('l','Եզրակացություն',T.textLiq(L,y))}`;}
+ if(k==='stab'){const d=S.stab,y=[d.y0,d.y1],R=T.stability(d);const K=[['Գսըա · ՍՇՄ÷ԸԱ','sca'],['Գպա · ՍՇՄ÷Պաշարներ','sinv'],['Անկախություն · ՍԿ÷Հաշվեկշիռ','ind'],['Կախվածություն · (ՈԸՊ+ԸՊ)÷Հաշվեկշիռ','dep'],['Ֆին. ռիսկ · (ՈԸՊ+ԸՊ)÷ՍԿ','risk'],['Շարժունակություն · (ԸԱ−ԸՊ)÷ՍԿ','mob'],['ԸԱ ÷ ՈԸԱ','cn']];
+  const ok=(kk,v)=>{const n=T.STAB_NORM[kk];return n[0]==='≥'?v>=n[1]:n[0]==='≤'?v<=n[1]:null;};
+  h=`<h3><span class="n">=</span>Լուծում</h3>${balWarn(R,y)}<div class="kpis">${R.map((r,i)=>`<div class="kpi"><span>${y[i]}թ. իրավիճակ</span><b style="font-size:16px" class="${r.n===3?'ok':r.n>=2?'mid':'bad'}">${r.type}</b></div>`).join('')}</div>
+  <table class="out"><tr><th>Ցուցանիշ</th><th style="text-align:right">${y[0]}</th><th style="text-align:right">${y[1]}</th></tr>
+  <tr><td>ՍՇՄ = ՍԿ+ՈԸՊ−ՈԸԱ</td><td class="v">${nf(R[0].own)}</td><td class="v">${nf(R[1].own)}</td></tr>
+  ${['ΔԳ(1) = ՍՇՄ+ԿՊ−Պաշ.','ΔԳ(2) = ՍՇՄ+ԸՊ−Պաշ.','ΔԳ(3) = ՍՇՄ+ԸՊ+ՈԸՊ−Պաշ.'].map((a,j)=>`<tr><td>${a}</td><td class="v ${R[0].g[j]>=0?'ok':'bad'}">${sg(R[0].g[j])}</td><td class="v ${R[1].g[j]>=0?'ok':'bad'}">${sg(R[1].g[j])}</td></tr>`).join('')}</table>
+  <table class="out" style="margin-top:12px"><tr><th>Գործակից</th><th>Նորմա</th><th style="text-align:right">${y[0]}</th><th style="text-align:right">${y[1]}</th><th style="text-align:right">Փոփ.</th></tr>
+  ${K.map(([a,kk])=>{const n=T.STAB_NORM[kk];const c=v=>{const o=ok(kk,v);return o==null?'':o?'ok':'bad'};return `<tr><td>${a}</td><td>${n[0]} ${n[1]??''}</td><td class="v ${c(R[0].k[kk])}">${nf(R[0].k[kk],3)}</td><td class="v ${c(R[1].k[kk])}">${nf(R[1].k[kk],3)}</td><td class="v">${sg(R[1].k[kk]-R[0].k[kk],3)}</td></tr>`}).join('')}</table>
+  ${conclBox('s','Եզրակացություն',T.textStab(R,y))}`;}
+ if(k==='cred'){const d=S.cred,y=[d.y0,d.y1],C=T.credit(d);const N=['K1 · (ԴՄ+ԿՖՆ)÷ԸՊ','K2 · (ԴՄ+ԿՖՆ+ԴՊ)÷ԸՊ','K3 · ԸԱ÷ԸՊ','K4 · ՍԿ÷(ԸՊ+ՈԸՊ)','K5 · ԻՇ÷ԻՀ','K6 · ՀՇ÷ԻՀ'];
+  h=`<h3><span class="n">=</span>Լուծում</h3>${balWarn(C,y)}<div class="kpis">${C.map((r,i)=>`<div class="kpi"><span>${y[i]}թ. · S = ${nf(r.S,2)}</span><b class="${r.cls===1?'ok':r.cls===2?'mid':'bad'}">${r.cls}-րդ կարգ</b><span>${r.txt}</span><div class="bar"><i style="width:${Math.min(100,(r.S-1)/2*100)}%"></i></div></div>`).join('')}</div>
+  ${C.some(r=>r.downgraded)?`<div class="warn on" style="background:rgba(255,211,77,.12);color:#ffe9a6">⚠ ${C.map((r,i)=>r.downgraded?`${y[i]}թ. S = ${nf(r.S,2)} ըստ սանդղակի ${r.raw}-ին կարգ է, բայց K5 = ${nf(r.K[4],4)} պայմանը չի կատարվում → ${r.cls}-րդ կարգ`:null).filter(Boolean).join(' · ')}</div>`:''}
+  <table class="out"><tr><th>Գործակից</th><th style="text-align:right">${y[0]}</th><th>Կատ.</th><th style="text-align:right">${y[1]}</th><th>Կատ.</th><th style="text-align:right">Կշիռ</th><th style="text-align:right">Միավոր ${y[0]}</th><th style="text-align:right">Միավոր ${y[1]}</th></tr>
+  ${N.map((n,j)=>`<tr><td>${n}</td><td class="v">${nf(C[0].K[j],4)}</td><td><span class="cat c${C[0].C[j]}">${C[0].C[j]}</span></td><td class="v">${nf(C[1].K[j],4)}</td><td><span class="cat c${C[1].C[j]}">${C[1].C[j]}</span></td><td class="v">${T.W[j].toFixed(2)}</td><td class="v">${(C[0].C[j]*T.W[j]).toFixed(2)}</td><td class="v">${(C[1].C[j]*T.W[j]).toFixed(2)}</td></tr>`).join('')}
+  <tr><td><b>S</b></td><td colspan="5"></td><td class="v ok">${nf(C[0].S,2)}</td><td class="v ok">${nf(C[1].S,2)}</td></tr></table>
+  ${conclBox('c','Եզրակացություն',T.textCred(C,y))}`;}
+ if(k==='prof'){const d=S.prof,y=[d.y0,d.y1],P=T.profit(d);const a=P.y[0],b=P.y[1];
+  const rows=[['1','Իրացման շահութաբերություն','ՇԲԹԻՐ',a.m,b.m,4],['2','Ընթացիկ ակտիվների շրջանառելիություն','ՇՐՋԸԱ',a.t,b.t,4],['3','ΔՇ ընթացիկ ակտիվների հաշվին','±ΔՇ(ԸԱ)',null,P.fP[0],2],['4','ΔՇ իրացման շահութաբերության հաշվին','±ΔՇ(ՇԲԹԻՐ)',null,P.fP[1],2],['5','ΔՇ շրջանառելիության հաշվին','±ΔՇ(ՇՐՋԸԱ)',null,P.fP[2],2],
+   ['6','Ակտիվների շահութաբերություն','ՇԲԹԱԿ',a.roa,b.roa,4],['7','Ակտիվների շրջանառելիություն','ՇՐՋԱԿ',a.ta,b.ta,4],['8','ΔROA իրացման շահութ. հաշվին','±ΔՇԲԹԱԿ(ՇԲԹԻՐ)',null,P.fA[0],4],['9','ΔROA ակտիվների շրջ. հաշվին','±ΔՇԲԹԱԿ(ՇՐՋԱԿ)',null,P.fA[1],4],
+   ['10','Սեփական կապիտալի շահութաբերություն','ՇԲԹՍԿ',a.roe,b.roe,4],['11','Կապիտալի ֆինանսական կառուցվածք','ԿՖԿ',a.fs,b.fs,4],['12','ΔROE իրացման շահութ. հաշվին','±ΔՇԲԹՍԿ(ՇԲԹԻՐ)',null,P.fE[0],4],['13','ΔROE ակտիվների շրջ. հաշվին','±ΔՇԲԹՍԿ(ՇՐՋԱԿ)',null,P.fE[1],4],['14','ΔROE ֆին. կառուցվածքի հաշվին','±ΔՇԲԹՍԿ(ԿՖԿ)',null,P.fE[2],4]];
+  const chk=(s,r)=>Math.abs(s-r)<1e-6*Math.max(1,Math.abs(r));
+  h=`<h3><span class="n">=</span>Լուծում</h3><div class="kpis"><div class="kpi"><span>ΔՇ</span><b>${sg(P.dP)}</b></div><div class="kpi"><span>ΔROA</span><b>${sg(P.dROA,4)}</b></div><div class="kpi"><span>ΔROE</span><b>${sg(P.dROE,4)}</b></div></div>
+  <div class="warn on ${chk(P.fP[0]+P.fP[1]+P.fP[2],P.dP)&&chk(P.fA[0]+P.fA[1],P.dROA)&&chk(P.fE[0]+P.fE[1]+P.fE[2],P.dROE)?'okb':''}">✓ Ստուգում՝ գործոնների գումարը = ընդհանուր փոփոխություն (Շ, ROA, ROE)</div>
+  <table class="out"><tr><th>#</th><th>Ցուցանիշ</th><th>Նշան.</th><th style="text-align:right">${y[0]}</th><th style="text-align:right">${y[1]}</th><th style="text-align:right">Փոփ.</th></tr>
+  ${rows.map(([n,l,c,v0,v1,dd])=>`<tr><td style="color:var(--mu)">${n}</td><td>${l}</td><td style="font-size:12px;color:var(--mu)">${c}</td><td class="v">${v0==null?'—':nf(v0,dd)}</td><td class="v ${v0==null?(v1>=0?'ok':'bad'):''}">${v0==null?sg(v1,dd):nf(v1,dd)}</td><td class="v">${v0==null?'—':sg(v1-v0,dd)}</td></tr>`).join('')}</table>
+  <p class="hint">Տնային 3-ում լրացրու միայն 1–5 տողերը, Տնային 4-ում՝ բոլորը։</p>
+  ${conclBox('p','Եզրակացություն',T.textProf(P,d,y))}`;}
+ o.innerHTML=h;}
+function exportXlsx(){if(!window.XLSX){toast('Excel գրադարանը դեռ բեռնվում է…');return;}
+ const wb=XLSX.utils.book_new(),nm=document.getElementById('stName').value||'';
+ const add=(name,rows)=>{const ws=XLSX.utils.aoa_to_sheet(rows);ws['!cols']=[{wch:46},{wch:16},{wch:16},{wch:16},{wch:16},{wch:16}];XLSX.utils.book_append_sheet(wb,ws,name);};
+ const r4=x=>isFinite(x)?Math.round(x*1e4)/1e4:'';
+ const m=T.margins(S.m);
+ add('1 Մարժաներ',[['Թեմա 12 · Խնդիր 2',nm],[],['Ցուցանիշ','Արժեք'],['Հասույթ',S.m.rev],['COGS',S.m.cogs],['Համախառն շահույթ',m.gp],['Գործառնական շահույթ',m.op],['Զուտ շահույթ',m.np],[],['Համախառն մարժա',r4(m.gm)],['Գործառնական մարժա',r4(m.om)],['Զուտ մարժա',r4(m.nm)],['ROE',r4(m.roe)],['ROA',r4(m.roa)],[],['Վերլուծություն'],...T.textMargins(m).map(t=>[t]),[],['Առաջարկություններ'],...T.recMargins(m).map(t=>['• '+t])]);
+ const L=T.liquidity(S.liq),yl=[S.liq.y0,S.liq.y1];
+ add('2 Իրացվելիություն',[['Իրացվելիություն',nm],[],['',yl[0],yl[1]],...[0,1,2,3].map(j=>['Ա'+(j+1),L[0].A[j],L[1].A[j]]),...[0,1,2,3].map(j=>['Պ'+(j+1),L[0].P[j],L[1].P[j]]),['Բացարձակ իրացվելի',L[0].abs?'այո':'ոչ',L[1].abs?'այո':'ոչ'],['Ընթացիկ իրացվելիություն',L[0].cur,L[1].cur],['Հեռանկարային իրացվելիություն',L[0].persp,L[1].persp],['ԳԲԻ',r4(L[0].k1),r4(L[1].k1)],['ԳԱԻ',r4(L[0].k2),r4(L[1].k2)],['ԳԸԻ',r4(L[0].k3),r4(L[1].k3)],[],['Եզրակացություն'],...T.textLiq(L,yl).map(t=>[t])]);
+ const R=T.stability(S.stab),ys=[S.stab.y0,S.stab.y1];
+ add('3 Կայունություն',[['Ֆինանսական կայունություն',nm],[],['',ys[0],ys[1]],['ΔԳ(1)',...R.map(r=>r.g[0])],['ΔԳ(2)',...R.map(r=>r.g[1])],['ΔԳ(3)',...R.map(r=>r.g[2])],['Տեսակ',...R.map(r=>r.type)],['Գսըա',...R.map(r=>r4(r.k.sca))],['Գպա',...R.map(r=>r4(r.k.sinv))],['Անկախություն',...R.map(r=>r4(r.k.ind))],['Կախվածություն',...R.map(r=>r4(r.k.dep))],['Ֆին. ռիսկ',...R.map(r=>r4(r.k.risk))],['Շարժունակություն',...R.map(r=>r4(r.k.mob))],['ԸԱ/ՈԸԱ',...R.map(r=>r4(r.k.cn))],[],['Եզրակացություն'],...T.textStab(R,ys).map(t=>[t])]);
+ const C=T.credit(S.cred),yc=[S.cred.y0,S.cred.y1];
+ add('4 Վարկունակություն',[['Վարկունակություն',nm],[],['Գործակից',yc[0],'Կատ.',yc[1],'Կատ.','Կշիռ'],...[0,1,2,3,4,5].map(j=>['K'+(j+1),r4(C[0].K[j]),C[0].C[j],r4(C[1].K[j]),C[1].C[j],T.W[j]]),['S',r4(C[0].S),'',r4(C[1].S)],['Կարգ',C[0].cls,'',C[1].cls],['Գնահատում',C[0].txt,'',C[1].txt],[],['Եզրակացություն'],...T.textCred(C,yc).map(t=>[t])]);
+ const P=T.profit(S.prof),yp=[S.prof.y0,S.prof.y1],a=P.y[0],b=P.y[1];
+ add('5 Շահութաբերություն',[['Գործոնային վերլուծություն',nm],[],['Ցուցանիշ',yp[0],yp[1],'Փոփ.'],['ՇԲԹԻՐ',r4(a.m),r4(b.m),r4(b.m-a.m)],['ՇՐՋԸԱ',r4(a.t),r4(b.t),r4(b.t-a.t)],['±ΔՇ(ԸԱ)','',r4(P.fP[0])],['±ΔՇ(ՇԲԹԻՐ)','',r4(P.fP[1])],['±ΔՇ(ՇՐՋԸԱ)','',r4(P.fP[2])],['ՇԲԹԱԿ',r4(a.roa),r4(b.roa),r4(b.roa-a.roa)],['ՇՐՋԱԿ',r4(a.ta),r4(b.ta),r4(b.ta-a.ta)],['±ΔՇԲԹԱԿ(ՇԲԹԻՐ)','',r4(P.fA[0])],['±ΔՇԲԹԱԿ(ՇՐՋԱԿ)','',r4(P.fA[1])],['ՇԲԹՍԿ',r4(a.roe),r4(b.roe),r4(b.roe-a.roe)],['ԿՖԿ',r4(a.fs),r4(b.fs),r4(b.fs-a.fs)],['±ΔՇԲԹՍԿ(ՇԲԹԻՐ)','',r4(P.fE[0])],['±ΔՇԲԹՍԿ(ՇՐՋԱԿ)','',r4(P.fE[1])],['±ΔՇԲԹՍԿ(ԿՖԿ)','',r4(P.fE[2])],[],['Եզրակացություն'],...T.textProf(P,S.prof,yp).map(t=>[t])]);
+ XLSX.writeFile(wb,'Tema12_'+(nm?nm.replace(/[^\p{L}\p{N}]+/gu,'_'):'lucum')+'.xlsx');toast('Excel-ը ներբեռնվեց');}
+document.getElementById('phName').textContent='';window.addEventListener('beforeprint',()=>document.getElementById('phName').textContent=document.getElementById('stName').value);
+build();
+</script></body></html>

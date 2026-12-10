@@ -145,7 +145,7 @@ def build_lesson(i, L):
         st = ''.join(f'<div><b>{a}</b><span>{b}</span></div>' for a, b in hw['stats'])
         rs = ''.join(f'<div><span>{E(a)}</span><b>{E(b)}</b></div>' for a, b in hw['result'])
         hwhtml = f'''<div class="hwbox"><div class="card rv"><div class="kick">Առաջադրանք</div><p style="font-size:17px">{E(hw["task"])}</p><div class="hstats">{st}</div>
-<div class="ctas" style="margin-top:8px"><a class="btn" href="{hw["deck"]}">{ICON["play"]}Բացել ներկայացումը</a><a class="btn gh" href="{hw["deck"]}#excel">{ICON["grid"]}Տվյալների սրահ</a><a class="btn gh" href="{hw["file"]}" download>{ICON["dl"]}Excel լուծումը</a></div></div>
+<div class="ctas" style="margin-top:8px"><a class="btn" href="{hw["deck"]}">{ICON["play"]}Բացել ներկայացումը</a><a class="btn gh" href="{hw["deck"]}#excel">{ICON["grid"]}Տվյալների սրահ</a><a class="btn gh" href="{hw["file"]}" download>{ICON["dl"]}Excel լուծումը</a>{f'<a class="btn gh" href="{hw["tool"]}">🧮 Հաշվիչ՝ լրացրու քո թվերը</a>' if hw.get("tool") else ''}</div></div>
 <div class="card rv res"><div class="kick">Գլխավոր արդյունքներ</div>{rs}</div></div>'''
         tpl = hw['tpl']
     else:
@@ -160,7 +160,7 @@ def build_lesson(i, L):
     hero_bg = f'<div class="ph" style="background-image:url(\'assets/img/{L["img"]}.jpg\')"></div>'
     body = f'''{header('lessons')}<div style="--acc:{acc}">
 <section class="hero lhero">{hero_bg}<div class="wrap"><div class="kick">Դաս {L["n"]} · {E(L["date"])}</div><h1>{E(L["t"])}</h1><p class="lead">{E(L["idea"])}</p>
-<div class="ctas">{f'<a class="btn" href="{hw["deck"]}">{ICON["play"]}Ներկայացում</a>' if hw else ''}<a class="btn {'gh' if hw else ''}" href="#simple">📖 Դասը պարզ լեզվով</a><a class="btn gh" href="#files">{ICON["dl"]}Ֆայլեր</a></div></div></section>
+<div class="ctas">{f'<a class="btn" href="{hw["deck"]}">{ICON["play"]}Ներկայացում</a>' if hw else ''}<a class="btn {'gh' if hw else ''}" href="#simple">📖 Դասը պարզ լեզվով</a><a class="btn gh" href="#files">{ICON["dl"]}Ֆայլեր</a>{f'<a class="btn gh" href="{hw["tool"]}">🧮 Իմ թվերով հաշվիչ</a>' if hw and hw.get("tool") else ''}</div></div></section>
 <nav class="lnav"><div class="wrap in"><a href="#simple">Պարզ լեզվով</a><a href="#formulas">Բանաձևեր</a><a href="#glossary">Բառարան</a>{'<a href="#slides">Սլայդներ</a>' if sl else ''}<a href="#files">Ֆայլեր</a><a href="#homework">Տնային</a><a href="#diy">Ինչպես կատարել</a></div></nav>
 <section class="sec" id="simple"><div class="wrap"><div class="kick rv">Դասը պարզ լեզվով</div><h2 class="rv">Ի՞նչ ենք սովորում</h2>
 <div class="idea"><div class="card rv"><div class="big">{E(L["idea"])}</div></div><div class="card an rv"><b>Կյանքից օրինակ</b>{E(L["analogy"])}</div></div><div class="pts">{pts}</div></div></section>
