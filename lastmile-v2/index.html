@@ -452,6 +452,9 @@ body.proj p,body.proj li,body.proj td{text-shadow:0 1px 3px rgba(0,0,0,.9)}
 body.proj .glass{border-color:rgba(0,229,255,.45)}
 #toast{position:fixed;left:50%;top:40px;transform:translate(-50%,-20px);z-index:90;opacity:0;transition:.4s var(--ease);padding:12px 26px;border-radius:999px;background:rgba(4,10,20,.92);border:1px solid var(--cyan);font:600 18px var(--arm);color:#fff;pointer-events:none}
 #toast.on{opacity:1;transform:translate(-50%,0)}
+.odo i,.odo .od-s{background:linear-gradient(180deg,#fff,#a9f3ff);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.num.l .odo i,.num.l .odo .od-s{background-image:linear-gradient(180deg,#f2ffd6,var(--lime))}.num.m .odo i,.num.m .odo .od-s{background-image:linear-gradient(180deg,#ffd6e8,var(--magenta))}
+.odo{display:inline-flex;align-items:flex-start;font-variant-numeric:tabular-nums}.odo .od-c{display:inline-block;height:1.3em;line-height:1.3em;margin:-.15em 0;overflow:hidden;position:relative;clip-path:inset(0);-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}.odo .od-r{display:flex;flex-direction:column}.odo .od-r i{font-style:normal;height:1.3em;line-height:1.3em;display:block}.odo .od-c.spin .od-r{filter:blur(1.4px)}.odo .od-c .od-r{transition:filter .3s}.odo .od-s{line-height:1.3em;margin:-.15em 0}
 </style>
 <link rel="stylesheet" href="assets/css/lm-extra.css">
 </head>
@@ -1118,7 +1121,8 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
 </section>
 
 <!-- ================= 21 · BOTTLENECKS ================= -->
-<section class="slide" id="s21" data-video="23" data-ch="3" data-t="2.2 Խոչընդոտներ">
+<section class="slide" id="s21" data-video="0" data-bgfx="city" data-ch="3" data-t="2.2 Խոչընդոտներ">
+ <div class="city-host city-dim" data-city="aerial" data-weather="1" data-tod="19.1" data-cam='[[2400,420,-2600],[-200,40,400]]' data-orbit="0.01"></div>
  <div class="canvas">
   <div class="hd">
    <div class="tag" data-a="left">2.2 · <b>Նկար 10 · Աղյուսակ 7</b></div>
@@ -1154,7 +1158,8 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
 </section>
 
 <!-- ================= 23 · PROPOSAL + TABLE 9 ================= -->
-<section class="slide" id="s23" data-video="68" data-ch="3" data-t="2.3.1 Առաջարկ և մոդել">
+<section class="slide" id="s23" data-video="0" data-bgfx="city" data-ch="3" data-t="2.3.1 Առաջարկ և մոդել">
+ <div class="city-host city-dim" data-city="aerial" data-weather="0" data-tod="10.6" data-cam='[[1150,420,-420],[240,40,-1480]]' data-orbit="0.008"></div>
  <div class="canvas">
   <div class="hd" style="margin-bottom:20px">
    <div class="tag" data-a="left">2.3.1 · <b>Նկար 11 · Աղյուսակ 9</b></div>
@@ -1205,7 +1210,7 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
   <div class="row" style="gap:26px">
    <div class="glass" data-a="left" style="flex:1;display:flex;flex-direction:column">
     <span class="idx">ԳՐԱՖԻԿ 8 · ՄԵԿ ԱՌԱՔՄԱՆ ԾԱԽՍԸ ԸՍՏ ԱԼԻՔՆԵՐԻ, ԴՐԱՄ</span>
-    <div style="flex:1;min-height:440px"><svg class="chart" id="ch-unit" viewBox="0 0 760 460"></svg></div>
+    <div style="flex:1;min-height:440px;position:relative"><div class="b3-host" data-b3="unit" style="position:absolute;inset:0"></div><svg class="chart" id="ch-unit" viewBox="0 0 760 460" style="visibility:hidden"></svg></div>
    </div>
    <div class="col" style="flex:.95;gap:16px">
     <div class="glass" data-a="right" style="padding:20px 26px"><div class="f">c<sub>c</sub> = 1 000 / (1 − 0,15) = <b style="color:var(--magenta);font-style:normal">1 176,47</b></div></div>
@@ -1255,6 +1260,24 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
   <div class="src" style="right:620px">Քարտեզ՝ © OpenStreetMap contributors (ODbL) · N₁ = ⌈19 840 / 300⌉ = 67, բանաձև (6) · շրջանների բնակչություն՝ ՀՀ 2022 մարդահամար</div>
  </div>
 </section>
+<section class="slide" id="n_day" data-video="0" data-bgfx="city" data-ch="3" data-t="Մեկ օր Երևանում">
+ <div class="city-host" data-city="day" data-tod="8" data-cam='[[-5200,3200,-7600],[-300,0,300]]' data-orbit="0.006"></div>
+ <div class="canvas" style="pointer-events:none;justify-content:flex-start">
+  <div class="hd" style="margin-bottom:0;position:relative;z-index:2">
+   <div class="tag" data-a="left">2.3.1 · <b>Ինչու՞ է պետք փոստամատը</b></div>
+   <h2 class="ttl" data-a="up">Մեկ օր Երևանում՝ <em>ո՞վ է տանը</em></h2>
+  </div>
+  <div class="glass dy-panel" data-a="right">
+   <div class="dy-clock"><span class="dy-h">08:00</span><small class="dy-ph">առավոտ</small></div>
+   <div class="dy-row"><span>Տանը չեն</span><b class="dy-away">0%</b></div><div class="dy-bar"><i class="dy-away-b"></i></div>
+   <div class="dy-row"><span>Երթևեկության խտություն</span><b class="dy-traf">0%</b></div><div class="dy-bar"><i class="dy-traf-b"></i></div>
+   <div class="dy-row"><span>Դռնից դուռ՝ չկայացած փորձ</span><b class="dy-fail m">0%</b></div><div class="dy-bar m"><i class="dy-fail-b"></i></div>
+   <div class="dy-row"><span>Փոստամատ</span><b class="l">24/7 · 0%</b></div>
+   <div class="dy-note">Կորը՝ աշխատանքային օրվա տիպային ռեժիմ (պայմանական մոդել), ելակետային FTSR = 15% (Աղյուսակ 7)</div>
+  </div>
+  <div class="glass dy-ctl" data-a="up"><button class="dy-play" type="button">❚❚</button><input class="dy-slider" type="range" min="7" max="23.5" step="0.05" value="8"><span class="dy-hint">քաշեք՝ ժամը փոխելու համար</span></div>
+ </div>
+</section>
 
 <!-- ================= NEW · BEFORE / AFTER ================= -->
 <section class="slide" id="n_ba" data-video="69" data-ch="3" data-t="Այսօր և առաջարկ">
@@ -1270,6 +1293,19 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
    <div class="ba-tag a">ԱՅՍՕՐ · ելակետ</div><div class="ba-tag b">ԱՌԱՋԱՐԿ · սցենար</div>
   </div>
   <div class="src">Աղբյուր՝ Աղյուսակներ 9–10, բանաձևեր (4)–(10) · քաշեք մկնիկով կամ սեղմեք ← → սահիչի վրա</div>
+ </div>
+</section>
+<section class="slide" id="n_race" data-video="0" data-bgfx="city" data-ch="3" data-t="Դռնից դուռ ↔ փոստամատ">
+ <div class="city-host" data-city="race" data-tod="16.8" data-race="1" data-cam='[[-600,7600,8600],[-600,0,-200]]' data-orbit="0.003"></div>
+ <div class="canvas" style="pointer-events:none;justify-content:flex-start">
+  <div class="hd" style="margin-bottom:0;position:relative;z-index:2">
+   <div class="tag" data-a="left">2.3.1 · <b>Երթուղիների համեմատություն</b></div>
+   <h2 class="ttl" data-a="up">Մեկ մեքենա, մեկ հերթափոխ՝ <em>18 հասցե ↔ 4 փոստամատ</em></h2>
+  </div>
+  <div class="rc-side rc-a glass" data-a="left"><div class="rc-t">ԱՅՍՕՐ · դռնից դուռ</div><div class="rc-n"><span class="rc-km">0</span><small>կմ</small></div><div class="rc-n"><span class="rc-min">0</span><small>րոպե</small></div><div class="rc-s"><span class="rc-st">0</span> կանգառ</div></div>
+  <div class="rc-side rc-b glass" data-a="right"><div class="rc-t">ԱՌԱՋԱՐԿ · փոստամատներ</div><div class="rc-n"><span class="rc-km">0</span><small>կմ</small></div><div class="rc-n"><span class="rc-min">0</span><small>րոպե</small></div><div class="rc-s"><span class="rc-st">0</span> կանգառ</div></div>
+  <div class="rc-split"><i></i><span>⟷</span></div>
+  <div class="src">Երթուղիները՝ Երևանի իրական ճանապարհային ցանցով (OSM), ամենակարճ ճանապարհ (Dijkstra) · պահեստից դեպի պայմանական հասցեներ և 4 փոստամատ · քաշեք սահիչը</div>
  </div>
 </section>
 
@@ -1537,6 +1573,12 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
 </section>
 
 <!-- ================= 36 · THANK YOU ================= -->
+<section class="slide" id="n_drone" data-video="0" data-bgfx="city" data-ch="4" data-t="Վերջին մետրը">
+ <div class="city-host" data-city="finale" data-tod="18.3"></div>
+ <div class="canvas" style="pointer-events:none;justify-content:flex-end">
+  <div class="dr-cap glass" data-a="up"><div class="tag">Հաջորդ քայլը</div><h2 class="ttl" style="margin:8px 0 6px">Վերջին մղոնից՝ <em>վերջին մետր</em></h2><p>Փոստամատ, դրոն, պատշգամբ. առաքումը հասնում է այնտեղ, որտեղ հաճախորդն է</p></div>
+ </div>
+</section>
 <section class="slide center" id="s36" data-video="77" data-ch="4" data-t="Շնորհակալություն">
  <canvas class="fluid" data-off="1"></canvas>
  <div class="canvas" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
@@ -1610,7 +1652,7 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
  </div>
 </div>
 <div id="ov"><h3>ԲՈԼՈՐ ՍԼԱՅԴՆԵՐԸ · O / ESC՝ ՓԱԿԵԼ</h3><div class="grid" id="ovGrid"></div></div>
-<div id="toast"></div><div id="help"><b>→ / Space</b>հաջորդ սլայդ<br><b>←</b>նախորդ սլայդ<br><b>Home / End</b>առաջին / վերջին<br><b>T</b>ցույց տալ տեքստը անմիջապես<br><b>M</b>երաժշտություն միացնել/անջատել<br><b>V</b>ձայնային ուղեկցում (դիկտոր)<br><b>S</b>ձայնի կարգավորումներ<br><b>F</b>ամբողջ էկրան<br><b>O</b>բոլոր սլայդները<br><b>R</b>կրկնել ինտրո վիդեոն<br><b>H</b>այս օգնությունը<br><b>G</b>բացել խաղը<br><b>P</b>պրոյեկտորի ռեժիմ (ավելի կոնտրաստ)<br><b>X</b>shader-անցումներ միացնել/անջատել<br><b>Կլիկ</b>ընդգծել աղյուսակի տողը / գրաֆիկի սյունը</div>
+<div id="toast"></div><div id="help"><b>→ / Space</b>հաջորդ սլայդ<br><b>←</b>նախորդ սլայդ<br><b>Home / End</b>առաջին / վերջին<br><b>T</b>ցույց տալ տեքստը անմիջապես<br><b>M</b>երաժշտություն միացնել/անջատել<br><b>V</b>ձայնային ուղեկցում (դիկտոր)<br><b>S</b>ձայնի կարգավորումներ<br><b>F</b>ամբողջ էկրան<br><b>O</b>բոլոր սլայդները<br><b>R</b>կրկնել ինտրո վիդեոն<br><b>H</b>այս օգնությունը<br><b>G</b>բացել խաղը<br><b>P</b>պրոյեկտորի ռեժիմ (ավելի կոնտրաստ)<br><b>X</b>shader-անցումներ միացնել/անջատել<br><b>Կլիկ</b>ընդգծել աղյուսակի տողը / գրաֆիկի սյունը<br><b>Q</b>հեռախոսային հեռակառավարում (QR)<br><b>Y</b>քաղաքի դրոն-ռեժիմ (WASD)<br><b>A</b>քաղաքի ձայներ միացնել/անջատել<br><b>C</b>առաքիչ կերպարը<br><b>J</b>ձայնի հետ համաժամ ընդգծում<br><b>K</b>ծանրոցի ներսը (3D)</div>
 <div id="cur"></div><div id="curDot"></div>
 <audio id="music" src="assets/audio/music-galaxy-map.mp3" loop preload="auto"></audio>
 <audio id="sfx" src="assets/audio/sfx-transition.mp3" preload="auto"></audio>
@@ -1686,9 +1728,17 @@ function scramble(node){
       const sp=document.createElement('span');sp.className='wi';sp.style.setProperty('--w',k++);sp.textContent=p;f.appendChild(sp);});t.parentNode.replaceChild(f,t);});node._w=1;node.classList.add('wwrap');}
   node.classList.remove('wgo');void node.offsetWidth;node.classList.add('wgo');
 }
-function runCounters(s){$$('.cnt',s).forEach(c=>{const to=parseFloat(c.dataset.to),dec=+(c.dataset.dec||0);c.textContent=fmt(0,dec);
-  setTimeout(()=>tween(0,to,1300,v=>c.textContent=fmt(v,dec),()=>c.textContent=fmt(to,dec)),250+Math.min(14,+c.closest('[data-a]')?.style.getPropertyValue('--i')||0)*55);});}
-
+function runCounters(s){$$('.cnt',s).forEach(c=>{const to=parseFloat(c.dataset.to),dec=+(c.dataset.dec||0),fin=fmt(to,dec);
+  const d0=250+Math.min(14,+c.closest('[data-a]')?.style.getPropertyValue('--i')||0)*55;
+  if(document.body.classList.contains('lite')||!/\d/.test(fin)){c.textContent=fmt(0,dec);setTimeout(()=>tween(0,to,1300,v=>c.textContent=fmt(v,dec),()=>c.textContent=fin),d0);return;}
+  /* odometer morph: every digit is a reel that spins and lands, right-to-left cascade with motion blur */
+  c.classList.add('odo');c.innerHTML='';const ch=[...fin];let di=0;const nd=ch.filter(x=>/\d/.test(x)).length;
+  ch.forEach(x=>{if(!/\d/.test(x)){const e=document.createElement('span');e.className='od-s';e.textContent=x;c.appendChild(e);return;}
+    const k=nd-1-di++;const loops=1+((k+di)%2);const seq=[];for(let l=0;l<loops;l++)for(let q=0;q<10;q++)seq.push(q);for(let q=0;q<=+x;q++)seq.push(q);
+    const col=document.createElement('span');col.className='od-c';const st=document.createElement('span');st.className='od-r';st.innerHTML=seq.map(q=>'<i>'+q+'</i>').join('');col.appendChild(st);c.appendChild(col);
+    const dur=900+k*170+loops*120;st.style.transform='translateY(0)';
+    setTimeout(()=>{st.style.transition=`transform ${dur}ms cubic-bezier(.16,.84,.24,1.04)`;st.style.transform=`translateY(${-(seq.length-1)*1.3}em)`;col.classList.add('spin');setTimeout(()=>col.classList.remove('spin'),dur*.62);},d0);});
+  setTimeout(()=>{c.classList.remove('odo');c.textContent=fin;},d0+900+nd*170+400);});}
 /* ====================== REVEAL ====================== */
 function reveal(s){
   if(!s||s.classList.contains('revealed'))return;
@@ -2267,12 +2317,22 @@ document.fonts&&document.fonts.ready.then(()=>{});
 <script src="assets/js/city-data.js"></script>
 <script src="assets/js/terrain-data.js"></script>
 <script src="assets/js/earth-data.js"></script>
+<script src="assets/js/yvn-data.js"></script>
 <script src="assets/js/lm3d.js"></script>
 <script src="assets/js/webgl-fluid.js"></script>
 <script src="assets/js/poster-thumbs.js"></script>
 <script src="assets/js/lm-extra.js"></script>
+<script src="assets/js/lm-city.js"></script>
 <script src="assets/js/lm-illus.js"></script>
+<script src="assets/js/vo2.js"></script>
+<script src="assets/js/lm-boot.js"></script>
+<script src="assets/js/lm-parcel.js"></script>
 <script src="assets/js/lm-audio.js"></script>
+<script src="assets/js/lm-sync.js"></script>
+<script src="assets/js/lm-space.js"></script>
+<script src="assets/js/lm-remote.js"></script>
+<script src="assets/js/lm-courier.js"></script>
+<script src="assets/js/lm-charts3d.js"></script>
 <script>(function(){const m=document.getElementById("promoModal"),v=document.getElementById("promoVid"),b=document.getElementById("promoBtn");if(!m||!b)return;let mu=false;
 function open(){m.classList.add("on");m.setAttribute("aria-hidden","false");const mus=document.getElementById("music");mu=mus&&!mus.paused;if(mu)mus.pause();document.dispatchEvent(new CustomEvent("lm:promo",{detail:true}));v.currentTime=0;v.volume=Math.min(1,(window.LMA?LMA.master:1));v.play().catch(()=>{});}
 function close(){v.pause();m.classList.remove("on");m.setAttribute("aria-hidden","true");const mus=document.getElementById("music");if(mu&&mus)mus.play().catch(()=>{});}

@@ -108,12 +108,13 @@ document.addEventListener('click',e=>{
 
 /* ---------- 3D city scenes (map + chapter fly-through) ---------- */
 (function(){if(!window.LM3D||!window.LM_CITY)return;const S=new Map();
-  {const warm=()=>{if(window.__noWarm)return;try{const t=performance.now();LM3D.warmCity&&LM3D.warmCity();window.__warmMs=performance.now()-t;}catch(e){console.warn(e)}};if('requestIdleCallback' in window)requestIdleCallback(warm,{timeout:2000});else setTimeout(warm,1200);}
+  const READY=(LM3D.loadDEM?LM3D.loadDEM():Promise.resolve()).catch(()=>{});window.__cityReady=READY;
+  {const warm=()=>{if(window.__noWarm)return;READY.then(()=>{try{const t=performance.now();LM3D.warmCity&&LM3D.warmCity();window.__warmMs=performance.now()-t;}catch(e){console.warn(e)}});};if('requestIdleCallback' in window)requestIdleCallback(warm,{timeout:2000});else setTimeout(warm,1200);}
   function get(host){if(S.has(host))return S.get(host);let sc;try{sc=new LM3D.CityScene(host,host.dataset.city);}catch(e){console.warn('3D off',e);S.set(host,null);return null;}
     {const lay=document.createElement('div');lay.style.cssText='position:absolute;inset:0;pointer-events:none;z-index:2';host.appendChild(lay);if(host.dataset.city==='map'&&host.closest('#n_map'))sc.addLabels(lay);else sc.addBeamLabels(lay);}
     S.set(host,sc);return sc;}
   document.addEventListener('lm:slide',e=>{const el=e.detail.el;S.forEach((sc,h)=>{if(sc&&!el.contains(h))sc.stop();});
-    el.querySelectorAll('.city-host').forEach(h=>{const sc=get(h);sc&&sc.start();});});
+    READY.then(()=>{if(!document.body.contains(el)||!el.classList.contains('active')&&el.dataset.cityAny!=='1'){}el.querySelectorAll('.city-host').forEach(h=>{const sc=get(h);if(!sc)return;if(window.LMCITY&&LMCITY.cfgFor)sc.set(LMCITY.cfgFor(h,el)||{});sc.start();});});});
   document.addEventListener('lm:district',e=>{S.forEach((sc,h)=>{if(sc&&h.dataset.city==='map')sc.setFocus(e.detail);});});
 })();
 
@@ -122,7 +123,9 @@ document.addEventListener('click',e=>{
   const G=new Map();
   function globe(host){if(G.has(host))return G.get(host);let g=null;try{
     if(host.dataset.globe==='world'){g=new LM3D.GlobeScene(host,{focus:[47,12],offsetX:0,points:[[52.23,21.01,0xb4ff39,1],[48.85,2.35,0xb4ff39],[51.5,-0.12,0xb4ff39],[41.9,12.5,0xb4ff39],[40.4,-3.7,0xb4ff39],[50.85,4.35,0xb4ff39],[40.18,44.51,0xff2e88,1]],
-      routes:[[[52.23,21.01],[48.85,2.35],0xb4ff39],[[52.23,21.01],[51.5,-0.12],0xb4ff39],[[52.23,21.01],[41.9,12.5],0xb4ff39],[[52.23,21.01],[40.4,-3.7],0xb4ff39],[[52.23,21.01],[50.85,4.35],0xb4ff39]]});}
+      routes:[[[52.23,21.01],[48.85,2.35],0xb4ff39],[[52.23,21.01],[51.5,-0.12],0xb4ff39],[[52.23,21.01],[41.9,12.5],0xb4ff39],[[52.23,21.01],[40.4,-3.7],0xb4ff39],[[52.23,21.01],[50.85,4.35],0xb4ff39]],
+      bars:[[52.23,21.01,61196,0xb4ff39,'61 196','InPost · Եվրոպա'],[39.5,-98.3,41000,0x00e5ff,'≈41 000','Amazon Locker · ԱՄՆ'],[40.18,44.51,67,0xff2e88,'40 → 67','Globbing · Երևան']],
+      tour:[[22,16,5],[12,-96,5],[16,42,30]]});}
     else g=new LM3D.GlobeScene(host,{focus:EVN,points:[...WH.map(p=>[...p,0x00e5ff]),[...EVN,0xb4ff39,1]],routes:WH.map((w,i)=>[w,EVN,i%2?0x00e5ff:0xb4ff39])});
   }catch(e){console.warn('globe off',e);}G.set(host,g);return g;}
   let cineT=[],door=null,city=null;

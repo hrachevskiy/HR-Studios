@@ -1,0 +1,23 @@
+<!doctype html><html lang="hy"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#04101c"><title>LAST MILE · Remote</title>
+<style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;background:radial-gradient(circle at 50% 0,#0d3550,#04101c 60%);color:#cfefff;font:500 16px system-ui,-apple-system,Segoe UI,sans-serif;overflow:hidden;user-select:none}
+.w{display:flex;flex-direction:column;height:100%;padding:max(18px,env(safe-area-inset-top)) 18px max(18px,env(safe-area-inset-bottom))}
+.top{display:flex;justify-content:space-between;align-items:center;font:700 12px ui-monospace,monospace;letter-spacing:.2em}.top b{color:#00E5FF}.dot{width:9px;height:9px;border-radius:50%;background:#ff2e88;display:inline-block;margin-right:8px}.ok .dot{background:#B4FF39;box-shadow:0 0 10px #B4FF39}
+.ttl{margin:22px 0 6px;font:800 24px/1.2 system-ui;color:#fff;min-height:58px}.cnt{font:700 15px ui-monospace,monospace;color:#B4FF39}.bar{height:4px;background:rgba(255,255,255,.1);border-radius:4px;margin:12px 0 18px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#00E5FF,#B4FF39);transition:width .4s}
+.next{flex:1;border:0;border-radius:28px;background:linear-gradient(160deg,rgba(0,229,255,.22),rgba(180,255,57,.14));border:1px solid rgba(0,229,255,.45);color:#fff;font:800 34px system-ui;letter-spacing:.06em;display:grid;place-items:center}.next:active{transform:scale(.98);background:rgba(0,229,255,.35)}
+.row{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px;margin-top:12px}.row button{height:76px;border-radius:20px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#cfefff;font:700 17px system-ui}.row button:active{background:rgba(255,255,255,.15)}
+.join{display:none;margin-top:30px}.join input{width:100%;padding:16px;border-radius:14px;border:1px solid rgba(0,229,255,.4);background:rgba(0,0,0,.3);color:#fff;font:700 20px ui-monospace,monospace;text-align:center}.join button{margin-top:10px;width:100%;height:56px;border-radius:14px;border:0;background:#00E5FF;color:#04101c;font:800 17px system-ui}</style></head>
+<body><div class="w" id="w"><div class="top"><span><span class="dot"></span><b>LAST MILE</b> · REMOTE</span><span id="tm">--:--</span></div>
+<div class="ttl" id="ttl">Միացում…</div><div class="cnt" id="cnt">— / —</div><div class="bar"><i id="bar"></i></div>
+<button class="next" id="nx">ԱՌԱՋ ›</button><div class="row"><button id="pv">‹ ՀԵՏ</button><button id="vo">🔊</button><button id="bk">◼︎</button></div>
+<div class="join" id="join"><input id="code" placeholder="կոդ" inputmode="text"><button id="go">Միանալ</button></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js"></script>
+<script>
+let conn=null;const $=i=>document.getElementById(i);
+function connect(id){const p=new Peer();p.on('open',()=>{conn=p.connect(id,{reliable:true});conn.on('open',()=>{document.body.classList.add('ok');$('ttl').textContent='Միացված է';});
+  conn.on('data',d=>{if(d.t!=='info')return;$('ttl').textContent=d.title;$('cnt').textContent=d.n+' / '+d.N;$('bar').style.width=(d.n/d.N*100)+'%';$('tm').textContent=d.timer;});
+  conn.on('close',()=>{document.body.classList.remove('ok');$('ttl').textContent='Կապը խզվեց';});});p.on('error',e=>{$('ttl').textContent='Սխալ՝ '+e.type;$('join').style.display='block';});}
+const send=c=>{if(conn&&conn.open){conn.send({cmd:c});if(navigator.vibrate)navigator.vibrate(18);}};
+$('nx').onclick=()=>send('next');$('pv').onclick=()=>send('prev');$('vo').onclick=()=>send('voice');$('bk').onclick=()=>send('black');
+const h=location.hash.slice(1);if(h)connect(h);else{$('ttl').textContent='Մուտքագրեք կոդը';$('join').style.display='block';}
+$('go').onclick=()=>{const v=$('code').value.trim();if(v)connect(v.startsWith('lastmile-')?v:'lastmile-'+v);};
+</script></body></html>

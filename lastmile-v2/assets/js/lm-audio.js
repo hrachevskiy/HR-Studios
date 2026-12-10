@@ -4,9 +4,12 @@
   const A=window.LMA;if(!A)return;
   const $=s=>document.querySelector(s);
   const mus=$('#music');
-  const vo=new Audio();vo.preload='auto';
+  const vo=new Audio();vo.preload='auto';A.vo=vo;
   let curN=-1,pend=0,speaking=false,ok={},gen=0;
-  const src=n=>'assets/audio/vo/vo-'+String(n+1).padStart(2,'0')+'.mp3';
+  // narration files are numbered by the ORIGINAL slide order; map by slide id so new slides don't shift them
+  const VO_IDS=["s0", "s1", "n_voice", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9", "s10", "s11", "s12", "s13", "n_world", "n_cine", "s14", "s15", "s16", "s17", "n_journey", "s18", "s19", "s20", "s21", "s22", "s23", "s24", "s25", "n_map", "n_ba", "s26", "s27", "s28", "s29", "s30", "s31", "s32", "s33", "s34", "n_one", "n_contrib", "s35", "s36", "n_qa", "n_lim"];
+  const SL=[...document.querySelectorAll('.slide')];
+  const src=n=>{const id=SL[n]&&SL[n].id;if(window.LM_VO2&&LM_VO2.indexOf(id)>=0)return 'assets/audio/vo2/'+id+'.mp3';const k=VO_IDS.indexOf(id);return k<0?'':'assets/audio/vo/'+(window.LM_VO_EXT&&LM_VO_EXT[id]||('vo-'+String(k+1).padStart(2,'0')+'.mp3'));};
 
   /* ---------- ducking ---------- */
   let duckRaf=0;
@@ -19,7 +22,7 @@
     const v0=vo.volume,t0=performance.now(),ms=fast?160:420;
     const my=++gen,iv=setInterval(()=>{if(my!==gen){clearInterval(iv);return;}const k=Math.max(0,Math.min(1,(performance.now()-t0)/ms));vo.volume=Math.max(0,Math.min(1,v0*(1-k)));if(k>=1){clearInterval(iv);vo.pause();}},30);
     speaking=false;ui();setDuck(1,700);}
-  function playVoice(n,delay){clearTimeout(pend);if(!A.voiceOn||ok[n]===false)return;
+  function playVoice(n,delay){clearTimeout(pend);if(!A.voiceOn||ok[n]===false||!src(n))return;
     pend=setTimeout(()=>{if(n!==curN||!A.voiceOn)return;gen++;
       vo.src=src(n);vo.currentTime=0;vo.volume=Math.min(1,A.vv());
       vo.play().then(()=>{speaking=true;ui();setDuck(.32,500);}).catch(()=>{});},delay);}
@@ -83,7 +86,7 @@ body.lite #sndPanel{backdrop-filter:none}`;
   P.querySelector('.tg').addEventListener('click',()=>{setVoice(!A.voiceOn);});
   P.addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.a;if(a==='replay'){A.voiceOn||setVoice(true);ok[curN]=undefined;playVoice(Math.max(0,curN),0);}if(a==='stop')stopVoice();});
   function setVoice(on){A.voiceOn=on;A.save();paint();if(!on)stopVoice();else if(curN>=0)playVoice(curN,200);
-    window.toast&&toast(on?'Դիկտոր՝ միացված':'Դիկտոր՝ անջատված');}
+    window.toast&&toast(on?'Դիկտոր՝ միացված':'Դիկտոր՝ անջատված');}A.setVoice=setVoice;
   function toggle(on){P.classList.toggle('on',on??!P.classList.contains('on'));}
   btn&&btn.addEventListener('click',e=>{e.stopPropagation();toggle();});
   document.addEventListener('pointerdown',e=>{if(P.classList.contains('on')&&!P.contains(e.target)&&e.target!==btn&&!(btn&&btn.contains(e.target)))toggle(false);});
