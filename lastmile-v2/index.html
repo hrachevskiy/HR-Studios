@@ -1833,6 +1833,7 @@ function start(){
 $('#startBtn').addEventListener('click',start);
 setInterval(()=>{if(!t0)return;const s=Math.floor((Date.now()-t0)/1000);$('#timer').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');},1000);
 
+window.LM_API={start:()=>start(),goTo:(i,o)=>goTo(i,o),get N(){return N},get cur(){return cur}};
 /* ====================== INPUT ====================== */
 let toastT;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),1800);}
 try{if(localStorage.getItem('lm-proj')==='1')body.classList.add('proj')}catch(e){}

@@ -1,1 +1,1 @@
-window.LM_VO2=[];// ids that have assets/audio/vo2/<id>.mp3
+window.LM_VO2=["s0", "s1", "n_voice", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9", "s10", "s11", "s12", "s13", "n_world", "n_cine", "s14", "s15", "s16", "s17", "n_journey", "s18", "s19"];// ids that have assets/audio/vo2/<id>.mp3
