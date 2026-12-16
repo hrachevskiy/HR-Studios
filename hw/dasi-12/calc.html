@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="hy"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Հաշվիչ · Թեմա 13 · Սնանկացման ռիսկ · H/R Studios</title>
+<meta name="description" content="Սնանկացման ռիսկի գնահատում 5 մոդելով՝ լուծված օրինակ և հաշվիչ ձեր թվերով · Հրաչյա Ասլանյան · H/R Studios">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050908'/%3E%3Ctext x='32' y='41' font-family='Arial' font-weight='800' font-size='22' fill='%23fff' text-anchor='middle'%3EH/R%3C/text%3E%3Cpath d='M40 10 24 54' stroke='%233dff8f' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;500;600;700;800&family=Noto+Serif+Armenian:wght@700;800&family=JetBrains+Mono:wght@500;700;800&display=swap">
+<style>
+:root{--pap:#F2ECDF;--ink:#0F2E26;--grn:#1E6B52;--red:#D9483B;--amb:#D49A2A;--mut:#6C6352;--line:#D7CBB2;--card:#FBF8F1;--ph:#3DEB9C;--f:'Noto Sans Armenian',system-ui,sans-serif;--s:'Noto Serif Armenian',Georgia,serif;--m:'JetBrains Mono',Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:400 16px/1.55 var(--f);background:var(--pap);background-image:linear-gradient(rgba(217,72,59,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(217,72,59,.08) 1px,transparent 1px),linear-gradient(rgba(217,72,59,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(217,72,59,.035) 1px,transparent 1px);background-size:50px 50px,50px 50px,10px 10px,10px 10px}
+a{color:var(--red)}
+header{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;padding:10px 22px;background:rgba(242,236,223,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .lg{font:800 14px var(--m);letter-spacing:.14em}header .lg b{color:var(--red)}header .sp{flex:1}
+.hb{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:10px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:700 13.5px var(--f);text-decoration:none;cursor:pointer}
+.hb.pri{background:var(--red);border-color:var(--red);color:#fff}
+.wrap{max-width:1240px;margin:0 auto;padding:30px 20px 90px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding:30px 0 10px}
+.kick{font:700 13px var(--m);letter-spacing:.2em;color:var(--red);text-transform:uppercase}
+h1{font:800 clamp(36px,5vw,62px)/1.06 var(--s);margin:10px 0}h1 em{font-style:normal;color:var(--red)}
+h2{font:800 32px/1.15 var(--s);margin:44px 0 14px}h2 em{font-style:normal;color:var(--red)}
+.mon{background:radial-gradient(120% 120% at 30% 20%,#123029,#0A1915);border-radius:18px;padding:20px 22px;color:#9BF7CB;border:6px solid #1d2a25}
+.mon .lb{font:700 11px var(--m);letter-spacing:.18em;color:#6fcfa3;text-transform:uppercase}
+.mon .big{font:800 44px var(--m);color:var(--ph);text-shadow:0 0 16px rgba(61,235,156,.5)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:0 10px 24px -20px rgba(60,40,10,.5)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px}.tabs button{font:700 14px var(--f);padding:9px 16px;border-radius:10px;border:2px solid var(--ink);background:var(--card);cursor:pointer;color:var(--ink)}.tabs button.on{background:var(--ink);color:#fff}
+table{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px}
+th{background:var(--ink);color:#fff;font:700 11.5px var(--m);letter-spacing:.12em;text-transform:uppercase;text-align:left;padding:10px 12px}
+td{padding:7px 12px;border-top:1px solid #E6DCC6}td.n,th.n{text-align:right;font-family:var(--m)}tr:nth-child(even) td{background:#F5EFE3}
+td.x{font:800 15px var(--m);color:var(--red);width:60px}
+input.v{width:130px;font:700 15px var(--m);color:#1F3FBF;background:#FFF6CF;border:1px solid #E5D49A;border-radius:8px;padding:6px 8px;text-align:right}
+input.v:focus{outline:2px solid var(--red)}
+.zone{display:inline-block;padding:3px 10px;border-radius:999px;font:700 12px var(--m)}.z1{background:#F8D3CE;color:#A02A1F}.z05{background:#FBE6B4;color:#7A5300}.z0{background:#CFEBDD;color:#155B40}
+.calc{font:600 14px var(--m);background:#FFF9E6;border-left:4px solid var(--amb);border-radius:8px;padding:10px 14px;margin-top:10px;line-height:1.75;overflow-x:auto;white-space:nowrap}
+.models{display:grid;gap:18px}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.mh h3{margin:0;font:800 22px var(--s)}
+.res{display:flex;gap:12px;align-items:center}.res b{font:800 26px var(--m)}
+.fx{font:800 17px var(--s);background:var(--ink);color:#fff;border-radius:10px;padding:10px 14px;margin:12px 0;overflow-x:auto;white-space:nowrap}
+.sum{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.stamp{display:inline-block;border:5px double var(--red);color:var(--red);font:800 26px var(--s);padding:6px 18px;transform:rotate(-5deg);border-radius:10px}
+.concl{border-left:4px solid var(--grn);background:#EAF4EE;border-radius:0 12px 12px 0;padding:14px 18px;margin-top:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:900px){.hero,.grid2,.sum{grid-template-columns:1fr}}
+.foot{margin-top:60px;text-align:center;font:700 12px var(--m);letter-spacing:.2em;color:var(--mut)}
+</style></head><body>
+<header><span class="lg"><b>H/R</b> STUDIOS · ԹԵՄԱ 13</span><span class="sp"></span><a class="hb" href="../../lesson-12.html">← Դաս 12</a><a class="hb" href="index.html">📋 Լուծում</a><a class="hb" href="../../t13/index.html">▶ Ներկայացում</a><a class="hb pri" href="../../files/Tema13_Snankacman_risk_Hrachya_Aslanyan.xlsx" download>⬇ Excel</a></header>
+<div class="wrap">
+ <section class="hero">
+  <div><div class="kick">Տնային աշխատանք · Լուծում + հաշվիչ</div>
+   <h1>Սնանկացման ռիսկի <em>բժշկական քարտ</em></h1>
+   <p style="font-size:18px;color:#3c3a32">Լրացրեք 15 ցուցանիշ 2 տարվա համար՝ էջը կհաշվի Ալթմանի, Ֆուլմերի, Սպրինգեյթի, Լիսի և Թաֆֆլերի մոդելները, ցույց կտա յուրաքանչյուր գործակցի հաշվարկը ձեր թվերով, գոտիները, համալիր գնահատականը և պատրաստի եզրակացություն։ Լռելյայն՝ դասախոսի օրինակը (Հրաչյա Ասլանյանի լուծումը)։</p>
+   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="hb" onclick="reset()">↺ Դասախոսի օրինակը</button><button class="hb" onclick="clearAll()">✎ Մաքրել և լրացնել իմ թվերը</button><button class="hb" onclick="copyC()" id="cp">⧉ Պատճենել եզրակացությունը</button></div></div>
+  <div class="mon" id="hm"></div>
+ </section>
+
+ <h2 id="calc">1 · Ելակետային <em>տվյալներ</em> <span style="font:600 15px var(--f);color:var(--mut)">հազ. դրամ</span></h2>
+ <div class="grid2"><div id="in1"></div><div id="in2"></div></div>
+ <div class="card" style="margin-top:14px" id="aux"></div>
+
+ <h2>2 · 5 մոդելի <em>հաշվարկը</em></h2>
+ <div class="models" id="models"></div>
+
+ <h2>3 · Համալիր <em>գնահատում</em> և եզրակացություն</h2>
+ <div class="card" id="cx"></div>
+ <div class="foot">H/R STUDIOS · ԹԵՄԱ 13 · ԻՏ-447 · ՀՐԱՉՅԱ ԱՍԼԱՆՅԱՆ</div>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const fmt=(v,d=0)=>!isFinite(v)?'—':(v<0?'−':'')+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}).replace(/,/g,' ');
+const D0={nca:[500000,600000],ca:[300000,250000],na:[730000,600000],e:[400000,100000],ncl:[240000,510000],cl:[160000,240000],ndh:[1500000,900000],rev:[1200000,570000],sp:[96000,40000],pbi:[113800,108200],pbt:[90000,10000],ebit:[110000,60000],re:[300000,20000],t:[20000,50000]};
+const L=[['nca','ՈԸԱ','Ոչ ընթացիկ ակտիվներ'],['ca','ԸԱ','Ընթացիկ ակտիվներ'],['na','ՆԱ','Նյութական ակտիվներ'],['e','ՍԿ','Սեփական կապիտալ'],['ncl','ՈԸՊ','Ոչ ընթացիկ պարտավորություններ'],['cl','ԸՊ','Ընթացիկ պարտավորություններ'],['ndh','ԶԴՀ','Զուտ դրամական հոսքեր'],
+ ['rev','ԻՀ','Իրացումից հասույթ'],['sp','ԻՇ','Իրացումից շահույթ'],['pbi','Շմինչ.%','Շահույթ մինչև տոկոսների վճարումը'],['pbt','Շմինչ.հարկ','Շահույթ մինչև հարկերի վճարումը'],['ebit','EBIT','Շահույթ մինչև հարկեր և տոկոսներ'],['re','ԿՇ','Կուտակված շահույթ'],['t','T','Վճարված տոկոսներ']];
+let D=JSON.parse(JSON.stringify(D0));
+const M=[
+ {n:'Ալթմանի մոդել (1968)',Z:'Z',c:0,th:[1.23,2.89],x:[['X₁','ՍԸԱ ÷ Ա',.717,v=>[v.wc,v.a]],['X₂','ԿՇ ÷ Ա',.847,v=>[v.re,v.a]],['X₃','Շմինչ.% ÷ Ա',3.107,v=>[v.pbi,v.a]],['X₄','ՍԿ ÷ (ՈԸՊ+ԸՊ)',.42,v=>[v.e,v.L]],['X₅','ԻՀ ÷ Ա',.995,v=>[v.rev,v.a]]]},
+ {n:'Ֆուլմերի մոդել (1984)',Z:'H',c:-3.075,th:[0],x:[['X₁','ԿՇ ÷ Ա',5.528,v=>[v.re,v.a]],['X₂','ԻՀ ÷ Ա',.212,v=>[v.rev,v.a]],['X₃','EBIT ÷ ՍԿ',.073,v=>[v.ebit,v.e]],['X₄','ԶԴՀ ÷ (ՈԸՊ+ԸՊ)',1.27,v=>[v.ndh,v.L]],['X₅','ՈԸՊ ÷ Ա',-.12,v=>[v.ncl,v.a]],['X₆','ԸՊ ÷ Ա',2.335,v=>[v.cl,v.a]],['X₇','log₁₀(ՆԱ)',.575,v=>['log',v.na]],['X₈','ՇԿ ÷ (ՈԸՊ+ԸՊ)',1.083,v=>[v.wc,v.L]],['X₉','log₁₀(EBIT ÷ T)',.894,v=>['log',v.ebit,v.t]]]},
+ {n:'Սպրինգեյթի մոդել (1978)',Z:'Z',c:0,th:[.862],x:[['X₁','ՇԿ ÷ Ա',1.03,v=>[v.wc,v.a]],['X₂','EBIT ÷ Ա',3.07,v=>[v.ebit,v.a]],['X₃','Շմինչ.հարկ ÷ ԸՊ',.66,v=>[v.pbt,v.cl]],['X₄','ԻՀ ÷ Ա',.4,v=>[v.rev,v.a]]]},
+ {n:'Լիսի մոդել (1972)',Z:'Z',c:0,th:[.037],x:[['X₁','ՇԿ ÷ Ա',.063,v=>[v.wc,v.a]],['X₂','ԻՀ ÷ Ա',.092,v=>[v.rev,v.a]],['X₃','ԿՇ ÷ Ա',.057,v=>[v.re,v.a]],['X₄','ՍԿ ÷ (ՈԸՊ+ԸՊ)',.0014,v=>[v.e,v.L]]]},
+ {n:'Թաֆֆլերի մոդել (1977)',Z:'Z',c:0,th:[.2,.3],x:[['X₁','ԻՇ ÷ ԸՊ',.53,v=>[v.sp,v.cl]],['X₂','ՇԿ ÷ (ՈԸՊ+ԸՊ)',.13,v=>[v.wc,v.L]],['X₃','ԸՊ ÷ Ա',.18,v=>[v.cl,v.a]],['X₄','ԻՀ ÷ Ա',.16,v=>[v.rev,v.a]]]}];
+const pick=i=>{const o={};for(const k in D)o[k]=+D[k][i]||0;o.a=o.nca+o.ca;o.wc=o.ca-o.cl;o.L=o.ncl+o.cl;return o};
+const xval=p=>p[0]==='log'?(p.length===3?Math.log10(p[1]/p[2]):Math.log10(p[1])):p[0]/p[1];
+const xtxt=p=>p[0]==='log'?(p.length===3?`log(${fmt(p[1])} ÷ ${fmt(p[2])})`:`log(${fmt(p[1])})`):`${fmt(p[0])} ÷ ${fmt(p[1])}`;
+const score=(m,z)=>m.th.length===2?(z<m.th[0]?1:z<=m.th[1]?.5:0):(z<m.th[0]?1:0);
+const ZN=s=>s===1?['z1','Բարձր ռիսկ']:s===.5?['z05','Անորոշության գոտի']:['z0','Ցածր ռիսկ'];
+function inputs(){const half=[L.slice(0,7),L.slice(7)];['#in1','#in2'].forEach((id,h)=>{$(id).innerHTML=`<table><tr><th>Նշ.</th><th>Ցուցանիշ</th><th class="n">2024</th><th class="n">2025</th></tr>${half[h].map(([k,c,n])=>`<tr><td class="x">${c}</td><td>${n}</td><td class="n"><input class="v" data-k="${k}" data-i="0" value="${D[k][0]}"></td><td class="n"><input class="v" data-k="${k}" data-i="1" value="${D[k][1]}"></td></tr>`).join('')}</table>`});
+ document.querySelectorAll('input.v').forEach(el=>el.addEventListener('input',()=>{D[el.dataset.k][+el.dataset.i]=parseFloat(el.value.replace(/\s/g,''))||0;run()}))}
+let CONC='';
+function run(){const V=[pick(0),pick(1)];
+ $('#aux').innerHTML=`<b>Օժանդակ մեծություններ</b><div class="calc">Ա = ՈԸԱ + ԸԱ · 2024՝ ${fmt(V[0].nca)} + ${fmt(V[0].ca)} = <b>${fmt(V[0].a)}</b> · 2025՝ ${fmt(V[1].nca)} + ${fmt(V[1].ca)} = <b>${fmt(V[1].a)}</b><br>ՇԿ (ՍԸԱ) = ԸԱ − ԸՊ · 2024՝ ${fmt(V[0].ca)} − ${fmt(V[0].cl)} = <b>${fmt(V[0].wc)}</b> · 2025՝ ${fmt(V[1].ca)} − ${fmt(V[1].cl)} = <b>${fmt(V[1].wc)}</b><br>ՈԸՊ + ԸՊ · 2024՝ <b>${fmt(V[0].L)}</b> · 2025՝ <b>${fmt(V[1].L)}</b> · Հաշվեկշռի ստուգում (Ա − ՍԿ − ՈԸՊ − ԸՊ)՝ ${fmt(V[0].a-V[0].e-V[0].L)} / ${fmt(V[1].a-V[1].e-V[1].L)} ${Math.abs(V[0].a-V[0].e-V[0].L)+Math.abs(V[1].a-V[1].e-V[1].L)<1?'✓':'⚠ հաշվեկշիռը չի համընկնում'}</div>`;
+ const R=M.map(m=>[0,1].map(i=>{const xs=m.x.map(x=>xval(x[3](V[i])));const z=xs.reduce((s,x,j)=>s+x*m.x[j][2],0)+m.c;return{xs,z,s:score(m,z)}}));
+ $('#models').innerHTML=M.map((m,k)=>{const fl=`${m.Z} = `+m.x.map((x,i)=>`${i?(x[2]<0?' − ':' + '):''}${Math.abs(x[2])}·${x[0]}`).join('')+(m.c?` − ${Math.abs(m.c)}`:'');
+  const rows=m.x.map((x,j)=>`<tr><td class="x">${x[0]}</td><td><b>${x[1]}</b></td>${[0,1].map(i=>`<td class="n" style="font-size:13px;color:var(--mut)">${xtxt(x[3](V[i]))} =</td><td class="n"><b>${R[k][i].xs[j].toFixed(3)}</b></td>`).join('')}</tr>`).join('');
+  const line=i=>`${2024+i}՝ ${m.Z} = `+m.x.map((x,j)=>`${j?(x[2]<0?' − ':' + '):''}${Math.abs(x[2])}×${R[k][i].xs[j].toFixed(3)}`).join('')+(m.c?` − ${Math.abs(m.c)}`:'')+` = <b>${R[k][i].z.toFixed(3)}</b>`;
+  return `<div class="card"><div class="mh"><h3>${m.n}</h3><div class="res">${[0,1].map(i=>`<span><span style="font:700 12px var(--m);color:var(--mut)">${2024+i}</span> <b style="color:${R[k][i].s===1?'var(--red)':R[k][i].s===.5?'#9A6A00':'var(--grn)'}">${R[k][i].z.toFixed(3)}</b> <span class="zone ${ZN(R[k][i].s)[0]}">${ZN(R[k][i].s)[1]}</span></span>`).join('<span style="color:var(--mut)">→</span>')}</div></div>
+  <div class="fx">${fl}</div><table><tr><th>X</th><th>Բանաձև</th><th class="n" colspan="2">2024</th><th class="n" colspan="2">2025</th></tr>${rows}</table>
+  <div class="calc">${line(0)}<br>${line(1)}</div><div style="font-size:13.5px;color:var(--mut);margin-top:8px">Շեմեր՝ ${m.th.length===2?`< ${m.th[0]} — բարձր ռիսկ · ${m.th[0]}–${m.th[1]} — անորոշություն · > ${m.th[1]} — ցածր ռիսկ`:`< ${m.th[0]} — ռիսկ · > ${m.th[0]} — ցածր ռիսկ`}</div></div>`}).join('');
+ const S=[0,1].map(i=>R.reduce((s,r)=>s+r[i].s,0)),vd=s=>s<=1?'ռիսկ չկա':s<=3?'միջին ռիսկ':'բարձր ռիսկ';
+ const risky=M.filter((m,k)=>R[k][1].s===1).map(m=>m.n.split(' (')[0]),unc=M.filter((m,k)=>R[k][1].s===.5).map(m=>m.n.split(' (')[0]),okm=M.filter((m,k)=>R[k][1].s===0).map(m=>m.n.split(' (')[0]);
+ const az=R[0];
+ CONC=`Սնանկացման ռիսկը գնահատվել է 5 մոդելով։ Ալթմանի Z-ը ${az[0].z.toFixed(3)}-ից ${az[1].z>az[0].z?'աճել':'նվազել'} է ${az[1].z.toFixed(3)} (${ZN(az[1].s)[1].toLowerCase()}), Ֆուլմերի H-ը՝ ${R[1][0].z.toFixed(3)} → ${R[1][1].z.toFixed(3)}, Սպրինգեյթի Z-ը՝ ${R[2][0].z.toFixed(3)} → ${R[2][1].z.toFixed(3)}, Լիսի Z-ը՝ ${R[3][0].z.toFixed(3)} → ${R[3][1].z.toFixed(3)}, Թաֆֆլերի Z-ը՝ ${R[4][0].z.toFixed(3)} → ${R[4][1].z.toFixed(3)}։ `+
+  (risky.length?`2025թ.-ին սնանկացման ռիսկ են ցույց տալիս ${risky.join(', ')}${unc.length?`, անորոշության գոտում է ${unc.join(', ')}`:''}${okm.length?`, իսկ ${okm.join(', ')} ռիսկ չեն արձանագրում`:''}։ `:'2025թ.-ին մոդելներից ոչ մեկը բարձր ռիսկ չի ցույց տալիս։ ')+
+  `Համալիր գնահատմամբ միավորների գումարը ${S[0].toFixed(1)}-ից դարձել է ${S[1].toFixed(1)}, այսինքն՝ «${vd(S[0])}» → «${vd(S[1])}»։ Շրջանառու կապիտալը ${fmt(V[0].wc)} → ${fmt(V[1].wc)}, սեփական կապիտալը ${fmt(V[0].e)} → ${fmt(V[1].e)}, հասույթը ${fmt(V[0].rev)} → ${fmt(V[1].rev)}։ Քանի որ մոդելները տարբեր արդյունքներ են տալիս, անհրաժեշտ է կիրառել դրանց համադրությունը։`;
+ $('#cx').innerHTML=`<div class="sum"><table><tr><th>Մոդել</th><th style="text-align:center">2024</th><th style="text-align:center">2025</th></tr>${M.map((m,k)=>`<tr><td>${m.n}</td>${[0,1].map(i=>`<td style="text-align:center"><span class="zone ${ZN(R[k][i].s)[0]}">${R[k][i].s}</span></td>`).join('')}</tr>`).join('')}<tr><td><b>Գումար</b></td><td style="text-align:center"><b>${S[0].toFixed(1)}</b></td><td style="text-align:center"><b>${S[1].toFixed(1)}</b></td></tr></table>
+  <div style="text-align:center;align-self:center"><div style="font:700 12px var(--m);letter-spacing:.18em;color:var(--mut)">ԱԽՏՈՐՈՇՈՒՄ 2025</div><div class="stamp" style="margin:16px 0">${vd(S[1]).toUpperCase()}</div><div style="font-size:13px;color:var(--mut)">≤ 1 → ռիսկ չկա · 1–3 → միջին · &gt; 3 → բարձր</div></div></div><div class="concl"><b>Եզրակացություն.</b> ${CONC}</div>`;
+ $('#hm').innerHTML=`<div class="lb">Կենդանի մոնիտոր · 2025</div>${M.map((m,k)=>`<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed rgba(111,207,163,.2)"><span class="lb">${m.n.split(' (')[0]}</span><b style="font:800 20px var(--m);color:${R[k][1].s===1?'#FF7466':R[k][1].s===.5?'#FFC857':'#3DEB9C'}">${R[k][1].z.toFixed(3)}</b></div>`).join('')}<div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:10px"><div><div class="lb">Միավոր</div><div class="big">${S[1].toFixed(1)}</div></div><div style="font:800 22px var(--f);color:${S[1]<=1?'#3DEB9C':S[1]<=3?'#FFC857':'#FF7466'}">${vd(S[1]).toUpperCase()}</div></div>`}
+function reset(){D=JSON.parse(JSON.stringify(D0));inputs();run()}
+function clearAll(){for(const k in D)D[k]=[0,0];inputs();run();document.querySelector('input.v').focus()}
+function copyC(){navigator.clipboard&&navigator.clipboard.writeText(CONC);$('#cp').textContent='✓ Պատճենված է';setTimeout(()=>$('#cp').textContent='⧉ Պատճենել եզրակացությունը',1500)}
+reset();
+</script></body></html>
