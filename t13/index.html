@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="hy"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Թեմա 13 · Սնանկացման ռիսկի ախտորոշում · Ներկայացում · H/R Studios</title>
+<meta name="description" content="Կազմակերպության սնանկացման ռիսկի գնահատում՝ Ալթմանի, Ֆուլմերի, Սպրինգեյթի, Լիսի և Թաֆֆլերի մոդելներով · Հրաչյա Ասլանյան · H/R Studios">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050908'/%3E%3Ctext x='32' y='41' font-family='Arial' font-weight='800' font-size='22' fill='%23fff' text-anchor='middle'%3EH/R%3C/text%3E%3Cpath d='M40 10 24 54' stroke='%233dff8f' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;500;600;700;800;900&family=Noto+Serif+Armenian:wght@600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap">
+<style>
+:root{--pap:#F2ECDF;--pap2:#E8DFCC;--ink:#0F2E26;--grn:#1E6B52;--grn2:#2E8C6A;--red:#D9483B;--red2:#F07A6B;--amb:#D49A2A;--mut:#6C6352;--line:#D7CBB2;--mon:#0B1C18;--mon2:#11292300;--ph:#3DEB9C;--ph2:#9BF7CB;
+--f:'Noto Sans Armenian','Segoe UI',system-ui,sans-serif;--s:'Noto Serif Armenian',Georgia,serif;--m:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#1a1612;color:var(--ink);font-family:var(--f);overflow:hidden;-webkit-font-smoothing:antialiased}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:50% 50%;background:var(--pap);overflow:hidden;border-radius:6px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.num{font-family:var(--m);font-variant-numeric:tabular-nums}
+/* ECG paper */
+.paper{position:absolute;inset:0;background-image:linear-gradient(rgba(217,72,59,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(217,72,59,.10) 1px,transparent 1px),linear-gradient(rgba(217,72,59,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(217,72,59,.045) 1px,transparent 1px);background-size:50px 50px,50px 50px,10px 10px,10px 10px;opacity:.9}
+.vig{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(110,80,40,.16));pointer-events:none}
+.top{position:absolute;left:0;right:0;top:0;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;font:700 12px var(--m);letter-spacing:.18em;color:var(--mut);z-index:5;border-bottom:1px solid var(--line);background:rgba(242,236,223,.85)}
+.top b{color:var(--red)}.top .live{display:flex;align-items:center;gap:8px}.top .live i{width:8px;height:8px;border-radius:50%;background:var(--red);animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.25}}
+.prog{position:absolute;left:0;top:44px;height:3px;background:var(--red);z-index:6;transition:width .5s;width:0}
+.ecgbar{position:absolute;left:0;right:0;bottom:0;height:62px;z-index:4;pointer-events:none}
+.ecgbar path{fill:none;stroke:var(--red);stroke-width:2.2;stroke-linejoin:round;stroke-dasharray:3200;stroke-dashoffset:3200;animation:ecg 3.2s linear infinite;opacity:.55}
+@keyframes ecg{to{stroke-dashoffset:0}}
+.pager{position:absolute;right:40px;bottom:18px;font:700 13px var(--m);color:var(--mut);z-index:6}.pager b{color:var(--red)}
+.slide{position:absolute;inset:46px 0 0;padding:44px 80px 76px;display:flex;flex-direction:column;justify-content:center;opacity:0;visibility:hidden;transition:opacity .55s,visibility 0s .55s}
+.slide.on{opacity:1;visibility:visible;transition:opacity .55s}
+.slide>*{position:relative;z-index:1}
+/* reveal */
+.r{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.r.l{transform:translateX(-36px)}.r.rt{transform:translateX(36px)}.r.z{transform:scale(.92)}
+.on .r{opacity:1;transform:none}
+.d1{transition-delay:.12s!important}.d2{transition-delay:.3s!important}.d3{transition-delay:.48s!important}.d4{transition-delay:.66s!important}.d5{transition-delay:.84s!important}.d6{transition-delay:1.02s!important}.d7{transition-delay:1.2s!important}
+/* type */
+.kick{font:700 14px var(--m);letter-spacing:.22em;color:var(--red);text-transform:uppercase;display:flex;align-items:center;gap:12px}
+.kick svg{width:42px;height:16px}.kick svg path{fill:none;stroke:var(--red);stroke-width:2.2}
+h1{font-family:var(--s);font-size:78px;line-height:1.04;font-weight:800;margin:16px 0 0;letter-spacing:-.01em}
+h2{font-family:var(--s);font-size:50px;line-height:1.1;font-weight:800;margin:12px 0 24px}
+h1 em,h2 em{font-style:normal;color:var(--red)}h2 i{font-style:normal;color:var(--grn)}
+p.lead{font-size:22px;line-height:1.55;color:#3c3a32;max-width:860px;margin:0}
+.cols{display:grid;gap:22px}.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}.c5{grid-template-columns:repeat(5,1fr)}
+.card{background:#FBF8F1;border:1px solid var(--line);border-radius:14px;padding:22px 24px;box-shadow:0 1px 0 #fff inset,0 10px 24px -18px rgba(60,40,10,.4)}
+.card h3{margin:0 0 8px;font-size:22px}.card p{margin:0;font-size:16px;line-height:1.55;color:#433f35}
+.tag{display:inline-flex;align-items:center;gap:6px;font:700 11px var(--m);letter-spacing:.16em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--ink);color:#fff}
+.tag.red{background:var(--red)}.tag.amb{background:var(--amb)}.tag.grn{background:var(--grn)}
+ul.li{margin:10px 0 0;padding:0;list-style:none}ul.li li{position:relative;padding:7px 0 7px 26px;font-size:17px;line-height:1.45;border-bottom:1px dashed var(--line)}
+ul.li li::before{content:"";position:absolute;left:4px;top:16px;width:10px;height:10px;border-radius:50%;border:2.5px solid var(--red)}
+ul.li.g li::before{border-color:var(--grn)}
+/* monitor */
+.mon{background:radial-gradient(120% 120% at 30% 20%,#123029,#0A1915);border-radius:18px;padding:20px 22px;color:var(--ph2);border:6px solid #1d2a25;box-shadow:inset 0 0 40px rgba(61,235,156,.08),0 20px 40px -20px rgba(0,0,0,.6);position:relative;overflow:hidden}
+.mon::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 2px,transparent 2px 4px);pointer-events:none}
+.mon .lb{font:700 11px var(--m);letter-spacing:.2em;color:#6fcfa3;text-transform:uppercase}
+.mon .big{font:800 54px var(--m);color:var(--ph);text-shadow:0 0 18px rgba(61,235,156,.55);line-height:1}
+.mon .big.bad{color:#FF7466;text-shadow:0 0 18px rgba(255,90,70,.6)}.mon .big.mid{color:#FFC857;text-shadow:0 0 18px rgba(255,200,80,.5)}
+.mon svg.trace path{fill:none;stroke:var(--ph);stroke-width:2.4;filter:drop-shadow(0 0 4px rgba(61,235,156,.8))}
+/* tables */
+table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:15.5px;background:#FBF8F1;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.t th{background:var(--ink);color:#fff;font:700 12px var(--m);letter-spacing:.12em;text-transform:uppercase;text-align:left;padding:10px 12px}
+table.t td{padding:8px 12px;border-top:1px solid #E6DCC6}table.t td.n,table.t th.n{text-align:right;font-family:var(--m)}
+table.t tr:nth-child(even) td{background:#F5EFE3}table.t td.x{font:800 16px var(--m);color:var(--red)}
+table.t tr.tot td{background:var(--ink);color:#fff;font-weight:800}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:2px solid var(--ink);border-radius:10px;font-size:16px;background:#FBF8F1}
+.pill b{color:var(--red)}
+.zone{display:inline-block;padding:3px 10px;border-radius:999px;font:700 12px var(--m);letter-spacing:.06em}
+.z1{background:#F8D3CE;color:#A02A1F}.z05{background:#FBE6B4;color:#7A5300}.z0{background:#CFEBDD;color:#155B40}
+.formula{font-family:var(--s);font-weight:800;font-size:30px;background:var(--ink);color:#fff;border-radius:14px;padding:16px 24px;text-align:center;letter-spacing:.01em}
+.formula small{display:block;font:600 13px var(--m);letter-spacing:.14em;color:#9BC9B3;margin-bottom:6px}
+.thr{margin-top:14px;font:700 14px var(--m);color:#7A5300;background:#FBE6B4;border-radius:10px;padding:10px 14px;line-height:1.5}
+.yt{display:inline-flex;border:2px solid var(--ink);border-radius:10px;overflow:hidden}.yt button{font:700 14px var(--m);padding:8px 16px;border:0;background:#FBF8F1;cursor:pointer;color:var(--ink)}.yt button.on{background:var(--ink);color:#fff}
+.stamp{display:inline-block;border:5px double var(--red);color:var(--red);font:800 30px var(--s);padding:8px 22px;transform:rotate(-6deg);border-radius:10px;letter-spacing:.04em;opacity:.92}
+.on .stamp{animation:stamp .6s 1s both cubic-bezier(.2,1.6,.4,1)}@keyframes stamp{from{transform:rotate(-6deg) scale(2.4);opacity:0}}
+.bar{height:16px;border-radius:5px;background:var(--grn2);transform-origin:left;transform:scaleX(0);transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.on .bar{transform:scaleX(1)}
+.home{position:fixed;left:16px;bottom:14px;z-index:20;color:#d9cfbb;text-decoration:none;font:600 13px var(--f);padding:8px 14px;border:1px solid #4a4035;border-radius:8px;background:#221d18}
+.nav{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:8px;z-index:20}.nav button{width:46px;height:38px;border-radius:8px;border:1px solid #4a4035;background:#221d18;color:#e8dfcc;font-size:18px;cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--red)}
+.sl{display:grid;grid-template-columns:230px 1fr 120px;gap:14px;align-items:center;font-size:16px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.sl output{font:800 16px var(--m);text-align:right}
+.rx{font:800 120px var(--s);color:var(--red);line-height:.8}
+.step{display:flex;gap:14px;align-items:flex-start}.step b.n{flex:none;width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:800 17px var(--m)}
+.heart{animation:hb 1.1s infinite}@keyframes hb{0%,100%{transform:scale(1)}15%{transform:scale(1.12)}30%{transform:scale(1)}45%{transform:scale(1.07)}}
+.imgf{border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 40px -24px rgba(60,40,10,.6);background:#efe5d0}
+.imgf img{width:100%;height:100%;object-fit:cover;display:block}
+</style></head>
+<body>
+<a class="home" href="../lesson-12.html">← Դաս 12</a>
+<div id="stage">
+<div class="paper"></div><div class="vig"></div>
+<div class="top"><span><b>H/R STUDIOS</b> · ԹԵՄԱ 13 · ԴԱՍ 12</span><span class="live"><i></i>ՖԻՆԱՆՍԱԿԱՆ ԱԽՏՈՐՈՇՈՒՄ · ՔԱՐՏ № 05</span></div>
+<div class="prog" id="prog"></div>
+
+<!-- 1 COVER -->
+<section class="slide">
+ <div style="display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center">
+  <div>
+   <div class="kick r"><svg viewBox="0 0 42 16"><path d="M0 8h12l3-6 4 12 4-10 3 4h16"/></svg>Տնտեսական գործունեության վերլուծություն · Թեմա 13</div>
+   <h1 class="r d1">Սնանկացման<br>ռիսկի <em>ախտորոշում</em></h1>
+   <p class="lead r d2" style="margin-top:22px">Ինչու են ընկերությունները «հիվանդանում», ինչ «կենսական ցուցանիշներ» է չափում վերլուծաբանը և ինչպես են 5 մոդելները մեկ թվով գնահատում սնանկացման վտանգը։</p>
+   <div class="r d3" style="margin-top:30px;display:flex;gap:12px;flex-wrap:wrap"><span class="pill">Կատարող՝ <b>Հրաչյա Ասլանյան</b></span><span class="pill">ԻՏ-447 · № 5</span><span class="pill">Դասախոս՝ Օ. Ա. Գալստյան</span></div>
+  </div>
+  <div class="r rt d2">
+   <div class="mon" style="height:520px">
+    <div style="display:flex;justify-content:space-between"><span class="lb">Հիվանդ՝ «XXX» ՍՊԸ</span><span class="lb">2024 → 2025</span></div>
+    <svg class="trace" viewBox="0 0 600 170" style="width:100%;height:170px;margin:14px 0"><path id="covtrace" d=""/></svg>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+     <div><div class="lb">Z · Ալթման</div><div class="big num" id="cvA">2.798</div></div>
+     <div><div class="lb">Համալիր միավոր</div><div class="big num mid" id="cvS">0.5</div></div>
+     <div><div class="lb">Շրջանառու կապիտալ</div><div class="big num" style="font-size:34px" id="cvW">140 000</div></div>
+     <div><div class="lb">Ախտորոշում</div><div class="big" style="font:800 26px var(--f);margin-top:8px" id="cvV">Կայուն</div></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 2 WHAT IS -->
+<section class="slide">
+ <div class="kick r"><svg viewBox="0 0 42 16"><path d="M0 8h12l3-6 4 12 4-10 3 4h16"/></svg>01 · Ի՞նչ է սնանկացումը</div>
+ <h2 class="r d1">Երբ ընկերությունը <em>չի կարողանում վճարել</em></h2>
+ <div style="display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:stretch">
+  <div class="card r l d2"><p style="font-size:20px;line-height:1.6">Սնանկացումը տնտեսագիտական և իրավական երևույթ է․ կազմակերպությունը <b>չի կարողանում կատարել իր ֆինանսական պարտավորությունները</b> վարկատուների, գործընկերների կամ պետության նկատմամբ։ Այն սովորաբար առաջանում է ֆինանսական կայունության խախտման, եկամուտների նվազման և պարտավորությունների ավելացման արդյունքում։</p>
+   <div class="cols c3" style="margin-top:22px;gap:14px">
+    <div><span class="tag red">01</span><p style="margin-top:8px;font-size:15px">Եկամուտները նվազում են</p></div>
+    <div><span class="tag red">02</span><p style="margin-top:8px;font-size:15px">Պարտքերը կուտակվում են</p></div>
+    <div><span class="tag red">03</span><p style="margin-top:8px;font-size:15px">Կայունությունը խախտվում է</p></div>
+   </div></div>
+  <div class="r rt d3" style="display:grid;gap:16px">
+   <div class="mon"><div class="lb">Առողջ ընկերություն · կայուն ռիթմ</div><svg class="trace" viewBox="0 0 520 90" style="width:100%;height:90px"><path d="M0 50h40l8-6 8 6h20l6-36 8 70 8-34h40l8-6 8 6h20l6-36 8 70 8-34h40l8-6 8 6h20l6-36 8 70 8-34h40l8-6 8 6h20l6-36 8 70 8-34h34"/></svg></div>
+   <div class="mon"><div class="lb" style="color:#ff9a8f">Ճգնաժամ · ռիթմը թուլանում է</div><svg class="trace" viewBox="0 0 520 90" style="width:100%;height:90px"><path style="stroke:#FF7466;filter:drop-shadow(0 0 4px rgba(255,100,80,.8))" d="M0 50h40l8-6 8 6h20l6-30 8 54 8-28h50l8-4 8 4h20l5-16 7 26 7-12h60l6-6 6 10 6-4h60h150"/></svg></div>
+   <p style="font-size:15px;color:var(--mut);margin:0">Սնանկացման ռիսկի գնահատումը թույլ է տալիս «ռիթմի խանգարումը» նկատել <b>նախքան</b> պարտատերերը դատարան կդիմեն։</p>
+  </div>
+ </div>
+</section>
+
+<!-- 3 CAUSES -->
+<section class="slide">
+ <div class="kick r"><svg viewBox="0 0 42 16"><path d="M0 8h12l3-6 4 12 4-10 3 4h16"/></svg>02 · Ախտածին գործոններ</div>
+ <h2 class="r d1">Սնանկացման <em>ներքին</em> և <i>արտաքին</i> պատճառները</h2>
+ <div class="cols c2">
+  <div class="card r l d2" style="border-top:6px solid var(--ink)"><div style="display:flex;justify-content:space-between;align-items:center"><h3>Ներքին գործոններ</h3><span class="tag">կառավարելի</span></div>
+   <ul class="li g"><li><b>Ֆինանսական կառավարում</b>՝ պլանավորման բացակայություն, դրամական հոսքերի չվերահսկում, ծախսերի անհիմն աճ</li><li><b>Ռազմավարական սխալներ</b>՝ պահանջարկի սխալ գնահատում, երկարաժամկետ պլանի բացակայություն</li><li><b>Ցածր մրցունակություն</b>՝ որակ, տեխնոլոգիաներ, կառավարման համակարգ</li><li><b>Արտադրական խնդիրներ</b>՝ հնացած տեխնոլոգիա, մատակարարման խափանումներ, աշխատուժի ոչ արդյունավետ օգտագործում</li></ul></div>
+  <div class="card r rt d3" style="border-top:6px solid var(--red)"><div style="display:flex;justify-content:space-between;align-items:center"><h3>Արտաքին գործոններ</h3><span class="tag red">չկառավարվող</span></div>
+   <ul class="li"><li><b>Տնտեսական ճգնաժամ</b>՝ սպառողական պահանջարկի անկում, վաճառքների կրճատում</li><li><b>Գնաճ և տոկոսադրույքներ</b>՝ ծախսերի և վարկերի թանկացում</li><li><b>Փոխարժեքի տատանումներ</b>՝ ներմուծման և արտահանման ռիսկեր</li><li><b>Հարկային, քաղաքական և իրավական փոփոխություններ</b>՝ հատկապես ծանր փոքր և միջին ընկերությունների համար</li></ul></div>
+ </div>
+ <p class="r d4" style="margin:18px 0 0;font-size:17px;color:var(--mut)">Եզրակացություն՝ սնանկացումը <b style="color:var(--ink)">բազմագործոն գործընթաց է</b>․ գործոնների ժամանակին վերլուծությունը և արդյունավետ կառավարումը ֆինանսական կայունության պահպանման պայմանն է։</p>
+</section>
+
+<!-- 4 VITALS -->
+<section class="slide">
+ <div class="kick r"><svg viewBox="0 0 42 16"><path d="M0 8h12l3-6 4 12 4-10 3 4h16"/></svg>03 · Կենսական ցուցանիշներ</div>
+ <h2 class="r d1">Ինչ է «չափում» <em>վերլուծաբանը</em></h2>
+ <div class="cols c4" id="vitals"></div>
+ <div class="r d6" style="margin-top:26px">
+  <div style="font:700 13px var(--m);letter-spacing:.18em;color:var(--mut);margin-bottom:10px">ՌԻՍԿԵՐԻ ԿԱՌԱՎԱՐՄԱՆ ԳՈՐԾԸՆԹԱՑԸ</div>
+  <div class="cols c4" style="gap:12px">
+   <div class="step"><b class="n">1</b><div><b>Հայտնաբերում</b><br><span style="color:var(--mut);font-size:15px">ֆինանսական, շուկայական, գործառնական ռիսկեր</span></div></div>
+   <div class="step"><b class="n">2</b><div><b>Գնահատում</b><br><span style="color:var(--mut);font-size:15px">գործակիցներ և մոդելներ</span></div></div>
+   <div class="step"><b class="n">3</b><div><b>Նվազեցում</b><br><span style="color:var(--mut);font-size:15px">կանխարգելիչ միջոցառումներ</span></div></div>
+   <div class="step"><b class="n" style="background:var(--red)">4</b><div><b>Վերահսկում</b><br><span style="color:var(--mut);font-size:15px">շարունակական մոնիթորինգ</span></div></div>
+  </div></div>
+</section>
+
+<!-- 5 MODELS TIMELINE -->
+<section class="slide">
+ <div class="kick r"><svg viewBox="0 0 42 16"><path d="M0 8h12l3-6 4 12 4-10 3 4h16"/></svg>04 · Ախտորոշման մեթոդներ</div>
+ <h2 class="r d1">5 մոդել՝ <em>մեկ ինտեգրալ թիվ</em></h2>
+ <p class="lead r d2" style="margin-bottom:26px">Յուրաքանչյուր մոդել վերցնում է 4–9 ֆինանսական գործակից, բազմապատկում կշիռներով և գումարում․ ստացված Z-ը համեմատվում է մոդելի <b>շեմի</b> հետ։</p>
+ <div style="position:relative">
+  <div class="r d3" style="position:absolute;left:0;right:0;top:46px;height:4px;background:linear-gradient(90deg,var(--grn),var(--amb),var(--red))"></div>
+  <div class="cols c5" id="tl"></div>
+ </div>
+</section>
+
+<!-- 6 ANAMNESIS DATA -->
+<section class="slide">
+ <div class="kick r"><svg viewBox="0 0 42 16"><path d="M0 8h12l3-6 4 12 4-10 3 4h16"/></svg>05 · Անամնեզ · դասախոսի օրինակ</div>
+ <h2 class="r d1">Ելակետային տվյալներ <span style="font:600 20px var(--f);color:var(--mut)">հազ. դրամ</span></h2>
+ <div class="r d2" id="dtab"></div>
+</section>
+
+<!-- 7 ALTMAN -->
+<section class="slide" data-model="0"></section>
+<!-- 8 FULMER -->
+<section class="slide" data-model="1"></section>
+<!-- 9 SPRINGATE -->
+<section class="slide" data-model="2"></section>
+<!-- 10 LIS -->
+<section class="slide" data-model="3"></section>
+<!-- 11 TAFFLER -->
+<section class="slide" data-model="4"></section>
+
+<!-- 12 COMPLEX -->
+<section class="slide">
+ <div class="kick r"><svg viewBox="0 0 42 16"><path d="M0 8h12l3-6 4 12 4-10 3 4h16"/></svg>11 · Կոնսիլիում</div>
+ <h2 class="r d1">Համալիր գնահատում՝ <em>5 կարծիք, 1 ախտորոշում</em></h2>
+ <div style="display:grid;grid-template-columns:1.25fr .75fr;gap:30px;align-items:center">
+  <div class="r l d2" id="cx"></div>
+  <div class="r rt d3" style="text-align:center">
+   <div class="card"><div style="font:700 13px var(--m);letter-spacing:.18em;color:var(--mut)">ՄԻԱՎՈՐՆԵՐԻ ԳՈՒՄԱՐ</div>
+    <div style="display:flex;justify-content:center;gap:28px;margin:12px 0"><div><div class="num" style="font-size:58px;font-weight:800;color:var(--grn)" id="s24">0.5</div><div style="color:var(--mut)">2024</div></div><div style="font-size:50px;color:var(--mut);align-self:center">→</div><div><div class="num" style="font-size:58px;font-weight:800;color:var(--red)" id="s25">2.5</div><div style="color:var(--mut)">2025</div></div></div>
+    <div class="stamp" id="stmp">ՄԻՋԻՆ ՌԻՍԿ</div>
+    <p style="margin-top:18px;font-size:14px;color:var(--mut)">Կանոն՝ ≤ 1 → ռիսկ չկա · 1–3 → միջին ռիսկ · &gt; 3 → բարձր ռիսկ<br>Միավոր՝ 0 — նորմա, 0.5 — անորոշություն, 1 — ռիսկ</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 13 SIMULATOR -->
+<section class="slide">
+ <div class="kick r"><svg viewBox="0 0 42 16"><path d="M0 8h12l3-6 4 12 4-10 3 4h16"/></svg>12 · Ինտերակտիվ · «Ի՞նչ կլինի, եթե…»</div>
+ <h2 class="r d1">Բուժիր ընկերությունը՝ <em>շարժիր սահիչները</em></h2>
+ <div style="display:grid;grid-template-columns:1fr .9fr;gap:34px;align-items:start">
+  <div class="card r l d2" id="sim"></div>
+  <div class="r rt d3"><div class="mon" id="simmon"></div>
+   <button class="pill" style="margin-top:14px;cursor:pointer" onclick="simReset()">↺ Վերադարձնել 2025-ի տվյալները</button></div>
+ </div>
+</section>
+
+<!-- 14 WHY -->
+<section class="slide">
+ <div class="kick r"><svg viewBox="0 0 42 16"><path d="M0 8h12l3-6 4 12 4-10 3 4h16"/></svg>13 · Ախտորոշում</div>
+ <h2 class="r d1">Ինչու է ընկերությունը <em>«հիվանդացել»</em></h2>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px">
+  <div class="card r l d2"><h3>Հիմնական ցուցանիշների փոփոխությունը, %</h3><div id="why"></div></div>
+  <div class="card r rt d3"><h3>Ալթմանի Z-ի անկումն ըստ գործոնների</h3><p style="font-size:14px;color:var(--mut)">wᵢ × (Xᵢ₂₀₂₅ − Xᵢ₂₀₂₄) · ընդհանուր ΔZ = <b class="num" id="dz"></b></p><div id="wf" style="margin-top:10px"></div></div>
+ </div>
+</section>
+
+<!-- 15 RX -->
+<section class="slide">
+ <div style="display:grid;grid-template-columns:.3fr 1fr;gap:30px;align-items:start">
+  <div class="r l"><div class="rx">℞</div><div class="kick" style="margin-top:20px">14 · Դեղատոմս</div></div>
+  <div>
+   <h2 class="r d1" style="margin-top:0">Ինչ <em>«բուժում»</em> է պետք</h2>
+   <div class="cols c2" style="gap:16px">
+    <div class="card r d2"><span class="tag red">ՇՏԱՊ</span><h3 style="margin-top:10px">Վերականգնել շրջանառու կապիտալը</h3><p>ՇԿ-ն 140 000-ից իջել է 10 000․ կարճաժամկետ պարտքերը վերաֆինանսավորել երկարաժամկետ աղբյուրներով կամ համալրել սեփական կապիտալը։</p></div>
+    <div class="card r d3"><span class="tag amb">ԿԱՐԵՎՈՐ</span><h3 style="margin-top:10px">Բարձրացնել իրացումը</h3><p>Հասույթը 1.2 մլն-ից իջել է 570 հազ.․ ակտիվների շրջանառելիությունը 1.5 → 0.67։ Պետք է ավելացնել վաճառքը և ազատվել չաշխատող ակտիվներից։</p></div>
+    <div class="card r d4"><span class="tag amb">ԿԱՐԵՎՈՐ</span><h3 style="margin-top:10px">Վերահսկել տոկոսային ծախսերը</h3><p>Վճարված տոկոսները 20 000 → 50 000, EBIT/T ծածկույթը 5.5 → 1.2։ Վերանայել վարկային պայմանները։</p></div>
+    <div class="card r d5"><span class="tag grn">ԿԱՆԽԱՐԳԵԼՈՒՄ</span><h3 style="margin-top:10px">Շահույթը վերաներդնել</h3><p>Կուտակված շահույթը 300 000 → 20 000․ շահույթը չբաշխել, այլ ուղղել կապիտալի ամրապնդմանը, պարբերաբար հաշվել 5 մոդելը։</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 16 END -->
+<section class="slide">
+ <div class="kick r"><svg viewBox="0 0 42 16"><path d="M0 8h12l3-6 4 12 4-10 3 4h16"/></svg>15 · Ամփոփում</div>
+ <h2 class="r d1">Ինչ <em>սովորեցինք</em></h2>
+ <div class="cols c2" style="gap:18px">
+  <div class="card r d2"><h3>01 · Պատճառներ</h3><p>Սնանկացումը բազմագործոն է․ ներքին (կառավարում, ռազմավարություն, մրցունակություն) և արտաքին (ճգնաժամ, գնաճ, տոկոսներ, օրենքներ) գործոններ։</p></div>
+  <div class="card r d3"><h3>02 · Ցուցանիշներ</h3><p>Իրացվելիությունը, վճարունակությունը, կայունությունը և շահութաբերությունը ընկերության «կենսական ցուցանիշներն» են։</p></div>
+  <div class="card r d4"><h3>03 · Մոդելներ</h3><p>Ալթման (5 գործ., 1.23 / 2.9), Ֆուլմեր (9, 0), Սպրինգեյթ (4, 0.862), Լիս (4, 0.037), Թաֆֆլեր (4, 0.2 / 0.3)։</p></div>
+  <div class="card r d5"><h3>04 · Համալիր</h3><p>Մոդելները կարող են չհամընկնել․ միավորների գումարով ստացանք 0.5 → 2.5, այսինքն՝ կայուն վիճակից անցում միջին ռիսկի։</p></div>
+ </div>
+ <div class="r d6" style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+  <a class="pill" style="text-decoration:none;color:inherit" href="../files/Tema13_Snankacman_risk_Hrachya_Aslanyan.xlsx" download>📊 Excel լուծումը</a>
+  <a class="pill" style="text-decoration:none;color:inherit" href="../hw/dasi-12/index.html">🩺 Ստուգել ձեր թվերով</a>
+  <a class="pill" style="text-decoration:none;color:inherit" href="../materials/t12/HR_Das12_konspekt.pdf" target="_blank">📄 Կոնսպեկտ (PDF)</a>
+  <a class="pill" style="text-decoration:none;color:inherit" href="../lesson-12.html">← Դասի էջ</a>
+  <span style="margin-left:auto;font:700 14px var(--m);color:var(--mut)">Շնորհակալություն · H/R Studios</span>
+ </div>
+</section>
+
+<svg class="ecgbar" viewBox="0 0 1600 62" preserveAspectRatio="none"><path d="M0 40h150l10-8 10 8h30l8-30 10 48 10-26h140l10-8 10 8h30l8-30 10 48 10-26h140l10-8 10 8h30l8-30 10 48 10-26h140l10-8 10 8h30l8-30 10 48 10-26h140l10-8 10 8h30l8-30 10 48 10-26h300"/></svg>
+<div class="pager"><b id="pn">01</b> / <span id="pt">16</span></div>
+</div>
+<div class="nav"><button onclick="go(cur-1)" aria-label="Նախորդ">‹</button><button onclick="toggleFs()" aria-label="Լիաէկրան">⛶</button><button onclick="go(cur+1)" aria-label="Հաջորդ">›</button></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fmt=(v,d=0)=>(v<0?'−':'')+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}).replace(/,/g,' ');
+/* ---------- data (դասախոսի օրինակ, հազ. դրամ) ---------- */
+const D0={nca:[500000,600000],ca:[300000,250000],na:[730000,600000],e:[400000,100000],ncl:[240000,510000],cl:[160000,240000],ndh:[1500000,900000],rev:[1200000,570000],sp:[96000,40000],pbi:[113800,108200],pbt:[90000,10000],ebit:[110000,60000],re:[300000,20000],t:[20000,50000]};
+const LBL=[['nca','ՈԸԱ','Ոչ ընթացիկ ակտիվներ'],['ca','ԸԱ','Ընթացիկ ակտիվներ'],['a','Ա','Ակտիվներ'],['na','ՆԱ','Նյութական ակտիվներ'],['e','ՍԿ','Սեփական կապիտալ'],['ncl','ՈԸՊ','Ոչ ընթացիկ պարտավորություններ'],['cl','ԸՊ','Ընթացիկ պարտավորություններ'],['ndh','ԶԴՀ','Զուտ դրամական հոսքեր'],['rev','ԻՀ','Իրացումից հասույթ'],['sp','ԻՇ','Իրացումից շահույթ'],['pbi','Շմինչ.%','Շահույթ մինչև տոկոսներ'],['pbt','Շմինչ.հարկ','Շահույթ մինչև հարկեր'],['ebit','EBIT','Շահույթ մինչև հարկեր և տոկոսներ'],['re','ԿՇ','Կուտակված շահույթ'],['t','T','Վճարված տոկոսներ']];
+function pick(D,i){const o={};for(const k in D)o[k]=D[k][i];o.a=o.nca+o.ca;o.wc=o.ca-o.cl;o.L=o.ncl+o.cl;return o}
+const MODELS=[
+ {n:'Ալթմանի մոդել',y:1968,Z:'Z',c:0,acc:'80–90%',th:[1.23,2.89],zones:['Բարձր ռիսկ','Անորոշության գոտի','Ցածր ռիսկ'],range:[0,4],
+  x:[['X₁','ՍԸԱ ÷ Ա','Սեփական ընթացիկ ակտիվների կշիռը',.717,v=>v.wc/v.a],['X₂','ԿՇ ÷ Ա','Կուտակված շահույթի կշիռը',.847,v=>v.re/v.a],['X₃','Շմինչ.% ÷ Ա','Մինչև տոկոսները շահույթի կշիռը',3.107,v=>v.pbi/v.a],['X₄','ՍԿ ÷ (ՈԸՊ+ԸՊ)','Սեփական / փոխառու կապիտալ',.42,v=>v.e/v.L],['X₅','ԻՀ ÷ Ա','Ակտիվների շրջանառելիություն',.995,v=>v.rev/v.a]],
+  note:'Էդվարդ Ալթմանի դասական դիսկրիմինանտ մոդելը (1968) սնանկացման կանխատեսման ամենատարածված գործիքն է․ ոչ բորսայական ընկերությունների տարբերակում X₄-ում վերցվում է սեփական կապիտալի հաշվեկշռային արժեքը։'},
+ {n:'Ֆուլմերի մոդել',y:1984,Z:'H',c:-3.075,acc:'98%',th:[0],zones:['Բարձր ռիսկ','Ցածր ռիսկ'],range:[-2,10],
+  x:[['X₁','ԿՇ ÷ Ա','Չբաշխված շահույթի կշիռը',5.528,v=>v.re/v.a],['X₂','ԻՀ ÷ Ա','Ակտիվների շրջանառելիություն',.212,v=>v.rev/v.a],['X₃','EBIT ÷ ՍԿ','EBIT՝ սեփական կապիտալի հաշվով',.073,v=>v.ebit/v.e],['X₄','ԶԴՀ ÷ (ՈԸՊ+ԸՊ)','Դրամական հոսքեր՝ պարտքի հաշվով',1.27,v=>v.ndh/v.L],['X₅','ՈԸՊ ÷ Ա','Երկարաժամկետ պարտք / ակտիվ',-.12,v=>v.ncl/v.a],['X₆','ԸՊ ÷ Ա','Կարճաժամկետ պարտք / ակտիվ',2.335,v=>v.cl/v.a],['X₇','log(ՆԱ)','Ընկերության չափը',.575,v=>Math.log10(v.na)],['X₈','ՇԿ ÷ (ՈԸՊ+ԸՊ)','Շրջանառու կապիտալ / պարտք',1.083,v=>v.wc/v.L],['X₉','log(EBIT ÷ T)','Տոկոսների ծածկույթ',.894,v=>Math.log10(v.ebit/v.t)]],
+  note:'Ինը ցուցանիշ, հաշվի է առնում ընկերության չափը (նյութական ակտիվների լոգարիթմ) և պարտքի սպասարկումը․ հատկապես հարմար է փոքր և միջին ձեռնարկությունների համար։'},
+ {n:'Սպրինգեյթի մոդել',y:1978,Z:'Z',c:0,acc:'92.5%',th:[.862],zones:['Բարձր ռիսկ','Ցածր ռիսկ'],range:[0,2.5],
+  x:[['X₁','ՇԿ ÷ Ա','Շրջանառու կապիտալի կշիռը',1.03,v=>v.wc/v.a],['X₂','EBIT ÷ Ա','EBIT-ի կշիռը ակտիվներում',3.07,v=>v.ebit/v.a],['X₃','Շմինչ.հարկ ÷ ԸՊ','Շահույթ՝ կարճաժամկետ պարտքի հաշվով',.66,v=>v.pbt/v.cl],['X₄','ԻՀ ÷ Ա','Ակտիվների շրջանառելիություն',.4,v=>v.rev/v.a]],
+  note:'Գորդոն Սպրինգեյթը (Կանադա) վերանայեց Ալթմանի մոդելը և թողեց 4 առավել նշանակալի գործակից։'},
+ {n:'Լիսի մոդել',y:1972,Z:'Z',c:0,acc:'—',th:[.037],zones:['Բարձր ռիսկ','Ցածր ռիսկ'],range:[0,.25],
+  x:[['X₁','ՇԿ ÷ Ա','Շրջանառու կապիտալի կշիռը',.063,v=>v.wc/v.a],['X₂','ԻՀ ÷ Ա','Ակտիվների շրջանառելիություն*',.092,v=>v.rev/v.a],['X₃','ԿՇ ÷ Ա','Կուտակված շահույթի կշիռը',.057,v=>v.re/v.a],['X₄','ՍԿ ÷ (ՈԸՊ+ԸՊ)','Սեփական / փոխառու կապիտալ',.0014,v=>v.e/v.L]],
+  note:'Ալթմանի մոդելի ադապտացիա Մեծ Բրիտանիայի համար՝ շեշտը իրացվելիության և շահութաբերության վրա։ * X₂-ը հաշվված է դասախոսի օրինակի պես՝ ԻՀ ÷ Ա։'},
+ {n:'Թաֆֆլերի մոդել',y:1977,Z:'Z',c:0,acc:'97%',th:[.2,.3],zones:['Բարձր ռիսկ','Անորոշության գոտի','Ցածր ռիսկ'],range:[0,.8],
+  x:[['X₁','ԻՇ ÷ ԸՊ','Իրացումից շահույթ՝ ԸՊ-ի հաշվով',.53,v=>v.sp/v.cl],['X₂','ՇԿ ÷ (ՈԸՊ+ԸՊ)','Շրջանառու կապիտալ՝ պարտքի հաշվով',.13,v=>v.wc/v.L],['X₃','ԸՊ ÷ Ա','Կարճաժամկետ պարտքի կշիռը',.18,v=>v.cl/v.a],['X₄','ԻՀ ÷ Ա','Ակտիվների շրջանառելիություն',.16,v=>v.rev/v.a]],
+  note:'Ռիչարդ Թաֆֆլերի մոդելը (Մեծ Բրիտանիա) հաշվի է առնում պարտքերի սպասարկման կարողությունը և ակտիվների շրջանառելիությունը։'}];
+function calc(m,v){const xs=m.x.map(x=>x[4](v));const z=xs.reduce((s,x,i)=>s+x*m.x[i][3],0)+m.c;return{xs,z}}
+function score(m,z){if(m.th.length===2)return z<m.th[0]?1:(z<=m.th[1]?.5:0);return z<m.th[0]?1:0}
+const ZN=s=>s===1?['z1','Բարձր ռիսկ']:s===.5?['z05','Անորոշության գոտի']:['z0','Ցածր ռիսկ'];
+const V=[pick(D0,0),pick(D0,1)];
+const RES=MODELS.map(m=>[0,1].map(i=>{const r=calc(m,V[i]);r.s=score(m,r.z);return r}));
+const KICK='<svg viewBox="0 0 42 16"><path d="M0 8h12l3-6 4 12 4-10 3 4h16"/></svg>';
+
+/* ---------- cover ---------- */
+(function(){const p=[];let x=0;const beat=(amp)=>{p.push(`${x},90`);x+=30;p.push(`${x},90`);x+=8;p.push(`${x},${90-amp}`);x+=8;p.push(`${x},${90+amp*.7}`);x+=8;p.push(`${x},90`);x+=26};
+ [60,58,55,50,44,36,28,20,14,8].forEach(beat);while(x<600){p.push(`${x},90`);x+=40}
+ $('#covtrace').setAttribute('d','M'+p.join(' L'));
+ const z=RES[0],sum=[0,1].map(i=>RES.reduce((s,r)=>s+r[i].s,0));let k=0;
+ setInterval(()=>{k^=1;const i=k;$('#cvA').textContent=z[i].z.toFixed(3);$('#cvA').className='big num'+(z[i].s===1?' bad':z[i].s===.5?' mid':'');
+  $('#cvS').textContent=sum[i].toFixed(1);$('#cvS').className='big num'+(sum[i]>1?' bad':' mid');$('#cvW').textContent=fmt(V[i].wc);
+  $('#cvV').textContent=sum[i]<=1?'Կայուն · 2024':sum[i]<=3?'Միջին ռիսկ · 2025':'Բարձր ռիսկ';$('#cvV').style.color=sum[i]<=1?'#3DEB9C':'#FFC857'},2600)})();
+
+/* ---------- vitals ---------- */
+(function(){const it=[['Իրացվելիություն','ԸԱ ÷ ԸՊ',v=>v.ca/v.cl,2,'Կարճաժամկետ պարտքերը փակելու կարողություն'],['Վճարունակություն','ՍԿ ÷ (ՈԸՊ+ԸՊ)',v=>v.e/v.L,3,'Սեփական կապիտալ՝ ամբողջ պարտքի հաշվով'],['Շրջանառելիություն','ԻՀ ÷ Ա',v=>v.rev/v.a,2,'Ակտիվների 1 դրամը քանի դրամ հասույթ է բերում'],['Շահութաբերություն','EBIT ÷ Ա',v=>v.ebit/v.a*100,1,'Ակտիվների շահութաբերություն, %']];
+ $('#vitals').innerHTML=it.map((r,i)=>{const a=r[2](V[0]),b=r[2](V[1]),dn=b<a;return `<div class="mon r d${i+2}"><div class="lb">${r[0]}</div><div style="font:600 13px var(--m);color:#8fd9b6;margin:4px 0 10px">${r[1]}</div>
+ <div style="display:flex;align-items:baseline;gap:10px"><span class="num" style="font-size:26px;color:#9BF7CB">${a.toFixed(r[3])}</span><span style="color:#6fcfa3">→</span><span class="big num ${dn?'bad':''}" style="font-size:44px">${b.toFixed(r[3])}</span></div>
+ <div style="font-size:13px;color:#8fbfa8;margin-top:10px;line-height:1.4">${r[4]}</div><div style="margin-top:8px;font:800 14px var(--m);color:${dn?'#FF7466':'#3DEB9C'}">${dn?'▼':'▲'} ${fmt((b-a)/Math.abs(a)*100,1)}%</div></div>`}).join('')})();
+
+/* ---------- timeline ---------- */
+(function(){const ord=[0,3,4,2,1];$('#tl').innerHTML=ord.map((k,i)=>{const m=MODELS[k];return `<div class="r d${i+3}" style="text-align:center"><div style="width:96px;height:96px;margin:0 auto;border-radius:50%;background:${['#1E6B52','#2E8C6A','#D49A2A','#C9752E','#D9483B'][i]};color:#fff;display:grid;place-items:center;font:800 26px var(--m);box-shadow:0 0 0 8px var(--pap)">${m.y}</div>
+ <div class="card" style="margin-top:16px;padding:16px"><h3 style="font-size:20px">${m.n.replace(' մոդել','')}</h3><div style="font:800 32px var(--m);color:var(--red)">${m.x.length}<span style="font-size:14px;color:var(--mut)"> գործ.</span></div>
+ <div style="font-size:14px;color:var(--mut);margin-top:6px">Շեմ՝ <b style="color:var(--ink)">${m.th.join(' / ')}</b><br>Ճշգրտություն՝ ${m.acc}</div></div></div>`}).join('')})();
+
+/* ---------- data table ---------- */
+(function(){const mx=Math.max(...LBL.map(([k])=>{const a=V[0][k],b=V[1][k];return Math.abs((b-a)/a)}));
+ const rows=LBL.map(([k,c,n])=>{const a=V[0][k],b=V[1][k],p=(b-a)/a;return `<tr><td class="x">${c}</td><td>${n}</td><td class="n">${fmt(a)}</td><td class="n">${fmt(b)}</td><td style="width:300px"><div style="display:flex;align-items:center;gap:8px"><div style="flex:1;height:12px;position:relative;background:#EDE4D2;border-radius:4px"><div class="bar" style="position:absolute;top:0;height:12px;${p<0?'right:50%':'left:50%'};width:${Math.abs(p)/mx*50}%;background:${p<0?'var(--red)':'var(--grn2)'};transform-origin:${p<0?'right':'left'}"></div><div style="position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:var(--ink)"></div></div><b class="num" style="width:74px;text-align:right;color:${p<0?'var(--red)':'var(--grn)'}">${p>0?'+':''}${fmt(p*100,0)}%</b></div></td></tr>`}).join('');
+ $('#dtab').innerHTML=`<table class="t" style="font-size:14px"><tr><th>Նշ.</th><th>Ցուցանիշ</th><th class="n">2024</th><th class="n">2025</th><th>Փոփոխություն</th></tr>${rows}<tr class="tot"><td>ՇԿ</td><td>Շրջանառու կապիտալ = ԸԱ − ԸՊ</td><td class="n">${fmt(V[0].wc)}</td><td class="n">${fmt(V[1].wc)}</td><td><b class="num">${fmt((V[1].wc-V[0].wc)/V[0].wc*100,0)}%</b></td></tr></table>`})();
+
+/* ---------- model slides ---------- */
+function scale(m,vals){const [lo,hi]=m.range,W=620,X=v=>40+(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo)*(W-80);const t=m.th;
+ let seg='';const cut=[lo,...t,hi],col=t.length===2?['#D9483B','#D49A2A','#2E8C6A']:['#D9483B','#2E8C6A'];
+ for(let i=0;i<cut.length-1;i++)seg+=`<rect x="${X(cut[i])}" y="58" width="${X(cut[i+1])-X(cut[i])}" height="22" fill="${col[i]}" opacity=".9"/>`;
+ const ticks=t.map(v=>`<line x1="${X(v)}" x2="${X(v)}" y1="50" y2="88" stroke="#0F2E26" stroke-width="2"/><text x="${X(v)}" y="108" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#0F2E26">${v}</text>`).join('');
+ const mk=vals.map((v,i)=>`<g class="mk" style="transform:translateX(${X(v)}px);transition:transform 1.4s cubic-bezier(.2,.8,.2,1) ${.4+i*.3}s"><path d="M0 52 l-11 -20 h22z" fill="${i?'#D9483B':'#0F2E26'}"/><text x="0" y="24" text-anchor="middle" font-family="JetBrains Mono" font-weight="800" font-size="16" fill="${i?'#D9483B':'#0F2E26'}">${i?'2025':'2024'}</text></g>`).join('');
+ return `<svg viewBox="0 0 ${W} 120" style="width:100%"><rect x="40" y="58" width="${W-80}" height="22" rx="4" fill="#ddd"/>${seg}${ticks}${mk}</svg>`}
+$$('[data-model]').forEach(sec=>{const k=+sec.dataset.model,m=MODELS[k],R=RES[k];
+ const head=`<div class="kick r">${KICK}${String(k+6).padStart(2,'0')} · Մոդել ${k+1} / 5 · ${m.y}</div><h2 class="r d1" style="margin-bottom:16px">${m.n.replace('մոդել','<em>մոդել</em>')}</h2>`;
+ const fl=`${m.Z} = `+m.x.map((x,i)=>`${i?(x[3]<0?' − ':' + '):''}${Math.abs(x[3])}${x[0]}`).join('')+(m.c?` − ${Math.abs(m.c)}`:'');
+ const rows=m.x.map((x,i)=>`<tr><td class="x">${x[0]}</td><td><b>${x[1]}</b><br><span style="font-size:12.5px;color:var(--mut)">${x[2]}</span></td><td class="n">${x[3]}</td><td class="n">${R[0].xs[i].toFixed(3)}</td><td class="n">${R[1].xs[i].toFixed(3)}</td><td class="n" style="color:${x[3]*(R[1].xs[i]-R[0].xs[i])<0?'var(--red)':'var(--grn)'}"><b>${fmt(x[3]*(R[1].xs[i]-R[0].xs[i]),3)}</b></td></tr>`).join('');
+ const big=m.x.length>6;
+ const tbl=`<table class="t" style="font-size:${big?13:14.5}px"><tr><th>X</th><th>Բանաձև</th><th class="n">w</th><th class="n">2024</th><th class="n">2025</th><th class="n">Δ(w·X)</th></tr>${rows}${m.c?`<tr><td></td><td>Ազատ անդամ</td><td class="n">${m.c}</td><td class="n">—</td><td class="n">—</td><td></td></tr>`:''}<tr class="tot"><td>${m.Z}</td><td>Ինտեգրալ ցուցանիշ</td><td></td><td class="n">${R[0].z.toFixed(3)}</td><td class="n">${R[1].z.toFixed(3)}</td><td class="n">${fmt(R[1].z-R[0].z,3)}</td></tr></table>`;
+ const mon=`<div class="mon"><div style="display:flex;justify-content:space-between"><span class="lb">${m.Z} · 2024</span><span class="lb">${m.Z} · 2025</span></div>
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;margin:6px 0 4px"><span class="big num ${R[0].s===1?'bad':R[0].s===.5?'mid':''}">${R[0].z.toFixed(3)}</span><span style="font:800 28px var(--m);color:#6fcfa3">→</span><span class="big num ${R[1].s===1?'bad':R[1].s===.5?'mid':''}">${R[1].z.toFixed(3)}</span></div>
+  <div style="display:flex;justify-content:space-between"><span class="zone ${ZN(R[0].s)[0]}">${ZN(R[0].s)[1]}</span><span class="zone ${ZN(R[1].s)[0]}">${ZN(R[1].s)[1]}</span></div></div>`;
+ sec.innerHTML=head+`<div style="display:grid;grid-template-columns:${big?'1.15fr .85fr':'1.05fr .95fr'};gap:28px;align-items:start">
+  <div class="r l d2"><div class="formula" style="font-size:${fl.length>80?17:27}px;margin-bottom:14px"><small>ԲԱՆԱՁԵՎ</small>${fl}</div>${tbl}</div>
+  <div class="r rt d3">${mon}<div class="card" style="margin-top:14px;padding:14px 18px"><div style="font:700 12px var(--m);letter-spacing:.16em;color:var(--mut)">ԳՆԱՀԱՏՄԱՆ ՍԱՆԴՂԱԿ</div>${scale(m,[R[0].z,R[1].z])}
+  <p style="font-size:14.5px;margin-top:4px">${m.note}</p><div class="thr">Շեմեր՝ ${m.th.length===2?`< ${m.th[0]} — ${m.zones[0].toLowerCase()} · ${m.th[0]}–${m.th[1]} — անորոշություն · > ${m.th[1]} — ցածր ռիսկ`:`< ${m.th[0]} — ռիսկ · > ${m.th[0]} — ցածր ռիսկ`} · ճշգրտություն՝ ${m.acc}</div></div></div></div>`});
+/* markers start at left, animate when slide shown */
+function arm(sec,on){sec.querySelectorAll('.mk').forEach(g=>{if(!g.dataset.t)g.dataset.t=g.style.transform;g.style.transform=on?g.dataset.t:'translateX(40px)'})}
+
+/* ---------- complex ---------- */
+(function(){const S=[0,1].map(i=>RES.reduce((s,r)=>s+r[i].s,0));$('#s24').textContent=S[0].toFixed(1);$('#s25').textContent=S[1].toFixed(1);
+ $('#stmp').textContent=S[1]<=1?'ՌԻՍԿ ՉԿԱ':S[1]<=3?'ՄԻՋԻՆ ՌԻՍԿ':'ԲԱՐՁՐ ՌԻՍԿ';
+ const cell=(r)=>{const z=ZN(r.s);return `<td style="text-align:center"><div class="num" style="font-weight:800;font-size:18px">${r.z.toFixed(3)}</div><span class="zone ${z[0]}">${r.s} · ${z[1]}</span></td>`};
+ $('#cx').innerHTML=`<table class="t"><tr><th>Մոդել</th><th class="n" style="text-align:center">2024</th><th style="text-align:center">2025</th></tr>${MODELS.map((m,k)=>`<tr><td><b style="font-size:17px">${m.n}</b><br><span style="font-size:13px;color:var(--mut)">${m.x.length} գործակից · շեմ ${m.th.join(' / ')}</span></td>${cell(RES[k][0])}${cell(RES[k][1])}</tr>`).join('')}<tr class="tot"><td>Միավորների գումար</td><td style="text-align:center" class="num">${S[0].toFixed(1)} · ռիսկ չկա</td><td style="text-align:center" class="num">${S[1].toFixed(1)} · միջին ռիսկ</td></tr></table>`})();
+
+/* ---------- simulator ---------- */
+const SIM=[['rev','Իրացումից հասույթ (ԻՀ)',200000,1500000,10000],['e','Սեփական կապիտալ (ՍԿ)',20000,500000,10000],['cl','Ընթացիկ պարտավորություններ (ԸՊ)',60000,400000,10000],['re','Կուտակված շահույթ (ԿՇ)',0,400000,10000],['ebit','EBIT',0,200000,5000]];
+const SD={};
+function simReset(){Object.assign(SD,JSON.parse(JSON.stringify(D0)));SIM.forEach(([k])=>{const el=$('#r_'+k);if(el){el.value=SD[k][1]}});simRun()}
+function simRun(){SIM.forEach(([k])=>{SD[k][1]=+$('#r_'+k).value;$('#o_'+k).textContent=fmt(SD[k][1])});
+ // keep balance: liabilities change → adjust nca so that A = E + NCL + CL
+ const v=pick(SD,1);v.a=v.e+v.ncl+v.cl;v.nca=v.a-v.ca;v.L=v.ncl+v.cl;v.wc=v.ca-v.cl;v.pbi=v.ebit+ (D0.pbi[1]-D0.ebit[1]);v.pbt=v.ebit-v.t;v.sp=v.ebit*(D0.sp[1]/D0.ebit[1]);
+ let sum=0;const rows=MODELS.map(m=>{const r=calc(m,v),s=score(m,r.z);sum+=s;const z=ZN(s);return `<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px dashed rgba(111,207,163,.2)"><span class="lb" style="font-size:12px">${m.n}</span><span><b class="num" style="font-size:22px;color:${s===1?'#FF7466':s===.5?'#FFC857':'#3DEB9C'}">${isFinite(r.z)?r.z.toFixed(3):'—'}</b></span></div>`}).join('');
+ const vv=sum<=1?['ՌԻՍԿ ՉԿԱ','#3DEB9C']:sum<=3?['ՄԻՋԻՆ ՌԻՍԿ','#FFC857']:['ԲԱՐՁՐ ՌԻՍԿ','#FF7466'];
+ $('#simmon').innerHTML=`<div class="lb">Կենդանի մոնիտոր · 2025</div>${rows}<div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:12px"><div><div class="lb">Միավոր</div><div class="big num" style="color:${vv[1]}">${sum.toFixed(1)}</div></div><div style="font:800 26px var(--f);color:${vv[1]}">${vv[0]}</div></div>
+ <div style="font-size:12px;color:#8fbfa8;margin-top:8px">Ակտիվները հավասարակշռվում են պասիվների հետ (Ա = ՍԿ + ՈԸՊ + ԸՊ), իսկ շահույթի մյուս տեսակները փոխվում են EBIT-ին համամասնորեն։</div>`}
+(function(){$('#sim').innerHTML='<h3>2025թ. տվյալները</h3><p style="font-size:14px;color:var(--mut)">Փորձեք գտնել այն համադրությունը, որով ընկերությունը դուրս կգա ռիսկի գոտուց։</p>'+SIM.map(([k,l,a,b,s])=>`<div class="sl"><span>${l}</span><input type="range" id="r_${k}" min="${a}" max="${b}" step="${s}" oninput="simRun()"><output class="num" id="o_${k}"></output></div>`).join('');simReset()})();
+
+/* ---------- why ---------- */
+(function(){const it=[['ՇԿ',V[0].wc,V[1].wc],['ԿՇ',V[0].re,V[1].re],['ՍԿ',V[0].e,V[1].e],['ԻՀ',V[0].rev,V[1].rev],['EBIT',V[0].ebit,V[1].ebit],['ՈԸՊ',V[0].ncl,V[1].ncl],['T',V[0].t,V[1].t]];
+ $('#why').innerHTML=it.map(([n,a,b],i)=>{const p=(b-a)/a*100;return `<div style="display:grid;grid-template-columns:70px 1fr 80px;gap:10px;align-items:center;margin:9px 0"><b class="num">${n}</b><div style="height:18px;background:#EDE4D2;border-radius:4px;position:relative"><div class="bar" style="height:18px;width:${Math.min(100,Math.abs(p)/160*100)}%;background:${p<0?'var(--red)':'var(--amb)'};transition-delay:${.4+i*.1}s"></div></div><b class="num" style="text-align:right;color:${p<0?'var(--red)':'#9A6A00'}">${p>0?'+':''}${p.toFixed(0)}%</b></div>`}).join('')+'<p style="font-size:13px;color:var(--mut);margin-top:10px">Կարմիր՝ «առողջ» ցուցանիշների անկում, դեղին՝ բեռի (պարտք, տոկոս) աճ։</p>';
+ const m=MODELS[0],R=RES[0],d=m.x.map((x,i)=>x[3]*(R[1].xs[i]-R[0].xs[i])),mx=Math.max(...d.map(Math.abs));$('#dz').textContent=fmt(R[1].z-R[0].z,3);
+ $('#wf').innerHTML=m.x.map((x,i)=>`<div style="display:grid;grid-template-columns:44px 1fr 80px;gap:10px;align-items:center;margin:12px 0"><b class="num" style="color:var(--red)">${x[0]}</b><div style="height:22px;position:relative"><div class="bar" style="position:absolute;right:0;height:22px;width:${Math.abs(d[i])/mx*100}%;background:${d[i]<0?'var(--red)':'var(--grn2)'};transform-origin:right;transition-delay:${.5+i*.12}s"></div></div><b class="num" style="text-align:right">${fmt(d[i],3)}</b></div><div style="font-size:12.5px;color:var(--mut);margin:-8px 0 0 54px">${x[2]}</div>`).join('')})();
+
+/* ---------- engine ---------- */
+const stage=$('#stage'),S=$$('.slide');let cur=0;
+function fit(){const k=Math.min(innerWidth/1600,(innerHeight-56)/900);stage.style.transform=`translate(-50%,calc(-50% - 22px)) scale(${k})`}
+addEventListener('resize',fit);fit();$('#pt').textContent=String(S.length).padStart(2,'0');
+S.forEach(s=>arm(s,false));
+function go(i){i=Math.max(0,Math.min(S.length-1,i));S[cur].classList.remove('on');arm(S[cur],false);cur=i;S[cur].classList.add('on');setTimeout(()=>arm(S[cur],true),60);
+ $('#pn').textContent=String(cur+1).padStart(2,'0');$('#prog').style.width=((cur+1)/S.length*100)+'%';history.replaceState(null,'','#'+(cur+1))}
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1)}if(['ArrowLeft','PageUp'].includes(e.key))go(cur-1);if(e.key==='f')toggleFs();if(e.key==='Home')go(0)});
+let tx=null;addEventListener('touchstart',e=>{if(e.target.type!=='range')tx=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(cur+(d<0?1:-1));tx=null});
+stage.addEventListener('click',e=>{if(e.target.closest('input,button,a,.card,table'))return;go(cur+(e.clientX>innerWidth/2?1:-1))});
+function toggleFs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}
+go(Math.max(0,(parseInt(location.hash.slice(1))||1)-1));
+</script>
+</body></html>
