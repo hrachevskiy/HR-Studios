@@ -47,7 +47,7 @@ button{font-family:inherit}
    linear-gradient(0deg,rgba(3,6,14,.65) 0%,rgba(3,6,14,0) 30%),
    radial-gradient(ellipse at 50% 50%,transparent 60%,rgba(0,0,0,.45) 100%);
   opacity:0;transition:opacity 1.2s var(--ease)}
-.slide.revealed .shade{opacity:1}
+:is(.slide,.pg).revealed .shade{opacity:1}
 .slide.full .shade{background:linear-gradient(0deg,rgba(3,6,14,.78) 0%,rgba(3,6,14,.35) 45%,rgba(3,6,14,.55) 100%),radial-gradient(ellipse at 50% 45%,transparent 50%,rgba(0,0,0,.5) 100%)}
 .slide.center .shade{background:radial-gradient(ellipse at 50% 50%,rgba(3,6,14,.55) 0%,rgba(3,6,14,.25) 55%,rgba(0,0,0,.55) 100%)}
 .scan{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.028) 0 1px,transparent 1px 3px)}
@@ -59,7 +59,7 @@ button{font-family:inherit}
 
 /* ================= REVEAL SYSTEM ================= */
 [data-a]{opacity:0}
-.slide.revealed [data-a]{animation:var(--anim,aUp) .8s var(--ease) both;animation-delay:calc(min(var(--i,0),14)*55ms + var(--d,0ms))}
+:is(.slide,.pg).revealed [data-a]{animation:var(--anim,aUp) .8s var(--ease) both;animation-delay:calc(min(var(--i,0),14)*55ms + var(--d,0ms))}
 .wi{display:inline-block;white-space:pre}h2.ttl.wwrap em{background:none;-webkit-background-clip:border-box;background-clip:border-box}h2.ttl em .wi{background:linear-gradient(90deg,var(--cyan),var(--lime));-webkit-background-clip:text;background-clip:text;color:transparent}.wgo .wi{animation:wIn .7s var(--ease) both;animation-delay:calc(var(--w)*45ms + 80ms)}
 @keyframes wIn{from{opacity:0;transform:translate3d(0,.42em,0)}to{opacity:1;transform:none}}
 [data-a="left"]{--anim:aLeft}[data-a="right"]{--anim:aRight}[data-a="zoom"]{--anim:aZoom}
@@ -123,7 +123,7 @@ h2.ttl em{font-style:normal;background:linear-gradient(90deg,var(--cyan),var(--l
 .chips{display:flex;flex-wrap:wrap;gap:12px}
 .bar-i{height:8px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:10px}
 .bar-i i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--cyan),var(--lime));box-shadow:0 0 14px var(--cyan);transition:width 1.4s var(--ease) .6s}
-.slide.revealed .bar-i i{width:var(--w)}
+:is(.slide,.pg).revealed .bar-i i{width:var(--w)}
 .quote{border-left:3px solid var(--lime);padding:6px 0 6px 26px;font:500 25px/1.5 var(--arm);color:#f0f7ff}
 .quote::before{content:"“";font:800 70px/0 var(--disp);color:var(--lime);vertical-align:-30px;margin-right:6px}
 
@@ -154,12 +154,12 @@ svg.chart{width:100%;height:100%;overflow:visible}
 .chart .ax{stroke:rgba(255,255,255,.18);stroke-width:1}
 .chart .grid{stroke:rgba(255,255,255,.06);stroke-width:1}
 .chart .ln{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2s var(--ease) .5s}
-.slide.revealed .chart .ln{stroke-dashoffset:0}
+:is(.slide,.pg).revealed .chart .ln{stroke-dashoffset:0}
 .chart .br{transform:scaleY(0);transform-box:fill-box;transform-origin:50% 100%;transition:transform 1.2s var(--spring)}
 .chart .brh{transform:scaleX(0);transform-box:fill-box;transform-origin:0 50%;transition:transform 1.2s var(--spring)}
-.slide.revealed .chart .br,.slide.revealed .chart .brh{transform:none}
+:is(.slide,.pg).revealed .chart .br,:is(.slide,.pg).revealed .chart .brh{transform:none}
 .chart .fade{opacity:0;transition:opacity .8s ease}
-.slide.revealed .chart .fade{opacity:1}
+:is(.slide,.pg).revealed .chart .fade{opacity:1}
 .chart .lbl{fill:#fff;font-weight:700;font-size:17px}
 .dot{animation:pulse 1.8s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.35}}
@@ -178,16 +178,16 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 .flow .arrow{width:46px;flex:none;display:grid;place-items:center;color:var(--cyan);font:800 28px var(--mono)}
 .pipe{position:relative;height:6px;border-radius:6px;background:rgba(0,229,255,.12);margin:30px 0;overflow:visible}
 .pipe i{position:absolute;inset:0;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--cyan),var(--lime),var(--magenta));box-shadow:0 0 18px var(--cyan);transition:width 2.4s var(--ease) .8s}
-.slide.revealed .pipe i{width:100%}
+:is(.slide,.pg).revealed .pipe i{width:100%}
 .pipe .pk{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#fff;box-shadow:0 0 18px #fff,0 0 40px var(--cyan);opacity:0}
-.slide.revealed .pipe .pk{animation:pkt 4.5s linear 2.4s infinite}
+:is(.slide,.pg).revealed .pipe .pk{animation:pkt 4.5s linear 2.4s infinite}
 @keyframes pkt{0%{left:0;opacity:0}5%{opacity:1}95%{opacity:1}100%{left:100%;opacity:0}}
 
 /* chapter divider */
 .chap{display:flex;flex-direction:column;justify-content:center;height:100%}
 .chap .big{font:800 380px/0.8 var(--disp);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:2px rgba(0,229,255,.85);filter:drop-shadow(0 0 30px rgba(0,229,255,.5));position:relative}
 .chap .big span{position:absolute;left:0;top:0;color:var(--cyan);-webkit-text-stroke:0;clip-path:inset(100% 0 0 0);opacity:.18}
-.slide.revealed .chap .big span{animation:fillUp 2.4s var(--ease) .6s forwards}
+:is(.slide,.pg).revealed .chap .big span{animation:fillUp 2.4s var(--ease) .6s forwards}
 @keyframes fillUp{to{clip-path:inset(0 0 0 0)}}
 .chap h2{font:800 54px/1.15 var(--arm);max-width:1450px;margin-top:40px}
 .chap ol{list-style:none;margin-top:38px;display:flex;flex-direction:column;gap:14px}
@@ -202,7 +202,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 .uni small{display:block;font:400 19px/1.6 var(--arm);letter-spacing:.06em;color:var(--dim);text-transform:none}
 .kind{margin-top:34px;font:700 24px/1 var(--mono);letter-spacing:.5em;color:var(--lime);text-shadow:0 0 18px rgba(180,255,57,.6)}
 .mega{opacity:0;font:800 150px/0.95 var(--disp);letter-spacing:-.03em;margin-top:26px;background:linear-gradient(90deg,#fff 0%,var(--cyan) 40%,var(--lime) 70%,#fff 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 40px rgba(0,229,255,.45))}
-.slide.revealed .mega{animation:aZoom 1.2s var(--ease) both,shine 6s linear 1.2s infinite}
+:is(.slide,.pg).revealed .mega{animation:aZoom 1.2s var(--ease) both,shine 6s linear 1.2s infinite}
 @keyframes shine{to{background-position:-200% 0}}
 .topic{margin-top:30px;font:600 34px/1.4 var(--arm);max-width:1500px;color:#f2f8ff;text-shadow:0 2px 24px rgba(0,0,0,.9)}
 .topic span{color:var(--cyan)}
@@ -346,14 +346,14 @@ body.idle #cur,body.idle #curDot{opacity:0}
 .gantt .h{font:700 18px var(--mono);color:var(--cyan);text-align:center;padding:10px 0;border-bottom:1px solid rgba(0,229,255,.25)}
 .gantt .t{font:500 21px/1.35 var(--arm);color:#e6f0ff;padding-right:16px}
 .gantt .b{height:52px;border-radius:12px;position:relative;overflow:hidden;background:linear-gradient(90deg,rgba(0,229,255,.55),rgba(180,255,57,.55));box-shadow:0 0 22px rgba(0,229,255,.3);transform:scaleX(0);transform-origin:0 50%;transition:transform 1s var(--ease)}
-.slide.revealed .gantt .b{transform:none}
+:is(.slide,.pg).revealed .gantt .b{transform:none}
 .gantt .b::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:translateX(-100%);animation:shimmer 2.8s ease-in-out infinite 2s}
 @keyframes shimmer{to{transform:translateX(100%)}}
 .gauge{position:relative;height:16px;border-radius:12px;background:rgba(255,255,255,.08);margin:14px 0 6px}
 .gauge .base,.gauge .goal{position:absolute;top:0;bottom:0;left:0;border-radius:inherit}
 .gauge .base{background:rgba(255,46,136,.6);width:0;transition:width 1.2s var(--ease) .5s}
 .gauge .goal{background:linear-gradient(90deg,var(--cyan),var(--lime));box-shadow:0 0 18px var(--lime);width:0;transition:width 1.6s var(--ease) 1.4s;mix-blend-mode:screen}
-.slide.revealed .gauge .base{width:var(--b)}.slide.revealed .gauge .goal{width:var(--g)}
+:is(.slide,.pg).revealed .gauge .base{width:var(--b)}:is(.slide,.pg).revealed .gauge .goal{width:var(--g)}
 .res .num{font-size:80px;white-space:nowrap}.res .stat{padding:30px 18px}
 .calc-out .v{font:800 46px var(--disp);color:#fff}
 .calc-out .v.l{color:var(--lime);text-shadow:0 0 24px rgba(180,255,57,.5)}
@@ -384,39 +384,39 @@ body.idle #cur,body.idle #curDot{opacity:0}
 .sc-blink{animation:blk 1s steps(2) infinite}@keyframes blk{50%{opacity:0}}
 .sc-spin{transform-box:fill-box;transform-origin:center;animation:spin 8s linear infinite}
 .sc-draw{stroke-dasharray:1;stroke-dashoffset:1;animation:drawL 2.2s var(--ease) forwards}
-.slide:not(.revealed) .sc-draw{animation:none}
+:is(.slide:not(.multi),.pg):not(.revealed) .sc-draw{animation:none}
 @keyframes drawL{to{stroke-dashoffset:0}}
 .bub{position:absolute;transform:translate(-50%,0) scale(.6);opacity:0;padding:10px 16px;border-radius:14px;white-space:nowrap;
   font:600 17px var(--arm);color:#fff;background:rgba(6,16,32,.92);border:1px solid rgba(0,229,255,.5);box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 22px rgba(0,229,255,.3)}
 .bub::after{content:"";position:absolute;left:50%;bottom:-7px;width:12px;height:12px;margin-left:-6px;background:inherit;border:inherit;border-top:0;border-left:0;transform:rotate(45deg)}
 .bub.l{border-color:rgba(180,255,57,.6);box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 22px rgba(180,255,57,.3)}
 .bub.m{border-color:rgba(255,46,136,.65);box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 22px rgba(255,46,136,.35)}
-.slide.revealed .bub{animation:bubCycle var(--cyc,8s) var(--ease) infinite;animation-delay:var(--bd,0s)}
+:is(.slide,.pg).revealed .bub{animation:bubCycle var(--cyc,8s) var(--ease) infinite;animation-delay:var(--bd,0s)}
 @keyframes bubCycle{0%{opacity:0;transform:translate(-50%,10px) scale(.6)}6%{opacity:1;transform:translate(-50%,0) scale(1.06)}10%{transform:translate(-50%,0) scale(1)}70%{opacity:1;transform:translate(-50%,0) scale(1)}80%,100%{opacity:0;transform:translate(-50%,-14px) scale(.9)}}
-.slide.revealed .bub.sq{animation-name:bubSeq}
+:is(.slide,.pg).revealed .bub.sq{animation-name:bubSeq}
 @keyframes bubSeq{0%{opacity:0;transform:translate(-50%,10px) scale(.6)}4%{opacity:1;transform:translate(-50%,0) scale(1.06)}7%{transform:translate(-50%,0) scale(1)}30%{opacity:1;transform:translate(-50%,0) scale(1)}36%,100%{opacity:0;transform:translate(-50%,-14px) scale(.9)}}
 /* sequential glow on chain cards */
 .seq>.glass{animation:seqGlow 7.2s ease-in-out infinite}
 .seq>.glass:nth-child(1){animation-delay:0s}.seq>.glass:nth-child(2){animation-delay:1.2s}.seq>.glass:nth-child(3){animation-delay:2.4s}
 .seq>.glass:nth-child(4){animation-delay:3.6s}.seq>.glass:nth-child(5){animation-delay:4.8s}.seq>.glass:nth-child(6){animation-delay:6s}
-.slide.revealed .seq>.glass{animation:aFlip .95s var(--ease) both,seqGlow 7.2s ease-in-out infinite;animation-delay:calc(var(--i,0)*85ms),calc(var(--i,0)*1.2s - 2s)}
+:is(.slide,.pg).revealed .seq>.glass{animation:aFlip .95s var(--ease) both,seqGlow 7.2s ease-in-out infinite;animation-delay:calc(var(--i,0)*85ms),calc(var(--i,0)*1.2s - 2s)}
 @keyframes seqGlow{0%,22%,100%{box-shadow:0 20px 60px rgba(0,0,0,.45)}8%{box-shadow:0 0 0 2px var(--lime),0 0 46px rgba(180,255,57,.55),0 20px 60px rgba(0,0,0,.45);transform:translateY(-6px)}}
 /* gantt scanner */
 .gscan{position:absolute;top:0;bottom:0;left:428px;right:0;pointer-events:none}
 .gscan i{position:absolute;top:0;bottom:0;width:2px;left:0;background:linear-gradient(180deg,transparent,var(--lime),transparent);box-shadow:0 0 18px var(--lime)}
 .gscan span{position:absolute;top:-34px;left:0;font-size:30px;transform:translateX(-50%) scaleX(-1);filter:drop-shadow(0 0 10px rgba(180,255,57,.7))}
-.slide.revealed .gscan i,.slide.revealed .gscan span{animation:gscan 9s linear 2s infinite}
+:is(.slide,.pg).revealed .gscan i,:is(.slide,.pg).revealed .gscan span{animation:gscan 9s linear 2s infinite}
 @keyframes gscan{from{left:0}to{left:100%}}
 /* luxury typography accents */
 .tag b{background:linear-gradient(90deg,var(--lime),#fff,var(--cyan),var(--lime));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:tagSh 5s linear infinite}
 @keyframes tagSh{to{background-position:300% 0}}
 h2.ttl::after{content:"";display:block;height:4px;width:0;margin-top:16px;border-radius:4px;background:linear-gradient(90deg,var(--cyan),var(--lime),transparent);box-shadow:0 0 16px rgba(0,229,255,.6)}
-.slide.revealed h2.ttl::after{animation:ulGrow 1.2s var(--ease) .7s forwards}
+:is(.slide,.pg).revealed h2.ttl::after{animation:ulGrow 1.2s var(--ease) .7s forwards}
 @keyframes ulGrow{to{width:220px}}
-.slide.dense h2.ttl::after{display:none}
-.slide.dense .card .ic{display:none}.slide.dense .card p{font-size:19px}.slide.dense .card h4{font-size:24px}.slide.dense .card{padding:22px 26px}
+:is(.slide,.pg).dense h2.ttl::after{display:none}
+:is(.slide,.pg).dense .card .ic{display:none}:is(.slide,.pg).dense .card p{font-size:19px}:is(.slide,.pg).dense .card h4{font-size:24px}:is(.slide,.pg).dense .card{padding:22px 26px}
 .glass::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.09) 50%,transparent 58%);background-size:300% 100%;background-position:150% 0}
-.slide.revealed .glass::after{animation:glassSh 9s ease-in-out infinite;animation-delay:calc(var(--i,0)*.35s + 1.5s)}
+:is(.slide,.pg).revealed .glass::after{animation:glassSh 9s ease-in-out infinite;animation-delay:calc(var(--i,0)*.35s + 1.5s)}
 @keyframes glassSh{0%{background-position:150% 0}25%,100%{background-position:-50% 0}}
 .card p,.card h4{overflow-wrap:anywhere}
 .card{transition:transform .35s var(--ease),box-shadow .35s,border-color .35s}
@@ -445,7 +445,7 @@ body.proj{--glass:rgba(3,7,15,.86);--dim:#d2deee;--mute:#b4c4da}
 body.proj .slide.active .bg{filter:brightness(.5) saturate(.85)}
 body.proj .scan{display:none}
 body.proj .card p{color:#f1f6ff;font-size:23px}
-body.proj .slide.dense .card p{font-size:21px}
+body.proj :is(.slide,.pg).dense .card p{font-size:21px}
 body.proj .src{font-size:19px;color:#d2deee;opacity:1}
 body.proj .tbl td,body.proj .tbl th{font-size:110%}
 body.proj p,body.proj li,body.proj td{text-shadow:0 1px 3px rgba(0,0,0,.9)}
@@ -455,6 +455,43 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
 .odo i,.odo .od-s{background:linear-gradient(180deg,#fff,#a9f3ff);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 .num.l .odo i,.num.l .odo .od-s{background-image:linear-gradient(180deg,#f2ffd6,var(--lime))}.num.m .odo i,.num.m .odo .od-s{background-image:linear-gradient(180deg,#ffd6e8,var(--magenta))}
 .odo{display:inline-flex;align-items:flex-start;font-variant-numeric:tabular-nums}.odo .od-c{display:inline-block;height:1.3em;line-height:1.3em;margin:-.15em 0;overflow:hidden;position:relative;clip-path:inset(0);-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}.odo .od-r{display:flex;flex-direction:column}.odo .od-r i{font-style:normal;height:1.3em;line-height:1.3em;display:block}.odo .od-c.spin .od-r{filter:blur(1.4px)}.odo .od-c .od-r{transition:filter .3s}.odo .od-s{line-height:1.3em;margin:-.15em 0}
+
+/* ===== two-page slides: scroll down inside one slide ===== */
+.slide.multi>.pages{position:absolute;inset:0;transition:transform 1.15s cubic-bezier(.77,0,.18,1)}
+.slide.multi.active>.pages{will-change:transform}
+.slide.multi.p1>.pages{transform:translate3d(0,-100%,0)}
+.slide.multi.noanim>.pages,.slide.multi.noanim .bg{transition:none!important}
+.slide.multi>.pages>.pg{position:absolute;left:0;width:100%;height:100%;transition:opacity .5s ease}
+.slide.multi>.pages>.pg:not(.cur){opacity:.12;transition:opacity .55s ease .55s}
+.slide.multi.mrev .shade{opacity:1}
+.slide.multi .pg.pg-off{visibility:hidden}
+.slide.multi .pg:not(.cur) .scene *{animation-play-state:paused!important}
+.slide.multi.active .bg{transition:opacity 1s var(--ease),transform 1.3s cubic-bezier(.77,0,.18,1)}
+.slide.multi.active.p1 .bg{transform:scale(1.09) translate3d(calc(var(--mx,0)*-10px),calc(-2.6% + var(--my,0)*-6px),0)}
+.slide.multi .shade::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,6,14,.0),rgba(3,6,14,.38));opacity:0;transition:opacity 1.1s ease}
+.slide.multi.p1 .shade::after{opacity:1}
+.pgnav{position:absolute;right:calc(var(--s)*34px);top:50%;transform:translateY(-50%);z-index:8;display:flex;flex-direction:column;gap:calc(var(--s)*26px);pointer-events:auto;opacity:0;transition:opacity .8s .4s}
+.slide.multi.mrev .pgnav{opacity:1}
+.pgnav:before{content:"";position:absolute;right:calc(var(--s)*7px);top:calc(var(--s)*10px);bottom:calc(var(--s)*10px);width:1px;background:linear-gradient(180deg,rgba(0,229,255,.55),rgba(180,255,57,.55))}
+.pgnav .pd{position:relative;display:flex;align-items:center;justify-content:flex-end;gap:calc(var(--s)*12px);background:none;border:0;padding:0;color:#cfefff}
+.pgnav .pd i{order:2;width:calc(var(--s)*15px);height:calc(var(--s)*15px);border-radius:50%;border:1.5px solid rgba(0,229,255,.7);background:rgba(3,10,20,.85);transition:transform .45s var(--ease),background .45s,box-shadow .45s}
+.pgnav .pd.on i{background:linear-gradient(135deg,#00E5FF,#B4FF39);border-color:transparent;transform:scale(1.35);box-shadow:0 0 18px rgba(0,229,255,.75)}
+.pgnav .pd span{order:1;font:600 calc(var(--s)*14px)/1 var(--mono,monospace);letter-spacing:.06em;white-space:nowrap;padding:calc(var(--s)*7px) calc(var(--s)*12px);border-radius:999px;background:rgba(4,10,22,.78);border:1px solid rgba(0,229,255,.22);opacity:0;transform:translateX(8px);transition:opacity .35s,transform .35s;pointer-events:none}
+.pgnav .pd:hover span,.slide.multi.pnav .pgnav .pd.on span{opacity:1;transform:none}
+.pgcue{position:absolute;left:50%;bottom:calc(var(--s)*16px);transform:translate(-50%,16px);z-index:8;display:flex;align-items:center;gap:calc(var(--s)*16px);padding:calc(var(--s)*10px) calc(var(--s)*24px) calc(var(--s)*10px) calc(var(--s)*12px);border-radius:999px;
+  background:linear-gradient(135deg,rgba(6,22,40,.86),rgba(4,12,24,.9));border:1px solid rgba(0,229,255,.32);box-shadow:0 10px 40px rgba(0,0,0,.45),0 0 26px rgba(0,229,255,.16);opacity:0;pointer-events:none;transition:opacity .7s,transform .7s var(--ease);cursor:pointer}
+.slide.multi.mrev:not(.p1) .pgcue{pointer-events:auto;animation:pgCue 8s 1.4s both}
+.slide.multi.mrev:not(.p1) .pgcue:hover{animation-play-state:paused}
+@keyframes pgCue{0%{opacity:0;transform:translate(-50%,14px)}7%,86%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,6px)}}
+.pgcue .ms{position:relative;width:calc(var(--s)*24px);height:calc(var(--s)*36px);border:2px solid rgba(0,229,255,.85);border-radius:calc(var(--s)*13px)}
+.pgcue .ms i{position:absolute;left:50%;top:calc(var(--s)*6px);width:calc(var(--s)*4px);height:calc(var(--s)*8px);margin-left:calc(var(--s)*-2px);border-radius:3px;background:#B4FF39;animation:pgWheel 1.6s ease-in-out infinite}
+.pgcue .tx small{display:block;font:700 calc(var(--s)*11px)/1 var(--mono,monospace);letter-spacing:.3em;color:#00E5FF;margin-bottom:calc(var(--s)*5px)}
+.pgcue .tx b{font:600 calc(var(--s)*19px)/1.1 var(--arm,inherit);color:#fff;white-space:nowrap}
+.pgcue .ch{width:calc(var(--s)*12px);height:calc(var(--s)*12px);border-right:2px solid #B4FF39;border-bottom:2px solid #B4FF39;transform:rotate(45deg);animation:pgBob 1.6s ease-in-out infinite;margin-left:calc(var(--s)*4px)}
+.pgcue:hover{border-color:rgba(180,255,57,.6)}
+@keyframes pgWheel{0%{transform:translateY(0);opacity:1}70%{transform:translateY(calc(var(--s)*12px));opacity:0}100%{opacity:0}}
+@keyframes pgBob{0%,100%{transform:translateY(-3px) rotate(45deg)}50%{transform:translateY(3px) rotate(45deg)}}
+body.idle .pgcue{opacity:.0!important}
 </style>
 <link rel="stylesheet" href="assets/css/lm-extra.css">
 </head>
@@ -571,7 +608,8 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
 </section>
 
 <!-- ================= 1 · RELEVANCE ================= -->
-<section class="slide" id="s1" data-video="2" data-ch="1" data-t="Թեմայի արդիականությունը">
+<section class="slide multi" id="S_s1" data-video="2" data-ch="1" data-t="Թեմայի արդիականությունը">
+<div class="pages"><div class="pg pg0" id="s1" data-t="Թեմայի արդիականությունը" data-sub-video="2" style="top:0%">
  <div class="canvas">
   <div class="hd">
    <div class="tag" data-a="left">Ներածություն · <b>01</b></div>
@@ -593,10 +631,7 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
     <p class="txt" style="margin-top:16px">Միայն ենթակառուցվածքային առավելությունը բավարար չէ. անհրաժեշտ է լոգիստիկան համադրել <b>մարքեթինգային գործիքակազմի</b> հետ:</p></div>
   </div>
  </div>
-</section>
-
-<!-- ================= NEW · CUSTOMER VOICE ================= -->
-<section class="slide" id="n_voice" data-video="60" data-ch="1" data-t="Սպառողի ձայնը">
+</div><div class="pg pg1" id="n_voice" data-t="Սպառողի ձայնը" data-sub-video="60" style="top:100%">
  <div class="canvas">
   <div class="hd" style="margin-bottom:30px">
    <div class="tag" data-a="left">Ներածություն · <b>Խնդրի դեմքը</b></div>
@@ -618,10 +653,15 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
   </div>
   <div class="src">Իրավիճակները ընդհանրացված տիպային օրինակներ են · բանաձևը՝ (2), աշխատանքի 1.2 ենթագլուխ</div>
  </div>
+</div></div>
 </section>
 
+<!-- ================= NEW · CUSTOMER VOICE ================= -->
+
+
 <!-- ================= 2 · AIM / OBJECT / SUBJECT ================= -->
-<section class="slide" id="s2" data-video="19" data-ch="1" data-t="Նպատակ, օբյեկտ, առարկա">
+<section class="slide multi" id="S_s2" data-video="19" data-ch="1" data-t="Նպատակ, օբյեկտ, առարկա">
+<div class="pages"><div class="pg pg0" id="s2" data-t="Նպատակ, օբյեկտ, առարկա" data-sub-video="19" style="top:0%">
  <div class="canvas">
   <div class="hd">
    <div class="tag" data-a="left">Ներածություն · <b>02</b></div>
@@ -637,10 +677,7 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
   </div>
   <div class="scene" data-scene="flow" data-a="up" style="height:130px;margin-top:24px"></div>
  </div>
-</section>
-
-<!-- ================= 3 · TASKS / METHODS / STRUCTURE ================= -->
-<section class="slide" id="s3" data-video="61" data-ch="1" data-t="Խնդիրներ և մեթոդներ">
+</div><div class="pg pg1" id="s3" data-t="Խնդիրներ և մեթոդներ" data-sub-video="61" style="top:100%">
  <div class="canvas">
   <div class="hd" style="margin-bottom:26px">
    <div class="tag" data-a="left">Ներածություն · <b>03</b></div>
@@ -667,11 +704,15 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
     </div></div>
   </div>
  </div>
+</div></div>
 </section>
+
+<!-- ================= 3 · TASKS / METHODS / STRUCTURE ================= -->
+
 
 <!-- ================= 4 · CHAPTER 1 ================= -->
 <section class="slide center" id="s4" data-video="0" data-bgfx="city" data-ch="2" data-t="Գլուխ 1">
- <div class="city-host" data-city="fly"></div>
+ <div class="city-host" data-city="fly" data-tod="18.55"></div>
  <div class="canvas"><div class="chap" style="position:relative;z-index:1">
   <div class="tag" data-a="left">Գլուխ առաջին</div>
   <div class="big" data-a="zoom">01<span>01</span></div>
@@ -685,7 +726,8 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
 </section>
 
 <!-- ================= 5 · 1.1 SUPPLY CHAIN ================= -->
-<section class="slide dense" id="s5" data-video="3" data-ch="2" data-t="1.1 Մատակարարման շղթան">
+<section class="slide multi" id="S_s5" data-video="3" data-ch="2" data-t="1.1 Մատակարարման շղթան">
+<div class="pages"><div class="pg pg0 dense" id="s5" data-t="1.1 Մատակարարման շղթան" data-sub-video="3" style="top:0%">
  <div class="canvas">
   <div class="hd">
    <div class="tag" data-a="left">1.1 · <b>Նկար 1</b></div>
@@ -700,10 +742,7 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
   </div>
   <div class="src">Աղբյուր՝ կազմված է հեղինակի կողմից՝ [3; 14] հիման վրա</div>
  </div>
-</section>
-
-<!-- ================= 6 · STRATEGIC ROLE ================= -->
-<section class="slide" id="s6" data-video="18" data-ch="2" data-t="1.1 Ռազմավարական դերը">
+</div><div class="pg pg1" id="s6" data-t="1.1 Ռազմավարական դերը" data-sub-video="18" style="top:100%">
  <div class="canvas">
   <div class="hd">
    <div class="tag" data-a="left">1.1 · <b>Ռազմավարական դերը</b></div>
@@ -718,10 +757,15 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
   </div>
   <div class="scene" data-scene="skyline" data-a="up" style="height:190px;margin-top:24px"></div>
  </div>
+</div></div>
 </section>
 
+<!-- ================= 6 · STRATEGIC ROLE ================= -->
+
+
 <!-- ================= 7 · CHALLENGES + GRAPH 1 ================= -->
-<section class="slide" id="s7" data-video="20" data-ch="2" data-t="1.1 Առանձնահատկություններ">
+<section class="slide multi" id="S_s7" data-video="20" data-ch="2" data-t="1.1 Առանձնահատկություններ">
+<div class="pages"><div class="pg pg0" id="s7" data-t="1.1 Առանձնահատկություններ" data-sub-video="20" style="top:0%">
  <div class="canvas">
   <div class="hd" style="margin-bottom:24px">
    <div class="tag" data-a="left">1.1 · <b>Գրաֆիկ 1</b></div>
@@ -745,10 +789,7 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
   </div>
   <div class="src">Գրաֆիկ 1. Առաքման խտության ազդեցությունը մեկ առաքման ծախսի վրա (պայմանական ցուցադրական մոդել)</div>
  </div>
-</section>
-
-<!-- ================= 8 · DELIVERY MODELS ================= -->
-<section class="slide" id="s8" data-video="62" data-ch="2" data-t="1.1 Առաքման մոդելներ">
+</div><div class="pg pg1" id="s8" data-t="1.1 Առաքման մոդելներ" data-sub-video="62" style="top:100%">
  <div class="canvas">
   <div class="hd">
    <div class="tag" data-a="left">1.1 · <b>Նկար 2 · Աղյուսակ 1</b></div>
@@ -771,10 +812,15 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
   <div class="scene" data-scene="models" data-a="up" style="height:92px;margin-top:16px"></div>
   <div class="src">Աղբյուր՝ կազմված է հեղինակի կողմից՝ [13; 15; 20] հիման վրա · ինդիկատորները՝ որակական ցուցադրում</div>
  </div>
+</div></div>
 </section>
 
+<!-- ================= 8 · DELIVERY MODELS ================= -->
+
+
 <!-- ================= 9 · 1.2 7P + TOOLS ================= -->
-<section class="slide" id="s9" data-video="21" data-ch="2" data-t="1.2 7P և գործիքակազմ">
+<section class="slide multi" id="S_s9" data-video="21" data-ch="2" data-t="1.2 7P և գործիքակազմ">
+<div class="pages"><div class="pg pg0" id="s9" data-t="1.2 7P և գործիքակազմ" data-sub-video="21" style="top:0%">
  <div class="canvas">
   <div class="hd" style="margin-bottom:20px">
    <div class="tag" data-a="left">1.2 · <b>Նկար 3 · Աղյուսակ 2</b></div>
@@ -794,10 +840,7 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
   </div>
   <div class="src">Աղբյուր՝ կազմված է հեղինակի կողմից՝ [15; 21; 22] հիման վրա</div>
  </div>
-</section>
-
-<!-- ================= 10 · CX ================= -->
-<section class="slide" id="s10" data-video="63" data-ch="2" data-t="1.2 Սպառողական փորձառություն">
+</div><div class="pg pg1" id="s10" data-t="1.2 Սպառողական փորձառություն" data-sub-video="63" style="top:100%">
  <div class="canvas">
   <div class="hd">
    <div class="tag" data-a="left">1.2 · <b>Նկար 4</b></div>
@@ -813,7 +856,11 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
   </div>
   <div class="src">Հետազոտությունները ցույց են տալիս, որ առաքման փուլի փորձառությունը էապես ազդում է առցանց գնման ընդհանուր բավարարվածության վրա [5; 25]</div>
  </div>
+</div></div>
 </section>
+
+<!-- ================= 10 · CX ================= -->
+
 
 <!-- ================= 11 · METHODOLOGY ================= -->
 <section class="slide" id="s11" data-video="64" data-ch="2" data-t="1.2 Հաշվարկային մեթոդաբանություն">
@@ -839,7 +886,8 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
 </section>
 
 <!-- ================= 12 · 1.3 KPI ================= -->
-<section class="slide" id="s12" data-video="65" data-ch="2" data-t="1.3 KPI համակարգ">
+<section class="slide multi" id="S_s12" data-video="65" data-ch="2" data-t="1.3 KPI համակարգ">
+<div class="pages"><div class="pg pg0" id="s12" data-t="1.3 KPI համակարգ" data-sub-video="65" style="top:0%">
  <div class="canvas">
   <div class="hd" style="margin-bottom:24px">
    <div class="tag" data-a="left">1.3 · <b>Նկար 6 · Աղյուսակ 3</b></div>
@@ -859,10 +907,7 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
   <div class="scene" data-scene="kpi" data-a="up" style="height:90px;margin-top:18px"></div>
   <div class="src">Աղբյուր՝ կազմված է հեղինակի կողմից՝ [9; 28; 29] հիման վրա</div>
  </div>
-</section>
-
-<!-- ================= 13 · DIGITAL ================= -->
-<section class="slide" id="s13" data-video="10" data-ch="2" data-t="1.3 Թվային տեխնոլոգիաներ">
+</div><div class="pg pg1" id="s13" data-t="1.3 Թվային տեխնոլոգիաներ" data-sub-video="10" style="top:100%">
  <div class="canvas">
   <div class="hd">
    <div class="tag" data-a="left">1.3 · <b>Նկար 7</b></div>
@@ -875,7 +920,11 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
    <div class="glass" data-a="left" style="padding:22px 28px;margin-left:180px"><div class="row" style="align-items:center;gap:24px"><div class="ic" style="flex:none;width:58px;height:58px;border-radius:16px;display:grid;place-items:center;background:rgba(0,229,255,.15);border:1px solid rgba(0,229,255,.4)"><svg style="width:32px;height:32px;stroke:var(--cyan);fill:none;stroke-width:1.8"><use href="#i-drone"/></svg></div><div><h4 style="font:700 26px var(--arm)">Ինքնավար համակարգեր</h4><p class="small">Դրոններ և ռոբոտ-առաքիչներ. զանգվածային կիրառումը դեռ սահմանափակված է կարգավորմամբ և ենթակառուցվածքով [13]</p></div></div></div>
   </div><div class="col" style="width:520px;flex:none;gap:18px"><div class="scene" data-scene="route" data-a="zoom" style="height:300px"></div><div class="glass stat" data-a="zoom" style="text-align:center;padding:20px"><div class="num l"><span class="cnt" data-to="20">0</span>–<span class="cnt" data-to="30">0</span><small>%</small></div><div class="lb" style="font-size:18px">վառելիքի խնայողություն՝ ըստ ոլորտային գնահատականների<br><span class="hm">պահանջում է փորձնական չափում</span></div></div></div></div>
  </div>
+</div></div>
 </section>
+
+<!-- ================= 13 · DIGITAL ================= -->
+
 
 <!-- ================= NEW · WORLD PRACTICE ================= -->
 <section class="slide" id="n_world" data-video="0" data-bgfx="globe" data-ch="2" data-t="Միջազգային փորձ">
@@ -904,7 +953,7 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
 <section class="slide center" id="n_cine" data-video="0" data-bgfx="globe" data-ch="3" data-t="Տիեզերքից մինչև դուռ">
  <div class="cine">
   <div class="cine-l l1"><video class="cine-vid" src="assets/video/video-40.mp4" muted playsinline preload="auto" poster="assets/poster/video-40.jpg"></video></div>
-  <div class="cine-l l2"><div class="city-host" data-city="dive"></div></div>
+  <div class="cine-l l2"><div class="city-host" data-city="dive" data-tod="18.7"></div></div>
   <div class="cine-l l3"><div class="door-host"></div></div>
   <div class="cine-flash"></div>
  </div>
@@ -918,7 +967,7 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
 
 <!-- ================= 14 · CHAPTER 2 ================= -->
 <section class="slide center" id="s14" data-video="0" data-bgfx="city" data-ch="3" data-t="Գլուխ 2">
- <div class="city-host" data-city="fly"></div>
+ <div class="city-host" data-city="fly" data-tod="19.45"></div>
  <div class="canvas"><div class="chap" style="position:relative;z-index:1">
   <div class="tag" data-a="left">Գլուխ երկրորդ</div>
   <div class="big" data-a="zoom">02<span>02</span></div>
@@ -932,7 +981,8 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
 </section>
 
 <!-- ================= 15 · GLOBBING PROFILE ================= -->
-<section class="slide" id="s15" data-video="11" data-ch="3" data-t="2.1 Globbing ՍՊԸ">
+<section class="slide multi" id="S_s15" data-video="11" data-ch="3" data-t="2.1 Globbing ՍՊԸ">
+<div class="pages"><div class="pg pg0" id="s15" data-t="2.1 Globbing ՍՊԸ" data-sub-video="11" style="top:0%">
  <div class="canvas">
   <div class="hd" style="margin-bottom:20px">
    <div class="tag" data-a="left">2.1 · <b>Ընկերության բնութագիր</b></div>
@@ -955,10 +1005,7 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
    </div>
   </div>
  </div>
-</section>
-
-<!-- ================= 16 · DIRECTIONS ================= -->
-<section class="slide dense" id="s16" data-video="16" data-ch="3" data-t="2.1 Առաքման ուղղություններ">
+</div><div class="pg pg1 dense" id="s16" data-t="2.1 Առաքման ուղղություններ" data-sub-video="16" style="top:100%">
  <div class="canvas">
   <div class="hd">
    <div class="tag" data-a="left">2.1 · <b>Ծագման ուղղություններ</b></div>
@@ -972,10 +1019,15 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
    <div class="glass card tilt" data-a="up" style="border-color:rgba(255,194,75,.5)"><div class="ic"><svg><use href="#i-customs"/></svg></div><span class="idx" style="color:var(--gold)">ՄԱՔՍԱՅԻՆ ՀԱՆԳՈՒՅՑ</span><h4>ԵԱՏՄ · «Զվարթնոց»</h4><p>Ներմուծումը կարգավորվում է ԵԱՏՄ մաքսային օրենսգրքով [36]. մաքսային ձևակերպումը շղթայի <b>առանցքային կարգավորիչ կետն է</b></p></div>
   </div>
  </div>
+</div></div>
 </section>
 
+<!-- ================= 16 · DIRECTIONS ================= -->
+
+
 <!-- ================= 17 · 6-STAGE CHAIN ================= -->
-<section class="slide full" id="s17" data-video="12" data-ch="3" data-t="2.1 Լոգիստիկ շղթա">
+<section class="slide multi full" id="S_s17" data-video="12" data-ch="3" data-t="2.1 Լոգիստիկ շղթա">
+<div class="pages"><div class="pg pg0 full" id="s17" data-t="2.1 Լոգիստիկ շղթա" data-sub-video="12" style="top:0%">
  <div class="canvas">
   <div class="hd" style="margin-bottom:20px">
    <div class="tag" data-a="left">2.1 · <b>Նկար 8 · Աղյուսակ 4</b></div>
@@ -992,10 +1044,7 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
   </div>
   <div class="src">Աղբյուր՝ կազմված է հեղինակի կողմից՝ ընկերության հրապարակային տվյալների [34; 35] հիման վրա</div>
  </div>
-</section>
-
-<!-- ================= NEW · PARCEL JOURNEY ================= -->
-<section class="slide" id="n_journey" data-video="66" data-ch="3" data-t="Ծանրոցի ճանապարհը">
+</div><div class="pg pg1" id="n_journey" data-t="Ծանրոցի ճանապարհը" data-sub-video="66" style="top:100%">
  <div class="canvas">
   <div class="hd" style="margin-bottom:20px">
    <div class="tag" data-a="left">2.1 · <b>Մեկ ծանրոցի ճանապարհը</b></div>
@@ -1040,10 +1089,15 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
   </div>
   <div class="src">Միավոր ծախսեր՝ Գրաֆիկ 8, բանաձևեր (2)–(3) · ընկերության նկարագիր՝ 2.1 ենթագլուխ</div>
  </div>
+</div></div>
 </section>
 
+<!-- ================= NEW · PARCEL JOURNEY ================= -->
+
+
 <!-- ================= 18 · COMPETITIVENESS ================= -->
-<section class="slide" id="s18" data-video="15" data-ch="3" data-t="2.1 Մրցունակություն">
+<section class="slide multi" id="S_s18" data-video="15" data-ch="3" data-t="2.1 Մրցունակություն">
+<div class="pages"><div class="pg pg0" id="s18" data-t="2.1 Մրցունակություն" data-sub-video="15" style="top:0%">
  <div class="canvas">
   <div class="hd" style="margin-bottom:18px">
    <div class="tag" data-a="left">2.1 · <b>Աղյուսակ 5 · Գրաֆիկ 4–5</b></div>
@@ -1070,10 +1124,7 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
    </div>
   </div>
  </div>
-</section>
-
-<!-- ================= 19 · NETWORK + CONCLUSIONS ================= -->
-<section class="slide" id="s19" data-video="22" data-ch="3" data-t="2.1 Ցանց և եզրահանգումներ">
+</div><div class="pg pg1" id="s19" data-t="2.1 Ցանց և եզրահանգումներ" data-sub-video="22" style="top:100%">
  <div class="canvas">
   <div class="hd" style="margin-bottom:22px">
    <div class="tag" data-a="left">2.1 · <b>Գրաֆիկ 6</b></div>
@@ -1093,7 +1144,11 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
    </div>
   </div>
  </div>
+</div></div>
 </section>
+
+<!-- ================= 19 · NETWORK + CONCLUSIONS ================= -->
+
 
 <!-- ================= 20 · CHANNELS ================= -->
 <section class="slide" id="s20" data-video="67" data-ch="3" data-t="2.2 Առաքման ալիքներ">
@@ -1121,7 +1176,8 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
 </section>
 
 <!-- ================= 21 · BOTTLENECKS ================= -->
-<section class="slide" id="s21" data-video="0" data-bgfx="city" data-ch="3" data-t="2.2 Խոչընդոտներ">
+<section class="slide multi" id="S_s21" data-video="0" data-bgfx="city" data-ch="3" data-t="2.2 Խոչընդոտներ">
+<div class="pages"><div class="pg pg0" id="s21" data-t="2.2 Խոչընդոտներ" data-sub-video="0" data-sub-bgfx="city" style="top:0%">
  <div class="city-host city-dim" data-city="aerial" data-weather="1" data-tod="19.1" data-cam='[[2400,420,-2600],[-200,40,400]]' data-orbit="0.01"></div>
  <div class="canvas">
   <div class="hd">
@@ -1137,10 +1193,7 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
   <div class="scene" data-scene="jam" data-a="up" style="height:210px;margin-top:24px"></div>
   <div class="src">15%-ը մոդելային ենթադրություն է՝ ենթակա ճշգրտման ընկերության ներքին տվյալներով</div>
  </div>
-</section>
-
-<!-- ================= 22 · MARKETING TOOLS ANALYSIS ================= -->
-<section class="slide" id="s22" data-video="24" data-ch="3" data-t="2.2 Մարքեթինգային գործիքներ">
+</div><div class="pg pg1" id="s22" data-t="2.2 Մարքեթինգային գործիքներ" data-sub-video="24" style="top:100%">
  <div class="canvas">
   <div class="hd" style="margin-bottom:22px">
    <div class="tag" data-a="left">2.2 · <b>Աղյուսակ 8</b></div>
@@ -1155,7 +1208,11 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
   <div class="scene" data-scene="integrate" data-a="up" style="height:150px;margin-top:20px"></div>
   <div class="glass" data-a="zoom" style="margin-top:26px;padding:24px 34px;border-color:rgba(180,255,57,.45)"><div class="row" style="align-items:center;gap:28px"><span class="badge" style="font-size:18px">ԵԶՐԱՀԱՆԳՈՒՄ</span><p class="txt" style="font-size:24px">Թվային և սակագնային գործիքակազմի հիմքը ստեղծված է, սակայն այն <b class="hl">ինտեգրված չէ վերջին մղոնի ծախսային օպտիմալացման հետ</b>. այս բացերի վերացումն է առաջարկների հիմքը:</p></div></div>
  </div>
+</div></div>
 </section>
+
+<!-- ================= 22 · MARKETING TOOLS ANALYSIS ================= -->
+
 
 <!-- ================= 23 · PROPOSAL + TABLE 9 ================= -->
 <section class="slide" id="s23" data-video="0" data-bgfx="city" data-ch="3" data-t="2.3.1 Առաջարկ և մոդել">
@@ -1201,7 +1258,8 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
 </section>
 
 <!-- ================= 24 · UNIT COSTS ================= -->
-<section class="slide" id="s24" data-video="31" data-ch="3" data-t="2.3.1 Միավոր ծախսեր">
+<section class="slide multi" id="S_s24" data-video="31" data-ch="3" data-t="2.3.1 Միավոր ծախսեր">
+<div class="pages"><div class="pg pg0" id="s24" data-t="2.3.1 Միավոր ծախսեր" data-sub-video="31" style="top:0%">
  <div class="canvas">
   <div class="hd" style="margin-bottom:22px">
    <div class="tag" data-a="left">2.3.1 · <b>Գրաֆիկ 8–9 · (2), (3)</b></div>
@@ -1219,10 +1277,7 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
    </div>
   </div>
  </div>
-</section>
-
-<!-- ================= 25 · REDISTRIBUTION ================= -->
-<section class="slide" id="s25" data-video="25" data-ch="3" data-t="2.3.1 Հոսքերի վերաբաշխում">
+</div><div class="pg pg1" id="s25" data-t="2.3.1 Հոսքերի վերաբաշխում" data-sub-video="25" style="top:100%">
  <div class="canvas">
   <div class="hd" style="margin-bottom:22px">
    <div class="tag" data-a="left">2.3.1 · <b>Գրաֆիկ 10 · (4)–(7)</b></div>
@@ -1242,11 +1297,15 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
    </div>
   </div>
  </div>
+</div></div>
 </section>
+
+<!-- ================= 25 · REDISTRIBUTION ================= -->
+
 
 <!-- ================= NEW · 3D MAP ================= -->
 <section class="slide" id="n_map" data-video="0" data-bgfx="city" data-ch="3" data-t="Նոր փոստամատների քարտեզ">
- <div class="city-host" data-city="map"></div>
+ <div class="city-host" data-city="map" data-tod="17.3"></div>
  <div class="canvas" style="pointer-events:none;justify-content:flex-start">
   <div class="hd" style="margin-bottom:0;position:relative;z-index:2">
    <div class="tag" data-a="left">2.3.1 · <b>Հեղինակի առաջարկ</b></div>
@@ -1280,7 +1339,8 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
 </section>
 
 <!-- ================= NEW · BEFORE / AFTER ================= -->
-<section class="slide" id="n_ba" data-video="69" data-ch="3" data-t="Այսօր և առաջարկ">
+<section class="slide multi" id="S_n_ba" data-video="69" data-ch="3" data-t="Այսօր և առաջարկ">
+<div class="pages"><div class="pg pg0" id="n_ba" data-t="Այսօր և առաջարկ" data-sub-video="69" style="top:0%">
  <div class="canvas">
   <div class="hd" style="margin-bottom:22px">
    <div class="tag" data-a="left">2.3.1 · <b>Աղյուսակ 10</b></div>
@@ -1294,23 +1354,7 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
   </div>
   <div class="src">Աղբյուր՝ Աղյուսակներ 9–10, բանաձևեր (4)–(10) · քաշեք մկնիկով կամ սեղմեք ← → սահիչի վրա</div>
  </div>
-</section>
-<section class="slide" id="n_race" data-video="0" data-bgfx="city" data-ch="3" data-t="Դռնից դուռ ↔ փոստամատ">
- <div class="city-host" data-city="race" data-tod="16.8" data-race="1" data-cam='[[-600,7600,8600],[-600,0,-200]]' data-orbit="0.003"></div>
- <div class="canvas" style="pointer-events:none;justify-content:flex-start">
-  <div class="hd" style="margin-bottom:0;position:relative;z-index:2">
-   <div class="tag" data-a="left">2.3.1 · <b>Երթուղիների համեմատություն</b></div>
-   <h2 class="ttl" data-a="up">Մեկ մեքենա, մեկ հերթափոխ՝ <em>18 հասցե ↔ 4 փոստամատ</em></h2>
-  </div>
-  <div class="rc-side rc-a glass" data-a="left"><div class="rc-t">ԱՅՍՕՐ · դռնից դուռ</div><div class="rc-n"><span class="rc-km">0</span><small>կմ</small></div><div class="rc-n"><span class="rc-min">0</span><small>րոպե</small></div><div class="rc-s"><span class="rc-st">0</span> կանգառ</div></div>
-  <div class="rc-side rc-b glass" data-a="right"><div class="rc-t">ԱՌԱՋԱՐԿ · փոստամատներ</div><div class="rc-n"><span class="rc-km">0</span><small>կմ</small></div><div class="rc-n"><span class="rc-min">0</span><small>րոպե</small></div><div class="rc-s"><span class="rc-st">0</span> կանգառ</div></div>
-  <div class="rc-split"><i></i><span>⟷</span></div>
-  <div class="src">Երթուղիները՝ Երևանի իրական ճանապարհային ցանցով (OSM), ամենակարճ ճանապարհ (Dijkstra) · պահեստից դեպի պայմանական հասցեներ և 4 փոստամատ · քաշեք սահիչը</div>
- </div>
-</section>
-
-<!-- ================= 26 · COST COMPARISON ================= -->
-<section class="slide" id="s26" data-video="70" data-ch="3" data-t="2.3.1 Ծախսերի համեմատություն">
+</div><div class="pg pg1" id="s26" data-t="2.3.1 Ծախսերի համեմատություն" data-sub-video="70" style="top:100%">
  <div class="canvas">
   <div class="hd" style="margin-bottom:20px">
    <div class="tag" data-a="left">2.3.1 · <b>Աղյուսակ 10 · Գրաֆիկ 11–12</b></div>
@@ -1337,10 +1381,28 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
    </div>
   </div>
  </div>
+</div></div>
+</section>
+<section class="slide" id="n_race" data-video="0" data-bgfx="city" data-ch="3" data-t="Դռնից դուռ ↔ փոստամատ">
+ <div class="city-host" data-city="race" data-tod="16.8" data-race="1" data-cam='[[-600,7600,8600],[-600,0,-200]]' data-orbit="0.003"></div>
+ <div class="canvas" style="pointer-events:none;justify-content:flex-start">
+  <div class="hd" style="margin-bottom:0;position:relative;z-index:2">
+   <div class="tag" data-a="left">2.3.1 · <b>Երթուղիների համեմատություն</b></div>
+   <h2 class="ttl" data-a="up">Մեկ մեքենա, մեկ հերթափոխ՝ <em>18 հասցե ↔ 4 փոստամատ</em></h2>
+  </div>
+  <div class="rc-side rc-a glass" data-a="left"><div class="rc-t">ԱՅՍՕՐ · դռնից դուռ</div><div class="rc-n"><span class="rc-km">0</span><small>կմ</small></div><div class="rc-n"><span class="rc-min">0</span><small>րոպե</small></div><div class="rc-s"><span class="rc-st">0</span> կանգառ</div></div>
+  <div class="rc-side rc-b glass" data-a="right"><div class="rc-t">ԱՌԱՋԱՐԿ · փոստամատներ</div><div class="rc-n"><span class="rc-km">0</span><small>կմ</small></div><div class="rc-n"><span class="rc-min">0</span><small>րոպե</small></div><div class="rc-s"><span class="rc-st">0</span> կանգառ</div></div>
+  <div class="rc-split"><i></i><span>⟷</span></div>
+  <div class="src">Երթուղիները՝ Երևանի իրական ճանապարհային ցանցով (OSM), ամենակարճ ճանապարհ (Dijkstra) · պահեստից դեպի պայմանական հասցեներ և 4 փոստամատ · քաշեք սահիչը</div>
+ </div>
 </section>
 
+<!-- ================= 26 · COST COMPARISON ================= -->
+
+
 <!-- ================= 27 · INVESTMENT ================= -->
-<section class="slide" id="s27" data-video="32" data-ch="3" data-t="2.3.1 Ներդրման վերադարձ">
+<section class="slide multi" id="S_s27" data-video="32" data-ch="3" data-t="2.3.1 Ներդրման վերադարձ">
+<div class="pages"><div class="pg pg0" id="s27" data-t="2.3.1 Ներդրման վերադարձ" data-sub-video="32" style="top:0%">
  <div class="canvas">
   <div class="hd" style="margin-bottom:22px">
    <div class="tag" data-a="left">2.3.1 · <b>Գրաֆիկ 13 · (11)–(13)</b></div>
@@ -1364,10 +1426,7 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
    </div>
   </div>
  </div>
-</section>
-
-<!-- ================= 28 · SENSITIVITY ================= -->
-<section class="slide" id="s28" data-video="71" data-ch="3" data-t="2.3.1 Զգայունության վերլուծություն">
+</div><div class="pg pg1" id="s28" data-t="2.3.1 Զգայունության վերլուծություն" data-sub-video="71" style="top:100%">
  <div class="canvas">
   <div class="hd" style="margin-bottom:20px">
    <div class="tag" data-a="left">2.3.1 · <b>Աղյուսակ 11 · Գրաֆիկ 14</b></div>
@@ -1394,7 +1453,11 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
    </div>
   </div>
  </div>
+</div></div>
 </section>
+
+<!-- ================= 28 · SENSITIVITY ================= -->
+
 
 <!-- ================= 29 · LIVE CALCULATOR ================= -->
 <section class="slide" id="s29" data-video="26" data-ch="3" data-t="Ինտերակտիվ մոդել">
@@ -1449,7 +1512,8 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
 </section>
 
 <!-- ================= 31 · CX RECOMMENDATIONS ================= -->
-<section class="slide" id="s31" data-video="28" data-ch="3" data-t="2.3.2 CX առաջարկներ">
+<section class="slide multi" id="S_s31" data-video="28" data-ch="3" data-t="2.3.2 CX առաջարկներ">
+<div class="pages"><div class="pg pg0" id="s31" data-t="2.3.2 CX առաջարկներ" data-sub-video="28" style="top:0%">
  <div class="canvas">
   <div class="hd" style="margin-bottom:22px">
    <div class="tag" data-a="left">2.3.2 · <b>CX և բազմաալիք մոդել</b></div>
@@ -1467,10 +1531,7 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
   </div>
   <div class="src">CSAT՝ յուրաքանչյուր առաքումից հետո (1–5), NPS՝ եռամսյակային հարցումով (0–10)՝ Ռայխելդի մեթոդաբանությամբ [29]</div>
  </div>
-</section>
-
-<!-- ================= 32 · KPI TARGETS ================= -->
-<section class="slide" id="s32" data-video="64" data-ch="3" data-t="2.3.2 Նպատակային KPI">
+</div><div class="pg pg1" id="s32" data-t="2.3.2 Նպատակային KPI" data-sub-video="64" style="top:100%">
  <div class="canvas">
   <div class="hd" style="margin-bottom:24px">
    <div class="tag" data-a="left">2.3.2 · <b>Աղյուսակ 12 · Գրաֆիկ 16</b></div>
@@ -1484,10 +1545,15 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
    <div class="glass" data-a="up" style="grid-column:span 2"><div class="row" style="justify-content:space-between;align-items:center"><span class="k" style="font:800 28px var(--mono);color:var(--cyan)">NPS</span><span class="txt" style="font-size:21px">Եռամսյակային հարցում · թիրախ՝ <b class="hl">եռամսյակ առ եռամսյակ աճ</b></span><svg width="280" height="60" viewBox="0 0 280 60" class="chart"><path class="ln" pathLength="1" d="M5 52 L75 42 L145 30 L215 20 L275 6" stroke="url(#gradL)"/><defs><linearGradient id="gradL"><stop offset="0" stop-color="#00E5FF"/><stop offset="1" stop-color="#B4FF39"/></linearGradient></defs></svg></div></div>
   </div>
  </div>
+</div></div>
 </section>
 
+<!-- ================= 32 · KPI TARGETS ================= -->
+
+
 <!-- ================= 33 · TIMELINE ================= -->
-<section class="slide" id="s33" data-video="34" data-ch="3" data-t="2.3.3 Իրականացման փուլեր">
+<section class="slide multi" id="S_s33" data-video="34" data-ch="3" data-t="2.3.3 Իրականացման փուլեր">
+<div class="pages"><div class="pg pg0" id="s33" data-t="2.3.3 Իրականացման փուլեր" data-sub-video="34" style="top:0%">
  <div class="canvas">
   <div class="hd" style="margin-bottom:26px">
    <div class="tag" data-a="left">2.3.3 · <b>Նկար 12</b></div>
@@ -1506,10 +1572,7 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
    </div>
   </div>
  </div>
-</section>
-
-<!-- ================= 34 · RESULTS ================= -->
-<section class="slide full" id="s34" data-video="73" data-ch="3" data-t="Ամփոփ արդյունքներ">
+</div><div class="pg pg1 full" id="s34" data-t="Ամփոփ արդյունքներ" data-sub-video="73" style="top:100%">
  <div class="canvas" style="display:flex;flex-direction:column;justify-content:center">
   <div class="hd" style="text-align:center;margin:0 auto 46px">
    <div class="tag" data-a="blur">Ամփոփում · <b>2.3</b></div>
@@ -1525,7 +1588,11 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
   <p class="lead" data-a="up" style="text-align:center;margin:46px auto 0">+ սպառողական փորձառության նախադրյալներ՝ <b>ժամկետների հաստատում, ալիքի ընտրության ազատություն, հետադարձ կապի կայուն համակարգ</b></p>
   <div class="scene" data-scene="results" data-a="up" style="height:170px;margin-top:30px"></div>
  </div>
+</div></div>
 </section>
+
+<!-- ================= 34 · RESULTS ================= -->
+
 
 <!-- ================= NEW · ONE NUMBER ================= -->
 <section class="slide center" id="n_one" data-video="74" data-ch="4" data-t="Մեկ թիվ">
@@ -1538,7 +1605,8 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
 </section>
 
 <!-- ================= NEW · CONTRIBUTION ================= -->
-<section class="slide" id="n_contrib" data-video="75" data-ch="4" data-t="Հեղինակի ներդրումը">
+<section class="slide multi" id="S_n_contrib" data-video="75" data-ch="4" data-t="Հեղինակի ներդրումը">
+<div class="pages"><div class="pg pg0" id="n_contrib" data-t="Հեղինակի ներդրումը" data-sub-video="75" style="top:0%">
  <div class="canvas">
   <div class="hd" style="margin-bottom:30px">
    <div class="tag" data-a="left">Եզրակացություն · <b>Նորույթ</b></div>
@@ -1554,10 +1622,7 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
   </div>
   <div class="illus il-blue" data-illus="blueprint" data-a="up"></div>
  </div>
-</section>
-
-<!-- ================= 35 · CONCLUSION ================= -->
-<section class="slide" id="s35" data-video="76" data-ch="4" data-t="Եզրակացություն">
+</div><div class="pg pg1" id="s35" data-t="Եզրակացություն" data-sub-video="76" style="top:100%">
  <div class="canvas">
   <div class="hd" style="margin-bottom:26px">
    <div class="tag" data-a="left">Եզրակացություն</div>
@@ -1570,11 +1635,15 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
     <div class="pm" style="margin-top:4px"><div class="p">մոդելի ճշգրտում ընկերության իրական գործառնական տվյալներով</div><div class="p">երթուղիների օպտիմալացման մաթեմատիկական մոդել (տրանսպորտային խնդիր)</div><div class="p">PUDO ցանցի ընդլայնման նպատակահարմարությունը մարզերում</div></div></div>
   </div>
  </div>
+</div></div>
 </section>
+
+<!-- ================= 35 · CONCLUSION ================= -->
+
 
 <!-- ================= 36 · THANK YOU ================= -->
 <section class="slide" id="n_drone" data-video="0" data-bgfx="city" data-ch="4" data-t="Վերջին մետրը">
- <div class="city-host" data-city="finale" data-tod="18.3"></div>
+ <div class="city-host" data-city="finale" data-tod="19.38"></div>
  <div class="canvas" style="pointer-events:none;justify-content:flex-end">
   <div class="dr-cap glass" data-a="up"><div class="tag">Հաջորդ քայլը</div><h2 class="ttl" style="margin:8px 0 6px">Վերջին մղոնից՝ <em>վերջին մետր</em></h2><p>Փոստամատ, դրոն, պատշգամբ. առաքումը հասնում է այնտեղ, որտեղ հաճախորդն է</p></div>
  </div>
@@ -1707,7 +1776,13 @@ slides.forEach((s,i)=>{
   s.prepend(bg,sh,sc);
   if(i===0){const f=document.createElement('div');f.className='flash';const w=document.createElement('div');w.className='sweep';s.append(f,w);}
   s._v=v;
-  $$('[data-a]',s).forEach((e,k)=>{if(!e.style.getPropertyValue('--i'))e.style.setProperty('--i',k);});
+  (s.classList.contains('multi')?$$(':scope>.pages>.pg',s):[s]).forEach(P=>$$('[data-a]',P).forEach((e,k)=>{if(!e.style.getPropertyValue('--i'))e.style.setProperty('--i',k);}));
+  s._pages=s.classList.contains('multi')?$$(':scope>.pages>.pg',s):[];s._pg=0;
+  if(s._pages.length){const nav=document.createElement('div');nav.className='pgnav';
+    nav.innerHTML=s._pages.map((p,k)=>`<button class="pd${k?'':' on'}" data-k="${k}"><i></i><span>${p.dataset.t}</span></button>`).join('');
+    nav.addEventListener('click',e=>{const b=e.target.closest('.pd');if(b&&slides[cur]===s)setPage(+b.dataset.k,true);});
+    const cue=document.createElement('div');cue.className='pgcue';cue.innerHTML=`<span class="ms"><i></i></span><span class="tx"><small>ՈԼՈՐԵՔ ՆԵՐՔԵՎ</small><b>${s._pages[1].dataset.t}</b></span><span class="ch"></span>`;
+    cue.addEventListener('click',()=>{if(slides[cur]===s)setPage(1,true);});s.append(nav,cue);}
 });
 function ensureSrc(i,eager){const v=slides[i]&&slides[i]._v;if(!v||!v.dataset.src)return;if(!v.getAttribute('src')){v.src=v.dataset.src;v.preload=eager?'auto':'metadata';}}
 function releaseFar(n){slides.forEach((s,i)=>{if(Math.abs(i-n)>2&&i!==0){const v=s._v;if(v.getAttribute('src')){v.pause();v.removeAttribute('src');v.load();}}});}
@@ -1719,7 +1794,7 @@ $$('.glass').forEach(g=>{const d=document.createElement('div');d.className='glar
 const prog=$('#progress');slides.forEach(()=>{const d=document.createElement('div');d.appendChild(document.createElement('i'));prog.appendChild(d);});
 const ovGrid=$('#ovGrid');
 slides.forEach((s,i)=>{const it=document.createElement('div');it.className='it';it.style.backgroundImage=`url(assets/poster/video-${s.dataset.video}.jpg)`;
-  it.innerHTML=`<div><b>${String(i+1).padStart(2,'0')}</b>${s.dataset.t}</div>`;it.onclick=()=>{toggleOv(false);goTo(i);};ovGrid.appendChild(it);});
+  it.innerHTML=`<div><b>${String(i+1).padStart(2,'0')}</b>${s._pages&&s._pages.length?s._pages.map(p=>p.dataset.t).join('<small> ↓ </small>'):s.dataset.t}</div>`;it.onclick=()=>{toggleOv(false);goTo(i);};ovGrid.appendChild(it);});
 
 /* ====================== TEXT FX ====================== */
 function scramble(node){
@@ -1740,13 +1815,24 @@ function runCounters(s){$$('.cnt',s).forEach(c=>{const to=parseFloat(c.dataset.t
     setTimeout(()=>{st.style.transition=`transform ${dur}ms cubic-bezier(.16,.84,.24,1.04)`;st.style.transform=`translateY(${-(seq.length-1)*1.3}em)`;col.classList.add('spin');setTimeout(()=>col.classList.remove('spin'),dur*.62);},d0);});
   setTimeout(()=>{c.classList.remove('odo');c.textContent=fin;},d0+900+nd*170+400);});}
 /* ====================== REVEAL ====================== */
+function pageEl(s){return s&&s._pages&&s._pages.length?s._pages[s._pg]:s;}
+function applyPage(s,instant){if(!s._pages.length)return;if(instant){s.classList.add('noanim');}
+  s.dataset.page=s._pg;s.classList.toggle('p1',s._pg>0);s._pages.forEach((p,i)=>{p.classList.toggle('cur',i===s._pg);if(i===s._pg)p.classList.remove('pg-off');});clearTimeout(s._pt);s._pt=setTimeout(()=>s._pages.forEach((p,i)=>{if(i!==s._pg)p.classList.add('pg-off');}),instant?0:1250);
+  s.querySelectorAll('.pgnav .pd').forEach((b,i)=>b.classList.toggle('on',i===s._pg));
+  if(instant){void s.offsetWidth;requestAnimationFrame(()=>s.classList.remove('noanim'));}}
+function setPage(k,force){const s=slides[cur];if(!s||!s._pages.length)return false;k=Math.max(0,Math.min(s._pages.length-1,k));if(k===s._pg)return false;
+  const now=performance.now();if(now<navLock&&!force)return true;navLock=now+950;
+  const prevP=pageEl(s);s._pg=k;applyPage(s);clearTimeout(revealTimer);revealTimer=setTimeout(()=>reveal(s),300);
+  playSfx();window.LM_PAGE=pageEl(s);updateHud(cur);
+  document.dispatchEvent(new CustomEvent('lm:slide',{detail:{n:cur,el:pageEl(s),prev:prevP,sub:true}}));return true;}
+window.LM_SETPAGE=setPage;
 function reveal(s){
-  if(!s||s.classList.contains('revealed'))return;
-  s.classList.add('revealed');
-  runCounters(s);
-  $$('h2.ttl, .chap h2',s).forEach(h=>scramble(h));
-  hooks[s.id]&&hooks[s.id]();
-  document.dispatchEvent(new CustomEvent('lm:reveal',{detail:{el:s}}));
+  if(!s)return;const P=pageEl(s);if(P.classList.contains('revealed'))return;
+  P.classList.add('revealed');if(P!==s)s.classList.add('mrev');
+  runCounters(P);
+  $$('h2.ttl, .chap h2',P).forEach(h=>scramble(h));
+  hooks[P.id]&&hooks[P.id]();
+  document.dispatchEvent(new CustomEvent('lm:reveal',{detail:{el:P}}));
 }
 
 /* ====================== AUDIO ====================== */
@@ -1781,35 +1867,35 @@ function stopIntro(){if(!introPlaying)return;introPlaying=false;body.classList.r
 /* ====================== NAVIGATION ====================== */
 function updateHud(n){
   $('#counter').innerHTML=`${String(n+1).padStart(2,'0')} <span>/ ${N}</span>`;
-  const s=slides[n];const cn=chapters[+s.dataset.ch];$('#chapName').innerHTML=cn===s.dataset.t?cn:`${cn}<small>${s.dataset.t}</small>`;
+  const s=slides[n];const cn=chapters[+s.dataset.ch],st=(pageEl(s).dataset.t||s.dataset.t);$('#chapName').innerHTML=cn===st?cn:`${cn}<small>${st}</small>`;
   $$('#progress i').forEach((b,i)=>b.style.width=i<=n?'100%':'0');
   $$('#ovGrid .it').forEach((it,i)=>it.classList.toggle('cur',i===n));
   history.replaceState(null,'','#'+(n+1));
 }
-function goTo(n,{instant=false}={}){
+function goTo(n,{instant=false,page=0}={}){
   n=Math.max(0,Math.min(N-1,n));if(n===cur)return;
   const now=performance.now();if(now<navLock&&!instant)return;navLock=now+350;
   const prev=cur,ps=slides[prev],s=slides[n],dir=n>prev?1:-1;cur=n;
   clearTimeout(revealTimer);
   if(prev===0)stopIntro();
   if(ps){ps.classList.add('leaving');ps.classList.remove('active');
-    const pv=ps._v;setTimeout(()=>{ps.classList.remove('leaving','revealed');if(cur!==prev){pv.pause();}},950);}
+    const pv=ps._v;setTimeout(()=>{ps.classList.remove('leaving','revealed');if(cur!==prev){pv.pause();ps.classList.remove('mrev');ps._pages.forEach(p=>p.classList.remove('revealed'));}},950);}
   // video
   ensureSrc(n,true);const v=s._v;
   if(n===0){v.muted=true;const park=()=>{if(introPlaying)return;try{v.currentTime=Math.max(0,(v.duration||10)-0.08);}catch(e){}v.pause();};v.readyState>=1?park():v.addEventListener('loadedmetadata',park,{once:true});}
   else{v.muted=true;try{v.currentTime=0;}catch(e){}v.play().catch(()=>{});}
   ensureSrc(n+1,false);if(n>0)ensureSrc(n-1,false);releaseFar(n);
-  s.classList.remove('revealed','leaving');void s.offsetWidth;s.classList.add('active');
+  s.classList.remove('revealed','leaving','mrev');s._pages.forEach(p=>p.classList.remove('revealed'));if(s._pages.length){s._pg=page==='last'?s._pages.length-1:Math.min(+page||0,s._pages.length-1);applyPage(s,true);}window.LM_PAGE=pageEl(s);void s.offsetWidth;s.classList.add('active');
   if(n===0){introRevealed=true;revealTimer=setTimeout(()=>reveal(s),instant?0:500);}
   else revealTimer=setTimeout(()=>reveal(s),instant?0:REVEAL_DELAY);
   if(n>0)startMusic();
   if(prev>=0){playSfx();const w=$('#warp');w.className='';void w.offsetWidth;w.className=dir>0?'go':'back';}
   syncScenes(n);
   updateHud(n);
-  document.dispatchEvent(new CustomEvent('lm:slide',{detail:{n,el:s,prev:ps||null}}));
+  document.dispatchEvent(new CustomEvent('lm:slide',{detail:{n,el:pageEl(s),prev:ps?pageEl(ps):null}}));
 }
-const next=()=>{if(cur===0&&introPlaying&&!introRevealed){revealIntro();return;}goTo(cur+1);};
-const prevS=()=>goTo(cur-1);
+const next=()=>{if(cur===0&&introPlaying&&!introRevealed){revealIntro();return;}const s=slides[cur];if(s&&s._pages.length&&s._pg<s._pages.length-1){setPage(s._pg+1);return;}goTo(cur+1);};
+const prevS=()=>{const s=slides[cur];if(s&&s._pages.length&&s._pg>0){setPage(s._pg-1);return;}goTo(cur-1,{page:'last'});};
 
 /* ====================== BOOT ====================== */
 (()=>{const g=$('#bootTicks');let h='';for(let i=0;i<72;i++){const a=i/72*Math.PI*2,r1=262,r2=i%6?270:278;h+=`<line class="tk" x1="${300+Math.sin(a)*r1}" y1="${300-Math.cos(a)*r1}" x2="${300+Math.sin(a)*r2}" y2="${300-Math.cos(a)*r2}"/>`;}g.innerHTML=h;})();
@@ -1875,7 +1961,7 @@ addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cd.style.transform=`t
 (function loop(){cx+=(mx-cx)*.2;cy+=(my-cy)*.2;cu.style.transform=`translate(${cx}px,${cy}px) translate(-50%,-50%)`;requestAnimationFrame(loop);})();
 $$('.glass').forEach(g=>{g.addEventListener('mousemove',e=>{const r=g.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
   g.style.setProperty('--gx',x*100+'%');g.style.setProperty('--gy',y*100+'%');
-  if(g.classList.contains('tilt')&&g.closest('.slide.revealed'))g.style.transform=`perspective(900px) rotateY(${(x-.5)*9}deg) rotateX(${(.5-y)*9}deg) translateZ(6px)`;});
+  if(g.classList.contains('tilt')&&g.closest(':is(.slide,.pg).revealed'))g.style.transform=`perspective(900px) rotateY(${(x-.5)*9}deg) rotateX(${(.5-y)*9}deg) translateZ(6px)`;});
   g.addEventListener('mouseleave',()=>{if(g.classList.contains('tilt'))g.style.transform='';});});
 
 /* ====================== CHART KIT ====================== */

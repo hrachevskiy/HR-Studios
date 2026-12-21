@@ -60,7 +60,7 @@
   const hint = document.createElement('div'); hint.className = 'drone-hint'; hint.textContent = 'ԴՐՈՆ · W A S D · Q/E բարձրություն · մկնիկ՝ նայել · Shift՝ արագ · Y/Esc՝ դուրս'; document.body.appendChild(hint);
   document.addEventListener('lm:drone', e => hint.classList.toggle('on', !!e.detail));
 
-  const activeSlide = () => $('.slide.active') || $('.slide.on') || null;
+  const activeSlide = () => (window.LM_PAGE && window.LM_PAGE.closest('.slide.active') ? window.LM_PAGE : null) || $('.slide.active') || $('.slide.on') || null;
   const activeHost = () => { const s = activeSlide(); return s && $('.city-host', s); };
   // Y toggles drone mode on any city slide
   addEventListener('keydown', e => { if (e.target.closest && e.target.closest('input,textarea')) return; if (e.code !== 'KeyY') return; const sc = scOf(activeHost()); if (!sc || !sc.running) return; e.preventDefault(); e.stopImmediatePropagation(); sc.setFree(!sc.free); }, true);
@@ -76,7 +76,7 @@
     const st = { layers: {}, weather: 0, night: false };
     const apply = () => { const sc = scOf(host); if (!sc) return; const L = Object.assign({}, st.layers);
       if (L.xray) { const D = window.LM_CITY; const f = sc.focus >= 0 ? D.d[sc.focus] : D.d[4]; L.xray = [f[1], f[2], 1200]; }
-      sc.set({ layers: L, weather: st.weather, tod: st.night ? 21.2 : 17.5 }); sc.cfg.top = L.flat ? 1 : 0; iso.classList.toggle('on', !!L.iso);
+      sc.set({ layers: L, weather: st.weather, tod: st.night ? 19.5 : 17.3 }); sc.cfg.top = L.flat ? 1 : 0; iso.classList.toggle('on', !!L.iso);
       $$('button[data-k]', ctl).forEach(b => b.classList.toggle('on', !!st.layers[b.dataset.k]));
       $$('button[data-w]', ctl).forEach(b => b.classList.toggle('on', (b.dataset.w === 'night' && st.night) || (b.dataset.w === 'rain' && st.weather === 1) || (b.dataset.w === 'snow' && st.weather === 2))); };
     ctl.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; e.stopPropagation();

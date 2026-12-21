@@ -165,7 +165,7 @@ document.addEventListener('click',e=>{
     if(z<1)sl.dataset.fit=z.toFixed(3);}
   window.LM_FIT=fit;
   document.addEventListener('lm:slide',e=>fit(e.detail.el));
-  const all=()=>document.querySelectorAll('section.slide').forEach(fit);
+  const all=()=>document.querySelectorAll('section.slide, .pg').forEach(fit);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>setTimeout(all,300));else setTimeout(all,1000);
 })();
 
@@ -209,9 +209,10 @@ document.addEventListener('click',e=>{
     cache.set(key,o);return o;}
   function vfx(sl){const o={};(sl.dataset.vfx||'').split(';').forEach(p=>{if(!p)return;const [k,v]=p.split(':');o[k.trim()]=v===undefined?true:v.trim();});return {f:o.f?1:0,h:(parseFloat(o.h)||0)*Math.PI/180,d:parseFloat(o.d)||1};}
   const slides=[...document.querySelectorAll('section.slide')];
-  document.addEventListener('lm:slide',e=>{const nx=e.detail.el,pv=e.detail.prev;const ni=slides.indexOf(nx);img(nx);if(ni+1<slides.length)img(slides[ni+1]);if(ni>0)img(slides[ni-1]);});
+  const SEC=x=>x&&(x.closest&&x.closest('section.slide')||x);
+  document.addEventListener('lm:slide',e=>{const nx=SEC(e.detail.el),pv=SEC(e.detail.prev);const ni=slides.indexOf(nx);img(nx);if(ni+1<slides.length)img(slides[ni+1]);if(ni>0)img(slides[ni-1]);});
   let raf=0;
-  document.addEventListener('lm:slide',e=>{const nx=e.detail.el,pv=e.detail.prev;if(!pv||pv===nx||document.body.classList.contains('no-fx'))return;
+  document.addEventListener('lm:slide',e=>{const nx=SEC(e.detail.el),pv=SEC(e.detail.prev);if(e.detail.sub||!pv||pv===nx||document.body.classList.contains('no-fx'))return;
     const A=img(pv),B=img(nx);if(!A.ok||!B.ok)return;const va=vfx(pv),vb=vfx(nx);const dir=slides.indexOf(nx)>=slides.indexOf(pv)?1:-1;
     let bad=false;const W=innerWidth,H=innerHeight,dpr=Math.min(devicePixelRatio||1,1.25);cv.width=Math.round(W*dpr*.6);cv.height=Math.round(H*dpr*.6);gl.viewport(0,0,cv.width,cv.height);
     [[0,A.el],[1,B.el]].forEach(([i,el])=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,texs[i]);try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,el);}catch(err){bad=true;}});if(bad)return;
@@ -229,6 +230,7 @@ document.addEventListener('click',e=>{
 /* ---------- performance governor: turns on lite mode when frames are slow ---------- */
 (function(){let last=performance.now(),acc=0,n=0,bad=0;const forced=(()=>{try{return localStorage.getItem('lm-lite');}catch(e){return null;}})();
   if(forced==='1')document.body.classList.add('lite');if(forced)return;
+  if((navigator.deviceMemory&&navigator.deviceMemory<=4)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2)){document.body.classList.add('lite');console.info('[LM] lite mode: low-memory device');}
   (function f(now){const dt=now-last;last=now;if(!document.hidden&&dt<200){acc+=dt;n++;}
     if(n>=90){const avg=acc/n;acc=0;n=0;if(avg>21)bad++;else bad=Math.max(0,bad-1);
       if(bad>=2&&!document.body.classList.contains('lite')){document.body.classList.add('lite');console.info('[LM] lite mode on, avg frame',avg.toFixed(1));}}

@@ -9,7 +9,7 @@
   // narration files are numbered by the ORIGINAL slide order; map by slide id so new slides don't shift them
   const VO_IDS=["s0", "s1", "n_voice", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9", "s10", "s11", "s12", "s13", "n_world", "n_cine", "s14", "s15", "s16", "s17", "n_journey", "s18", "s19", "s20", "s21", "s22", "s23", "s24", "s25", "n_map", "n_ba", "s26", "s27", "s28", "s29", "s30", "s31", "s32", "s33", "s34", "n_one", "n_contrib", "s35", "s36", "n_qa", "n_lim"];
   const SL=[...document.querySelectorAll('.slide')];
-  const src=n=>{const id=SL[n]&&SL[n].id;if(window.LM_VO2&&LM_VO2.indexOf(id)>=0)return 'assets/audio/vo2/'+id+'.mp3';const k=VO_IDS.indexOf(id);return k<0?'':'assets/audio/vo/'+(window.LM_VO_EXT&&LM_VO_EXT[id]||('vo-'+String(k+1).padStart(2,'0')+'.mp3'));};
+  const src=n=>{const id=typeof n==='string'?n:(SL[n]&&SL[n].id);if(window.LM_VO2&&LM_VO2.indexOf(id)>=0)return 'assets/audio/vo2/'+id+'.mp3';const k=VO_IDS.indexOf(id);return k<0?'':'assets/audio/vo/'+(window.LM_VO_EXT&&LM_VO_EXT[id]||('vo-'+String(k+1).padStart(2,'0')+'.mp3'));};
 
   /* ---------- ducking ---------- */
   let duckRaf=0;
@@ -30,8 +30,8 @@
   vo.addEventListener('ended',()=>{speaking=false;ui();setDuck(1,1200);});
 
   document.addEventListener('lm:promo',()=>stopVoice());
-  document.addEventListener('lm:slide',e=>{const n=e.detail.n;curN=n;stopVoice(true);
-    if(n>0)playVoice(n,850);});
+  document.addEventListener('lm:slide',e=>{const n=e.detail.n;curN=n>0&&e.detail.el&&e.detail.el.id?e.detail.el.id:n;stopVoice(true);
+    if(n>0)playVoice(curN,850);});
   document.addEventListener('lm:reveal',e=>{const el=e.detail.el;if(el&&el.id==='s0'&&curN<=0){curN=0;playVoice(0,900);}});
 
   /* ---------- mixer panel ---------- */
@@ -84,8 +84,8 @@ body.lite #sndPanel{backdrop-filter:none}`;
   P.addEventListener('input',e=>{const r=e.target;if(!r.dataset.k)return;A[r.dataset.k]=r.value/100;A.save();paint();if(r.dataset.k==='music'&&typeof musicOn!=='undefined'&&!musicOn&&A.music>0&&typeof setMusic==='function')setMusic(true);
     applyMusic();if(!vo.paused)vo.volume=Math.min(1,A.vv());});
   P.querySelector('.tg').addEventListener('click',()=>{setVoice(!A.voiceOn);});
-  P.addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.a;if(a==='replay'){A.voiceOn||setVoice(true);ok[curN]=undefined;playVoice(Math.max(0,curN),0);}if(a==='stop')stopVoice();});
-  function setVoice(on){A.voiceOn=on;A.save();paint();if(!on)stopVoice();else if(curN>=0)playVoice(curN,200);
+  P.addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.a;if(a==='replay'){A.voiceOn||setVoice(true);ok[curN]=undefined;playVoice(curN===-1?0:curN,0);}if(a==='stop')stopVoice();});
+  function setVoice(on){A.voiceOn=on;A.save();paint();if(!on)stopVoice();else if(curN!==-1)playVoice(curN,200);
     window.toast&&toast(on?'Դիկտոր՝ միացված':'Դիկտոր՝ անջատված');}A.setVoice=setVoice;
   function toggle(on){P.classList.toggle('on',on??!P.classList.contains('on'));}
   btn&&btn.addEventListener('click',e=>{e.stopPropagation();toggle();});
