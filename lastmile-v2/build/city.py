@@ -56,5 +56,10 @@ rep('m.setAttribute("position",new ht(e,3)),m.setAttribute("normal",new ht(n,3))
 # terrain grids: free CPU copies once they live on the GPU
 rep('o.setY(a,h)}return r.computeVertexNormals(),r}', 'o.setY(a,h)}return r.computeVertexNormals(),r.computeBoundingSphere(),Object.values(r.attributes).forEach(A=>A' + FREE + '),r.index&&r.index' + FREE + ',r}')
 
+# ---- lite mode (L key / weak PCs): let the 3D city drop its render scale further when frames are slow
+rep('s._ft>24&&n>Math.min(1,Ku.pr)?(n=Math.max(Math.min(1,Ku.pr),n-.12),e.setPixelRatio(n),s.resize&&s.resize()):s._ft<14&&n<Ku.pr&&(n=Math.min(Ku.pr,n+.08)',
+    's._ft>24&&n>LMF()?(n=Math.max(LMF(),n-.12),e.setPixelRatio(n),s.resize&&s.resize()):s._ft<14&&n<LMC()&&(n=Math.min(LMC(),n+.08)')
+rep('function Us(s,t){', 'function LMF(){return document.body.classList.contains("lite")?.7:Math.min(1,Ku.pr)}function LMC(){return document.body.classList.contains("lite")?.9:Ku.pr}function Us(s,t){')
+
 open(os.path.join(ROOT, 'assets/js/lm3d.js'), 'w').write(s)
 print('lm3d patched', len(s))
