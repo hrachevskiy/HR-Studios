@@ -139,6 +139,58 @@ out = rep(out, '</style>', CSS + '</style>', 1) if out.count('</style>') == 1 el
 # ---------------- courier + riding parcel at the bottom of the screen: removed ----------------
 out = re.sub(r'<script src="assets/js/lm-courier\.js"></script>\n?', '', out)
 out = rep(out, '<b>C</b>առաքիչ կերպարը<br>', '')
+
+# ---------------- city as pre-rendered film ----------------
+FILM = {'s4': 'rise', 'n_cine': 'dive', 's14': 'kentron', 's21': 'traffic', 's23': 'locker', 'n_map': 'map', 'n_day': 'day', 'n_race': 'race', 'n_drone': 'drone'}
+for sid, clip in FILM.items():
+    i = out.index(f'id="{sid}"'); j = out.index('class="city-host', i); assert j - i < 1800, sid
+    k = out.index('>', j); tag = out[j:k]
+    tag = re.sub(r" data-(tod|weather|orbit|race|cam)=(\"[^\"]*\"|'[^']*')", '', tag) + f' data-film="{clip}"'
+    out = out[:j] + tag + out[k:]
+out = rep(out, '  <div class="cine-l l3"><div class="door-host"></div></div>\n', '')
+for f in ('terrain-data', 'yvn-data', 'lm-city'):
+    out = rep(out, f'<script src="assets/js/{f}.js"></script>\n', '')
+out = rep(out, '<script src="assets/js/lm-extra.js"></script>\n', '<script src="assets/film/film-data.js"></script>\n<script src="assets/js/lm-film.js"></script>\n<script src="assets/js/lm-extra.js"></script>\n')
+out = rep(out, '<b>Y</b>քաղաքի դրոն-ռեժիմ (WASD)<br>', '')
+out = rep(out, ' · քաշեք սահիչը</div>', '</div>')
+out = rep(out, 'min="7" max="23.5"', 'min="7.6" max="18.45"')
+# door from the last slide into the live 3D city
+i = out.index('<a href="game/index.html"', out.index('id="s36"')); out = out[:i] + '<div data-a="pop" style="display:flex;gap:16px;margin-top:22px;pointer-events:auto"><a href="city.html" target="_blank" class="chip l" style="font-size:22px;padding:14px 26px;text-decoration:none">🏙 Կենդանի 3D Երևան՝ թռիր քաղաքով</a>' + out[i:]
+j = out.index('</a>', i + 200); j = out.index('</a>', out.index('game/index.html', i)) + 4; out = out[:j] + '</div>' + out[j:]
+out = out.replace('<a href="game/index.html" target="_blank" class="chip l" data-a="pop" style="margin-top:22px;', '<a href="game/index.html" target="_blank" class="chip l" style="')
+# gradient words had their descenders cut off (background box shorter than the Armenian letters)
+FIX = """
+h2.ttl em .wi,.chap h2 em .wi{padding:.16em .04em .34em;margin:-.16em -.04em -.34em}
+h2.ttl:not(.wwrap) em{padding:.16em 0 .34em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+h2.ttl{line-height:1.16}.mega{line-height:1.22!important;padding:.05em .04em .16em}.tag b{padding:.2em 0 .3em}
+.num,.odo i,.odo .od-s{padding-bottom:.04em}
+.ctrls{transition:opacity .5s}body.started.idle .ctrls{opacity:0;pointer-events:none}
+"""
+out = out.replace('</style>', FIX + '</style>', 1)
+# figure / chart numbers as in the final coursework PDF (11 figures, 8 charts, 11 infographics, 12 tables, 19 formulas)
+for x, y in [
+ ('Միավոր ծախսեր՝ Գրաֆիկ 8, բանաձևեր', 'Միավոր ծախսեր՝ Գրաֆիկ 5, բանաձևեր'),
+ ('<b>Աղյուսակ 5 · Գրաֆիկ 4–5</b>', '<b>Աղյուսակ 5 · Գրաֆիկ 4</b>'),
+ ('2.1 · <b>Գրաֆիկ 6</b>', '2.1 · <b>Աղյուսակ 5</b>'),
+ ('<b>Նկար 9 · Աղյուսակ 6 · Գրաֆիկ 7</b>', '<b>Նկար 9 · Աղյուսակ 6</b>'),
+ ('<b>Նկար 11 · Աղյուսակ 9</b>', '<b>Աղյուսակ 9</b>'),
+ ('<b>Գրաֆիկ 8–9 · (2), (3)</b>', '<b>Գրաֆիկ 5 · (2), (3)</b>'),
+ ('<b>Գրաֆիկ 10 · (4)–(7)</b>', '<b>Գրաֆիկ 6 · (4)–(7)</b>'),
+ ('<b>Աղյուսակ 10 · Գրաֆիկ 11–12</b>', '<b>Աղյուսակ 10 · Գրաֆիկ 7</b>'),
+ ('<b>Գրաֆիկ 13 · (11)–(13)</b>', '<b>Գրաֆիկ 8 · (11)–(13)</b>'),
+ ('<b>Աղյուսակ 11 · Գրաֆիկ 14</b>', '<b>Աղյուսակ 11</b>'),
+ ('2.3.1 · <b>Գրաֆիկ 15</b>', '2.3.1 · <b>Բանաձև (3)</b>'),
+ ('<b>Աղյուսակ 12 · Գրաֆիկ 16</b>', '<b>Աղյուսակ 12 · Ինֆոգրաֆիկա 11</b>'),
+ ('2.3.3 · <b>Նկար 12</b>', '2.3.3 · <b>Նկար 11</b>'),
+ ('վայրերում (Գրաֆիկ 15)', 'վայրերում (2.3.1)'),
+ ('ԳՐԱՖԻԿ 8 · ՄԵԿ', 'ԳՐԱՖԻԿ 5 · ՄԵԿ'), ('ԳՐԱՖԻԿ 9 · c', 'c'), ('ԳՐԱՖԻԿ 12 · ', 'ԳՐԱՖԻԿ 7 · '), ('ԳՐԱՖԻԿ 14 · ', ''),
+ ('data-to="12">0</span></div><div class="small">նկար', 'data-to="11">0</span></div><div class="small">նկար'),
+ ('data-to="16">0</span></div><div class="small">գրաֆիկ', 'data-to="8">0</span></div><div class="small">գրաֆիկ'),
+]:
+    assert out.count(x) == 1, (out.count(x), x)
+    out = out.replace(x, y)
+import re as _re
+for _x in _re.findall(r'(?:ԳՐԱՖԻԿ|Գրաֆիկ|գրաֆիկ)\w*\s*(?:<[^>]+>)?\s*\d+[^<]{0,60}', out): print('chart ref:', _x)
 open(os.path.join(ROOT, 'index.html'), 'w').write(out)
 
 # ---------------- module patches ----------------
@@ -157,6 +209,15 @@ patch('assets/js/lm-audio.js', [
  ("else if(curN>=0)playVoice(curN,200);", "else if(curN!==-1)playVoice(curN,200);"),
 ])
 patch('assets/js/lm-extra.js', [
+ ("(function(){if(!window.LM3D||!window.LM_CITY)return;const S=new Map();", "window.__warmMs=0;(function(){if(!window.LM3D||!window.LM_CITY||!document.querySelector('.city-host:not([data-film])'))return;const S=new Map();"),
+ ("let cineT=[],door=null,city=null;", "let cineT=[];"),
+ ("const dh=sl.querySelector('.door-host');\n", "\n"),
+ ("    if(!city){try{city=new LM3D.CityScene(ch,'dive');const lay=document.createElement('div');lay.style.cssText='position:absolute;inset:0;pointer-events:none;z-index:2';ch.appendChild(lay);city.addBeamLabels(lay);}catch(e){}}if(!door){try{door=new LM3D.DoorScene(dh);door.load();}catch(e){console.warn(e)}}\n", "    LMFILM.load(ch,true);\n"),
+ ("city&&city.start();L[1].classList.add('on');", "LMFILM.play(ch);L[1].classList.add('on');"),
+ ("at(10400,()=>{C[1].classList.remove('on');door&&door.start();L[2].classList.add('on');L[1].classList.remove('on');});", "at(11200,()=>{C[1].classList.remove('on');});"),
+ ("    at(11600,()=>{city&&city.stop();});\n", ""),
+ ("at(12600,()=>{C[2].classList.add('on');", "at(17900,()=>{C[2].classList.add('on');"),
+ ("door&&door.stop();city&&city.stop();", ""),
  ("document.addEventListener('lm:slide',e=>{const nx=e.detail.el,pv=e.detail.prev;const ni=slides.indexOf(nx);",
   "const SEC=x=>x&&(x.closest&&x.closest('section.slide')||x);\n  document.addEventListener('lm:slide',e=>{const nx=SEC(e.detail.el),pv=SEC(e.detail.prev);const ni=slides.indexOf(nx);"),
  ("document.addEventListener('lm:slide',e=>{const nx=e.detail.el,pv=e.detail.prev;if(!pv||pv===nx||",
@@ -165,15 +226,20 @@ patch('assets/js/lm-extra.js', [
   "(function(){let last=performance.now(),acc=0,n=0,bad=0;const forced=(()=>{try{return localStorage.getItem('lm-lite');}catch(e){return null;}})();\n  if(forced==='1')document.body.classList.add('lite');if(forced)return;\n  if((navigator.deviceMemory&&navigator.deviceMemory<=4)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2)){document.body.classList.add('lite');console.info('[LM] lite mode: low-memory device');}"),
  ("const all=()=>document.querySelectorAll('section.slide').forEach(fit);", "const all=()=>document.querySelectorAll('section.slide, .pg').forEach(fit);"),
 ])
+patch('assets/js/lm-boot.js', [
+ ("line('DEM 10 m · Ararat valley relief',()=>window.__cityReady||(window.LM3D&&LM3D.loadDEM&&LM3D.loadDEM()));", "line('DEM 10 m · Ararat valley relief',()=>{});"),
+ ("line('shaders · sun · fog · night · weather',()=>new Promise(r=>{const k=()=>window.__warmMs!=null?r((window.__warmMs|0)+' ms'):setTimeout(k,120);k();setTimeout(()=>r('lazy'),9000);}));", "line('Yerevan flights · 9 film clips',()=>{});"),
+ ("line('voice · '+((window.LM_VO2||[]).length||47)+' clips · music · sfx',()=>{});", "line('music · sfx',()=>{});"),
+])
 patch('assets/js/lm-sync.js', [
  ("const s=document.querySelector('.slide.active');", "const s=(window.LM_PAGE&&window.LM_PAGE.closest('.slide.active'))?window.LM_PAGE:document.querySelector('.slide.active');"),
 ])
-patch('assets/js/lm-city.js', [
+False and patch('assets/js/lm-city.js', [
  ("tod: st.night ? 21.2 : 17.5", "tod: st.night ? 19.5 : 17.3"),
  ("const activeSlide = () => $('.slide.active') || $('.slide.on') || null;",
   "const activeSlide = () => (window.LM_PAGE && window.LM_PAGE.closest('.slide.active') ? window.LM_PAGE : null) || $('.slide.active') || $('.slide.on') || null;"),
 ])
-for p in ['assets/css/lm-extra.css', 'assets/js/lm-illus.js', 'assets/js/lm-parcel.js', 'assets/js/lm-space.js', 'assets/js/lm-boot.js', 'assets/js/lm-remote.js', 'assets/js/lm-charts3d.js']:
+for p in ['assets/css/lm-extra.css', 'assets/js/lm-illus.js', 'assets/js/lm-parcel.js', 'assets/js/lm-space.js', 'assets/js/lm-remote.js', 'assets/js/lm-charts3d.js']:
     t = head(p); t2 = rew(t)
     if t2 != t: open(os.path.join(ROOT, p), 'w').write(t2); print('rewrote', p)
 print('slides now', len(re.findall(r'<section class="slide', out)))

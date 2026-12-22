@@ -61,5 +61,12 @@ rep('s._ft>24&&n>Math.min(1,Ku.pr)?(n=Math.max(Math.min(1,Ku.pr),n-.12),e.setPix
     's._ft>24&&n>LMF()?(n=Math.max(LMF(),n-.12),e.setPixelRatio(n),s.resize&&s.resize()):s._ft<14&&n<LMC()&&(n=Math.min(LMC(),n+.08)')
 rep('function Us(s,t){', 'function LMF(){return document.body.classList.contains("lite")?.7:Math.min(1,Ku.pr)}function LMC(){return document.body.classList.contains("lite")?.9:Ku.pr}function Us(s,t){')
 
+# population can be raised for the offline film
+rep('{cars:1600,vans:70}', '{cars:window.__cars||1600,vans:window.__vans||70}')
+rep('?7e3:2600', '?(window.__ppl||7e3):2600')
+
+# expose the entrance+locker model so it can stand inside the city
+rep('buildLocker:Tc', 'buildLocker:Tc,buildEntrance:lb')
+
 open(os.path.join(ROOT, 'assets/js/lm3d.js'), 'w').write(s)
 print('lm3d patched', len(s))

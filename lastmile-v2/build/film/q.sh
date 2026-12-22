@@ -1,0 +1,1 @@
+for n in "$@"; do for k in 1 2 3; do python3 film.py $n film/$n 1600x900 1.4 all; [ "$(ls film/$n | wc -l)" -ge "$(python3 -c "import re;s=open('film.js').read();i=s.index('ST.$n={');print(round(float(re.search(r'dur:([0-9.]+)',s[i:]).group(1))*24))")" ] && break; done; done

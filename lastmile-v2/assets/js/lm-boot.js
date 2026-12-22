@@ -29,11 +29,11 @@
   line('OpenStreetMap Yerevan · roads '+nf((C.r||[]).length),()=>{});
   line('buildings · tuff / panel / glass / houses',()=>'91 270');
   line('trees · parks · river Hrazdan',()=>'108 k');
-  line('DEM 10 m · Ararat valley relief',()=>window.__cityReady||(window.LM3D&&LM3D.loadDEM&&LM3D.loadDEM()));
+  line('DEM 10 m · Ararat valley relief',()=>{});
   line('landmarks · Cascade · Republic Sq · TV tower',()=>{});
   line('road graph · Dijkstra · isochrones',()=>{});
-  line('shaders · sun · fog · night · weather',()=>new Promise(r=>{const k=()=>window.__warmMs!=null?r((window.__warmMs|0)+' ms'):setTimeout(k,120);k();setTimeout(()=>r('lazy'),9000);}));
-  line('voice · '+((window.LM_VO2||[]).length||47)+' clips · music · sfx',()=>{});
+  line('Yerevan flights · 9 film clips',()=>{});
+  line('music · sfx',()=>{});
   line('intro film · buffering',()=>new Promise(r=>{const k=()=>document.getElementById('bootPct')&&+document.getElementById('bootPct').textContent>=100?r('100%'):setTimeout(k,150);k();}));
   chain.then(()=>{const d=document.createElement('div');d.className='ln on';d.innerHTML='<span class="t">'+ts()+'</span><span class="m" style="color:#fff">ready · press ▶ / Enter <span class="cur"></span></span>';log.appendChild(d);});
   const gl=(()=>{try{const c=document.createElement('canvas').getContext('webgl2');const e=c&&c.getExtension('WEBGL_debug_renderer_info');return e?c.getParameter(e.UNMASKED_RENDERER_WEBGL):'WebGL2';}catch(e){return 'WebGL';}})();

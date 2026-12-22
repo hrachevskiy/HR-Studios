@@ -107,7 +107,7 @@ document.addEventListener('click',e=>{
 })();
 
 /* ---------- 3D city scenes (map + chapter fly-through) ---------- */
-(function(){if(!window.LM3D||!window.LM_CITY)return;const S=new Map();
+window.__warmMs=0;(function(){if(!window.LM3D||!window.LM_CITY||!document.querySelector('.city-host:not([data-film])'))return;const S=new Map();
   const READY=(LM3D.loadDEM?LM3D.loadDEM():Promise.resolve()).catch(()=>{});window.__cityReady=READY;
   {const warm=()=>{if(window.__noWarm)return;READY.then(()=>{try{const t=performance.now();LM3D.warmCity&&LM3D.warmCity();window.__warmMs=performance.now()-t;}catch(e){console.warn(e)}});};if('requestIdleCallback' in window)requestIdleCallback(warm,{timeout:2000});else setTimeout(warm,1200);}
   function get(host){if(S.has(host))return S.get(host);let sc;try{sc=new LM3D.CityScene(host,host.dataset.city);}catch(e){console.warn('3D off',e);S.set(host,null);return null;}
@@ -128,21 +128,20 @@ document.addEventListener('click',e=>{
       tour:[[22,16,5],[12,-96,5],[16,42,30]]});}
     else g=new LM3D.GlobeScene(host,{focus:EVN,points:[...WH.map(p=>[...p,0x00e5ff]),[...EVN,0xb4ff39,1]],routes:WH.map((w,i)=>[w,EVN,i%2?0x00e5ff:0xb4ff39])});
   }catch(e){console.warn('globe off',e);}G.set(host,g);return g;}
-  let cineT=[],door=null,city=null;
+  let cineT=[];
   function cine(sl){cineT.forEach(clearTimeout);cineT=[];const L=[...sl.querySelectorAll('.cine-l')],C=[...sl.querySelectorAll('.cine-cap')],F=sl.querySelector('.cine-flash');
     L.forEach(l=>l.classList.remove('on'));C.forEach(c=>c.classList.remove('on'));
-    const v=sl.querySelector('.cine-vid');const ch=sl.querySelector('.city-host');const dh=sl.querySelector('.door-host');
-    if(!city){try{city=new LM3D.CityScene(ch,'dive');const lay=document.createElement('div');lay.style.cssText='position:absolute;inset:0;pointer-events:none;z-index:2';ch.appendChild(lay);city.addBeamLabels(lay);}catch(e){}}if(!door){try{door=new LM3D.DoorScene(dh);door.load();}catch(e){console.warn(e)}}
+    const v=sl.querySelector('.cine-vid');const ch=sl.querySelector('.city-host');
+    LMFILM.load(ch,true);
     if(v){try{v.currentTime=0;v.playbackRate=1;const pr=v.play();pr&&pr.catch(()=>{});}catch(e){}}L[0].classList.add('on');
     const at=(ms,f)=>cineT.push(setTimeout(f,ms));
     at(700,()=>C[0].classList.add('on'));
     at(4300,()=>C[0].classList.remove('on'));
-    at(5900,()=>{F.classList.remove('go');void F.offsetWidth;F.classList.add('go');city&&city.start();L[1].classList.add('on');L[0].classList.remove('on');document.dispatchEvent(new CustomEvent('lm:sfx',{detail:'rise'}));});
+    at(5900,()=>{F.classList.remove('go');void F.offsetWidth;F.classList.add('go');LMFILM.play(ch);L[1].classList.add('on');L[0].classList.remove('on');document.dispatchEvent(new CustomEvent('lm:sfx',{detail:'rise'}));});
     at(7000,()=>{v&&v.pause();C[1].classList.add('on');});
-    at(10400,()=>{C[1].classList.remove('on');door&&door.start();L[2].classList.add('on');L[1].classList.remove('on');});
-    at(11600,()=>{city&&city.stop();});
-    at(12600,()=>{C[2].classList.add('on');document.dispatchEvent(new CustomEvent('lm:sfx',{detail:'ding'}));});}
-  function stopCine(){cineT.forEach(clearTimeout);cineT=[];door&&door.stop();city&&city.stop();document.querySelectorAll('.cine-vid').forEach(v=>{try{v.pause()}catch(e){}});}
+    at(11200,()=>{C[1].classList.remove('on');});
+    at(17900,()=>{C[2].classList.add('on');document.dispatchEvent(new CustomEvent('lm:sfx',{detail:'ding'}));});}
+  function stopCine(){cineT.forEach(clearTimeout);cineT=[];document.querySelectorAll('.cine-vid').forEach(v=>{try{v.pause()}catch(e){}});}
   document.addEventListener('lm:slide',e=>{const el=e.detail.el;G.forEach((g,h)=>{if(g&&!el.contains(h))g.stop();});if(el.id!=='n_cine')stopCine();
     if(el.id==='n_cine')cine(el);else el.querySelectorAll('.globe-host').forEach(h=>{const g=globe(h);g&&g.start();});});
 })();

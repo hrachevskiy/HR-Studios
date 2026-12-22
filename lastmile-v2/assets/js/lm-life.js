@@ -1,0 +1,33 @@
+/* LAST MILE · life for the storybook city: street trees, yards, bushes, parked cars, street cafés, birds */
+(function () {
+  if (!window.LM3D || !LM3D.look) return; const API = LM3D.look.API, T = API.THREE, H = API.H;
+  const dec = b => { const s = atob(b), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return new Int16Array(u.buffer); };
+  const hs = i => { const x = Math.sin(i * 12.9898) * 43758.5453; return x - Math.floor(x); };
+  function chunks(a, cell, k) { const m = new Map(), n = Math.floor(a.length / 3 * k); for (let i = 0; i < n; i++) { const key = Math.floor(a[i * 3] / 7 / cell) * 1000 + Math.floor(a[i * 3 + 1] / 7 / cell); let l = m.get(key); if (!l) m.set(key, l = []); l.push(i); } return m; }
+  LM3D.look.life = function (W, k = 1) {
+    const D = window.LM_LIFE; if (!D || W.__life) return; W.__life = 1; const U = W.bm.uniforms, ri0 = W.__ri0, M = new T.Matrix4(), Q = new T.Quaternion(), P = new T.Vector3(), S = new T.Vector3(), Y = new T.Vector3(0, 1, 0), dm = new T.MeshBasicMaterial({ colorWrite: false });
+    const base = W.trees[0].userData.lod;
+    const plant = (arr, f, bush) => chunks(arr, 850, k).forEach(l => {
+      const at = new Float32Array(l.length * 3), geo = b => { const c = new T.BufferGeometry(); for (const n in b.attributes) if (n !== 'atint') c.setAttribute(n, b.attributes[n]); c.setAttribute('atint', new T.InstancedBufferAttribute(at, 3)); if (b.index) c.setIndex(b.index); return c; };
+      const L = base.map(geo), m = new T.InstancedMesh(L[1], W.tMat, l.length);
+      l.forEach((i, j) => { const x = arr[i * 3] / 7, z = arr[i * 3 + 1] / 7, s = arr[i * 3 + 2] / 100, h = hs(i + 1); if (W.ent && Math.hypot(x - W.ent.X, z - W.ent.Z) < 40) { M.makeScale(0, 0, 0); } else { Q.setFromAxisAngle(Y, h * 6.28); M.compose(P.set(x, H(x, z) - (bush ? s * 1.0 : .2), z), Q, S.set(s * (.9 + .25 * h), s * (bush ? .85 : 1 + .25 * hs(i + 9)), s * (.9 + .25 * hs(i + 5)))); } m.setMatrixAt(j, M); at[j * 3] = .9 + .2 * h; at[j * 3 + 1] = 1; at[j * 3 + 2] = hs(i + 77); });
+      m.computeBoundingSphere(); m.userData.lod = bush ? [L[1], L[1], L[2]] : L; m.userData.depthMat = bush ? undefined : dm; m.userData.bush = bush; W.s.add(m); W.trees.push(m); });
+    plant(dec(D.trees), 0, false); plant(dec(D.bush), 0, true);
+    /* parked cars */
+    const src = W.traffic.cars, ca = dec(D.cars), COL = [[.93, .93, .94], [.18, .19, .23], [.70, .74, .78], [.88, .20, .18], [.16, .40, .74], [.96, .96, .97], [.98, .76, .20], [.24, .60, .58], [.86, .80, .70], [.52, .20, .30]];
+    W.parked = []; chunks(ca, 850, k).forEach(l => { const g = new T.BufferGeometry(); for (const n in src.geometry.attributes) if (n !== 'acolor') g.setAttribute(n, src.geometry.attributes[n]); if (src.geometry.index) g.setIndex(src.geometry.index); const cl = new Float32Array(l.length * 3); const m = new T.InstancedMesh(g, src.material, l.length);
+      l.forEach((i, j) => { const x = ca[i * 3] / 7, z = ca[i * 3 + 1] / 7; Q.setFromAxisAngle(Y, ca[i * 3 + 2] / 1000); m.setMatrixAt(j, M.compose(P.set(x, H(x, z) + .9, z), Q, S.setScalar(1))); cl.set(COL[Math.floor(hs(i) * COL.length)], j * 3); }); g.setAttribute('acolor', new T.InstancedBufferAttribute(cl, 3)); m.computeBoundingSphere(); W.s.add(m); W.parked.push(m); });
+    /* street cafés */
+    const mk = (vs, fs, o) => new T.ShaderMaterial(Object.assign({ uniforms: U, vertexShader: vs, fragmentShader: ri0 + fs }, o || {}));
+    const VI = 'varying vec3 vw;varying vec3 vn;varying vec3 vl;varying float vi;void main(){vl=position;vi=float(gl_InstanceID);vec4 w=instanceMatrix*vec4(position,1.);vw=w.xyz;vn=normalize(mat3(instanceMatrix)*normal);gl_Position=projectionMatrix*viewMatrix*w;}', FI = 'varying vec3 vw;varying vec3 vn;varying vec3 vl;varying float vi;';
+    const um = dec(D.umb), n = um.length / 3, gs = [new T.ConeGeometry(1.75, .75, 8, 1).toNonIndexed().translate(0, 2.75, 0), new T.CylinderGeometry(.05, .05, 2.5, 6).toNonIndexed().translate(0, 1.25, 0), new T.CylinderGeometry(.55, .55, .07, 12).toNonIndexed().translate(0, .78, 0)];
+    let pc = 0; gs.forEach(g => pc += g.attributes.position.count); const ug = new T.BufferGeometry(), up = new Float32Array(pc * 3), un = new Float32Array(pc * 3); let o = 0; gs.forEach(g => { up.set(g.attributes.position.array, o); un.set(g.attributes.normal.array, o); o += g.attributes.position.count * 3; }); ug.setAttribute('position', new T.BufferAttribute(up, 3)); ug.setAttribute('normal', new T.BufferAttribute(un, 3));
+    const u = new T.InstancedMesh(ug, mk(VI, FI + 'void main(){vec3 n=normalize(vn);float k=mod(floor(vi*7.3),5.);vec3 a=k<.5?vec3(.95,.38,.34):k<1.5?vec3(.20,.66,.66):k<2.5?vec3(1.,.74,.28):k<3.5?vec3(.98,.58,.40):vec3(.45,.72,.36);float g=floor((atan(vl.z,vl.x)/6.2832+.5)*8.);vec3 c=vl.y>2.3?mix(a,vec3(1.,.97,.90),step(.5,mod(g,2.))):vec3(.96,.92,.85);gl_FragColor=vec4(applyFog(lightIt(c,n,vw,mix(shadowF(vw,1.),1.,.3),1.),vw),1.);}'), n);
+    for (let i = 0; i < n; i++) { const x = um[i * 3] / 7, z = um[i * 3 + 1] / 7; Q.setFromAxisAngle(Y, um[i * 3 + 2] / 1000); u.setMatrixAt(i, M.compose(P.set(x, H(x, z) + .1, z), Q, S.setScalar(1))); } u.frustumCulled = false; W.s.add(u);
+    /* birds */
+    const bg = new T.BufferGeometry(); bg.setAttribute('position', new T.BufferAttribute(new Float32Array([0, 0, .5, 1.6, 0, -.15, 0, 0, -.35, 0, 0, .5, 0, 0, -.35, -1.6, 0, -.15, 0, 0, .75, .12, 0, -.7, -.12, 0, -.7]), 3)); const NB = 150;
+    const bm = mk('uniform float t;varying vec3 vw;void main(){float i=float(gl_InstanceID);vec3 p=position*1.5;p.y+=abs(p.x)*(.15+.75*sin(t*7.+i*1.7));vec4 w=instanceMatrix*vec4(p,1.);vw=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}', 'varying vec3 vw;void main(){gl_FragColor=vec4(applyFog(vec3(.97,.97,1.),vw),1.);}', { side: T.DoubleSide });
+    const bi = new T.InstancedMesh(bg, bm, NB); bi.frustumCulled = false; W.s.add(bi); const F = [[230, 95, -900, 170], [0, 85, -60, 130], [640, 110, -1750, 210], [1112, 45, -470, 80], [-500, 120, -300, 240], [300, 75, -430, 110]];
+    const r0 = W.post.render; W.post.render = function () { const t = U.t.value; for (let i = 0; i < NB; i++) { const f = F[i % F.length], a = t * (.16 + .03 * (i % F.length)) + (i / F.length | 0) * .085 + hs(i) * .22, R = f[3] * (.82 + .3 * hs(i + 3)); const x = f[0] + Math.cos(a) * R, z = f[2] + Math.sin(a) * R; Q.setFromAxisAngle(Y, -a); bi.setMatrixAt(i, M.compose(P.set(x, H(f[0], f[2]) + f[1] + 22 * hs(i + 8) + 7 * Math.sin(t * .7 + i), z), Q, S.setScalar(1))); } bi.instanceMatrix.needsUpdate = true; const c = W.cam.position; W.parked.forEach(m => m.visible = c.distanceTo(m.boundingSphere.center) - m.boundingSphere.radius < 1300); r0(); };
+  };
+})();

@@ -1,0 +1,35 @@
+<!doctype html><html lang="hy"><head><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Երևան 3D · Last Mile</title>
+<style>@font-face{font-family:"Noto Sans Armenian";src:local("Noto Sans Armenian"),url(assets/fonts/NotoSansArmenian.ttf) format("truetype");font-weight:100 900}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#8fcbf0;font-family:"Noto Sans Armenian","Segoe UI",sans-serif;color:#fff}
+#city{position:fixed;inset:0}#city canvas{display:block}
+.g{background:rgba(6,22,44,.74);border:1px solid rgba(255,255,255,.18);border-radius:18px;box-shadow:0 12px 34px rgba(4,20,44,.28)}
+#top{position:fixed;left:26px;top:22px;padding:14px 20px}#top b{display:block;font-size:22px;font-weight:800}#top span{font-size:13.5px;opacity:.82}
+#back{position:fixed;right:26px;top:22px;padding:13px 20px;color:#fff;text-decoration:none;font-weight:700;font-size:15px}
+#bar{position:fixed;left:50%;bottom:24px;width:max-content;transform:translateX(-50%);display:flex;gap:8px;padding:10px;flex-wrap:wrap;justify-content:center;max-width:94vw}
+button{font:700 15px "Noto Sans Armenian","Segoe UI",sans-serif;color:#eaf7ff;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:11px 16px;cursor:pointer;transition:background .2s}button:hover{background:rgba(255,255,255,.2)}button.on{background:#b4ff39;color:#0c2a10;border-color:#b4ff39}button:focus-visible,a:focus-visible{outline:3px solid #00e5ff;outline-offset:2px}
+#hint{position:fixed;left:50%;top:26px;transform:translateX(-50%);padding:11px 20px;font-weight:700;font-size:15px;opacity:0;transition:opacity .3s;pointer-events:none}#hint.on{opacity:1}
+#load{position:fixed;inset:0;display:grid;place-items:center;background:linear-gradient(#4fa9ea,#cdeafb);transition:opacity .9s;z-index:9;text-align:center}#load.off{opacity:0;pointer-events:none}#load b{font-size:34px;font-weight:800;text-shadow:0 4px 18px rgba(10,60,110,.4)}#load p{margin:12px 0 0;font-size:16px}#load i{display:block;width:280px;height:8px;border-radius:9px;background:rgba(255,255,255,.4);margin:22px auto 0;overflow:hidden}#load i:after{content:"";display:block;height:100%;width:40%;border-radius:9px;background:#fff;animation:l 1.1s ease-in-out infinite alternate}@keyframes l{to{transform:translateX(150%)}}
+</style></head><body><div id="city"></div>
+<div id="top" class="g"><b>Երևան 3D</b><span>Իրական քարտեզ՝ 91 270 շենք, փողոցներ, ռելիեֆ · կառուցվում է հենց հիմա, սա տեսանյութ չէ</span></div>
+<a id="back" class="g" href="index.html">← Ներկայացում</a><div id="hint" class="g">WASD՝ թռիչք · մկնիկ՝ նայել · Q/E՝ բարձրություն · Shift՝ արագ · Esc՝ դուրս</div>
+<div id="bar" class="g"></div><div id="load"><div><b>Կառուցում ենք Երևանը…</b><p id="lt">քարտեզ, շենքեր, ծառեր</p><i></i></div></div>
+<script src="assets/js/city-data.js"></script><script src="assets/js/terrain-data.js"></script><script src="assets/js/yvn-data.js"></script><script src="assets/js/life-data.js"></script>
+<script src="assets/js/lm3d.js"></script><script src="assets/js/lm-look.js"></script><script src="assets/js/lm-life.js"></script><script src="assets/js/lm-yard.js"></script>
+<script>
+(async()=>{const wait=ms=>new Promise(r=>setTimeout(r,ms));await wait(120);try{await LM3D.loadDEM();await wait(60);
+ const API=LM3D.look.API,T=API.THREE,H=API.H,V=(x,y,z)=>new T.Vector3(x,y,z),host=document.getElementById('city');const sc=new LM3D.CityScene(host,'aerial'),W=sc.W,E=LM3D.look.entrance(W),YD=LM3D.look.yard(W);document.getElementById('lt').textContent='ծառեր, մեքենաներ, մարդիկ';await wait(60);
+ LM3D.look.life(W,W.tier>=2?.7:.25);sc.cfg.tod=16.4;sc.cfg.weather=0;sc.cfg.tilt=0;sc.cfg.cam=[[0,500,-900],[0,0,0]];W.balloons.forEach(b=>b.visible=true);
+ const at=(x,z)=>H(x,z),P=[['Ամբողջ քաղաքը',[-300,760,-3300],[-350,60,900]],['Հանրապետության հրապարակ',[250,120,-430],[-40,20,60]],['Կասկադ',[560,150,-2060],[215,30,-1300]],['Մայր Հայաստան',[1330,90,-2260],[1000,45,-1890]],['Հրազդանի կիրճ',[-1500,210,-900],[-2300,10,600]],['Փոստամատներ',[-800,2600,-7000],[-1200,30,1600]],['Փոստամատ՝ մոտիկից',null,null]];
+ let cur=0,p=null,l=null,t0=0,rise=0,riseT=0;const bar=document.getElementById('bar'),U=W.bm.uniforms;
+ const goal=(i,r)=>{const q=P[i];if(!q[1]){E.G.updateMatrixWorld();const a=-.35+Math.sin(r*.12)*.35,L=V(-4.2,1.5,-.9);return [V(L.x+Math.sin(a)*11,2.6,L.z+Math.cos(a)*11).applyMatrix4(E.G.matrixWorld),L.applyMatrix4(E.G.matrixWorld)]}const g=V(q[2][0],at(q[2][0],q[2][2])+q[2][1],q[2][2]),c=V(q[1][0],at(q[1][0],q[1][2])+q[1][1],q[1][2]).sub(g),a=Math.sin(r*.05)*.35;return [V(c.x*Math.cos(a)-c.z*Math.sin(a),c.y,c.x*Math.sin(a)+c.z*Math.cos(a)).add(g),g]};
+ sc.shot=(r,dt,cm)=>{YD.tick(r);const [a,b]=goal(cur,r-t0);if(!p){p=a.clone();l=b.clone()}const d=p.distanceTo(a),k=1-Math.exp(-dt*(1.1+(d<300?.6:0)));p.lerp(a,k);l.lerp(b,1-Math.exp(-dt*1.7));const mn=at(p.x,p.z)+(P[cur][1]?40:2);if(p.y<mn&&d>60)p.y+=(mn-p.y)*Math.min(1,dt*3);cm.near=d<200&&!P[cur][1]?.4:4;cm.updateProjectionMatrix();cm.position.copy(p);cm.lookAt(l);
+  if(rise){riseT+=dt;U.build.value=Math.min(1,Math.pow(riseT/9,1.35));if(riseT>9){rise=0;sc.cfg.noBuild=true}}
+  const far=cur===5;W.pins.forEach((n,i)=>{const s=n.box.scale.x+((far?8.5:P[cur][1]?1.6:.001)-n.box.scale.x)*Math.min(1,dt*3);n.box.scale.setScalar(Math.max(.001,s));const Z=(r*.45+i*.37)%1;n.ring.scale.setScalar(far?3.4*(.5+Z*2.2):.01);n.ring.material.opacity=far?(1-Z)*.8:0});return l.clone()};
+ const btn=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{f(b);b.blur()};bar.appendChild(b);return b};
+ const bs=P.map((q,i)=>btn(q[0],()=>{if(sc.free)sc.setFree(false);cur=i;bs.forEach((x,j)=>x.classList.toggle('on',j===i))}));bs[0].classList.add('on');
+ const build=()=>{cur=0;bs.forEach((x,j)=>x.classList.toggle('on',j===0));if(sc.free)sc.setFree(false);rise=1;riseT=0;sc.cfg.noBuild=false;U.build.value=0};btn('⟲ Կառուցել նորից',build);
+ const fb=btn('🚁 Թռչել ինքնուրույն',()=>{if(sc.free){p=W.cam.position.clone();sc.setFree(false)}else sc.setFree(true)});
+ document.addEventListener('lm:drone',e=>{fb.classList.toggle('on',!!e.detail);document.getElementById('hint').classList.toggle('on',!!e.detail);if(!e.detail)p=W.cam.position.clone()});
+ sc.cfg.noBuild=false;sc.start();build();window.__sc=sc;await wait(400);document.getElementById('load').classList.add('off');
+}catch(e){console.error(e);document.querySelector('#load b').textContent='3D-ն այս համակարգչում չի բացվում';document.getElementById('lt').textContent='Բացեք Chrome/Edge-ով և միացրեք գրաֆիկական արագացումը';}})();
+</script></body></html>

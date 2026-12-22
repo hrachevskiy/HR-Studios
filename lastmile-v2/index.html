@@ -492,6 +492,12 @@ body.proj .glass{border-color:rgba(0,229,255,.45)}
 @keyframes pgWheel{0%{transform:translateY(0);opacity:1}70%{transform:translateY(calc(var(--s)*12px));opacity:0}100%{opacity:0}}
 @keyframes pgBob{0%,100%{transform:translateY(-3px) rotate(45deg)}50%{transform:translateY(3px) rotate(45deg)}}
 body.idle .pgcue{opacity:.0!important}
+
+h2.ttl em .wi,.chap h2 em .wi{padding:.16em .04em .34em;margin:-.16em -.04em -.34em}
+h2.ttl:not(.wwrap) em{padding:.16em 0 .34em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+h2.ttl{line-height:1.16}.mega{line-height:1.22!important;padding:.05em .04em .16em}.tag b{padding:.2em 0 .3em}
+.num,.odo i,.odo .od-s{padding-bottom:.04em}
+.ctrls{transition:opacity .5s}body.started.idle .ctrls{opacity:0;pointer-events:none}
 </style>
 <link rel="stylesheet" href="assets/css/lm-extra.css">
 </head>
@@ -697,8 +703,8 @@ body.idle .pgcue{opacity:.0!important}
     <div class="chips"><span class="chip">համակարգային վերլուծություն</span><span class="chip">համեմատական վերլուծություն</span><span class="chip">կշռված կետային գնահատում</span><span class="chip">SWOT</span><span class="chip l">ծախսային մոդելավորում</span><span class="chip l">ներդրումների գնահատում</span></div></div>
    <div class="glass" data-a="right" style="flex:1"><span class="idx">ԱՇԽԱՏԱՆՔԻ ԾԱՎԱԼԸ</span>
     <div class="g4" style="gap:10px;text-align:center">
-     <div><div class="num" style="font-size:54px"><span class="cnt" data-to="12">0</span></div><div class="small">նկար</div></div>
-     <div><div class="num l" style="font-size:54px"><span class="cnt" data-to="16">0</span></div><div class="small">գրաֆիկ</div></div>
+     <div><div class="num" style="font-size:54px"><span class="cnt" data-to="11">0</span></div><div class="small">նկար</div></div>
+     <div><div class="num l" style="font-size:54px"><span class="cnt" data-to="8">0</span></div><div class="small">գրաֆիկ</div></div>
      <div><div class="num" style="font-size:54px"><span class="cnt" data-to="12">0</span></div><div class="small">աղյուսակ</div></div>
      <div><div class="num m" style="font-size:54px"><span class="cnt" data-to="19">0</span></div><div class="small">բանաձև</div></div>
     </div></div>
@@ -712,7 +718,7 @@ body.idle .pgcue{opacity:.0!important}
 
 <!-- ================= 4 · CHAPTER 1 ================= -->
 <section class="slide center" id="s4" data-video="0" data-bgfx="city" data-ch="2" data-t="Գլուխ 1">
- <div class="city-host" data-city="fly" data-tod="18.55"></div>
+ <div class="city-host" data-city="fly" data-film="rise"></div>
  <div class="canvas"><div class="chap" style="position:relative;z-index:1">
   <div class="tag" data-a="left">Գլուխ առաջին</div>
   <div class="big" data-a="zoom">01<span>01</span></div>
@@ -953,8 +959,7 @@ body.idle .pgcue{opacity:.0!important}
 <section class="slide center" id="n_cine" data-video="0" data-bgfx="globe" data-ch="3" data-t="Տիեզերքից մինչև դուռ">
  <div class="cine">
   <div class="cine-l l1"><video class="cine-vid" src="assets/video/video-40.mp4" muted playsinline preload="auto" poster="assets/poster/video-40.jpg"></video></div>
-  <div class="cine-l l2"><div class="city-host" data-city="dive" data-tod="18.7"></div></div>
-  <div class="cine-l l3"><div class="door-host"></div></div>
+  <div class="cine-l l2"><div class="city-host" data-city="dive" data-film="dive"></div></div>
   <div class="cine-flash"></div>
  </div>
  <div class="canvas" style="pointer-events:none">
@@ -967,7 +972,7 @@ body.idle .pgcue{opacity:.0!important}
 
 <!-- ================= 14 · CHAPTER 2 ================= -->
 <section class="slide center" id="s14" data-video="0" data-bgfx="city" data-ch="3" data-t="Գլուխ 2">
- <div class="city-host" data-city="fly" data-tod="19.45"></div>
+ <div class="city-host" data-city="fly" data-film="kentron"></div>
  <div class="canvas"><div class="chap" style="position:relative;z-index:1">
   <div class="tag" data-a="left">Գլուխ երկրորդ</div>
   <div class="big" data-a="zoom">02<span>02</span></div>
@@ -1087,7 +1092,7 @@ body.idle .pgcue{opacity:.0!important}
    <div class="glass" data-a="up" style="flex:1;padding:22px 30px"><span class="idx">ՎԵՐՋԻՆ ՄՂՈՆԻ ԲԱԺԻՆԸ</span><div class="num m" style="font-size:60px">13–75%</div><div class="small">լոգիստիկ ընդհանուր ծախսերում՝ ըստ գրականության [3]</div></div>
    <div class="glass" data-a="up" style="flex:2;padding:22px 30px"><span class="idx">ԻՆՉՈՒ Է ԱՅԴՔԱՆ ԹԱՆԿ</span><div class="txt" style="font-size:22px">Առաջին չորս քայլերում ծանրոցները շարժվում են <b class="hl">միասին</b>՝ հազարներով։ Վերջին մղոնում յուրաքանչյուրն ունի <b class="hl">իր հասցեն, իր ժամը և իր ռիսկը</b>՝ սա է մասշտաբի էֆեկտի կորուստը։ Փոստամատը վերադարձնում է այդ էֆեկտը՝ <b>353 ֏</b> 1 176-ի փոխարեն։</div></div>
   </div>
-  <div class="src">Միավոր ծախսեր՝ Գրաֆիկ 8, բանաձևեր (2)–(3) · ընկերության նկարագիր՝ 2.1 ենթագլուխ</div>
+  <div class="src">Միավոր ծախսեր՝ Գրաֆիկ 5, բանաձևեր (2)–(3) · ընկերության նկարագիր՝ 2.1 ենթագլուխ</div>
  </div>
 </div></div>
 </section>
@@ -1100,7 +1105,7 @@ body.idle .pgcue{opacity:.0!important}
 <div class="pages"><div class="pg pg0" id="s18" data-t="2.1 Մրցունակություն" data-sub-video="15" style="top:0%">
  <div class="canvas">
   <div class="hd" style="margin-bottom:18px">
-   <div class="tag" data-a="left">2.1 · <b>Աղյուսակ 5 · Գրաֆիկ 4–5</b></div>
+   <div class="tag" data-a="left">2.1 · <b>Աղյուսակ 5 · Գրաֆիկ 4</b></div>
    <h2 class="ttl" data-a="up">Մրցունակության <em>ինտեգրալ գնահատական</em></h2>
   </div>
   <div class="row" style="gap:26px">
@@ -1127,7 +1132,7 @@ body.idle .pgcue{opacity:.0!important}
 </div><div class="pg pg1" id="s19" data-t="2.1 Ցանց և եզրահանգումներ" data-sub-video="22" style="top:100%">
  <div class="canvas">
   <div class="hd" style="margin-bottom:22px">
-   <div class="tag" data-a="left">2.1 · <b>Գրաֆիկ 6</b></div>
+   <div class="tag" data-a="left">2.1 · <b>Աղյուսակ 5</b></div>
    <h2 class="ttl" data-a="up">Առաջատար, բայց <em>խոցելի կետով</em></h2>
   </div>
   <div class="row" style="gap:28px">
@@ -1154,7 +1159,7 @@ body.idle .pgcue{opacity:.0!important}
 <section class="slide" id="s20" data-video="67" data-ch="3" data-t="2.2 Առաքման ալիքներ">
  <div class="canvas">
   <div class="hd" style="margin-bottom:22px">
-   <div class="tag" data-a="left">2.2 · <b>Նկար 9 · Աղյուսակ 6 · Գրաֆիկ 7</b></div>
+   <div class="tag" data-a="left">2.2 · <b>Նկար 9 · Աղյուսակ 6</b></div>
    <h2 class="ttl" data-a="up">Երեք ալիք՝ <em>երեք տնտեսություն</em></h2>
   </div>
   <div class="glass" data-a="zoom" style="padding:20px 26px">
@@ -1178,7 +1183,7 @@ body.idle .pgcue{opacity:.0!important}
 <!-- ================= 21 · BOTTLENECKS ================= -->
 <section class="slide multi" id="S_s21" data-video="0" data-bgfx="city" data-ch="3" data-t="2.2 Խոչընդոտներ">
 <div class="pages"><div class="pg pg0" id="s21" data-t="2.2 Խոչընդոտներ" data-sub-video="0" data-sub-bgfx="city" style="top:0%">
- <div class="city-host city-dim" data-city="aerial" data-weather="1" data-tod="19.1" data-cam='[[2400,420,-2600],[-200,40,400]]' data-orbit="0.01"></div>
+ <div class="city-host city-dim" data-city="aerial" data-film="traffic"></div>
  <div class="canvas">
   <div class="hd">
    <div class="tag" data-a="left">2.2 · <b>Նկար 10 · Աղյուսակ 7</b></div>
@@ -1216,10 +1221,10 @@ body.idle .pgcue{opacity:.0!important}
 
 <!-- ================= 23 · PROPOSAL + TABLE 9 ================= -->
 <section class="slide" id="s23" data-video="0" data-bgfx="city" data-ch="3" data-t="2.3.1 Առաջարկ և մոդել">
- <div class="city-host city-dim" data-city="aerial" data-weather="0" data-tod="10.6" data-cam='[[1150,420,-420],[240,40,-1480]]' data-orbit="0.008"></div>
+ <div class="city-host city-dim" data-city="aerial" data-film="locker"></div>
  <div class="canvas">
   <div class="hd" style="margin-bottom:20px">
-   <div class="tag" data-a="left">2.3.1 · <b>Նկար 11 · Աղյուսակ 9</b></div>
+   <div class="tag" data-a="left">2.3.1 · <b>Աղյուսակ 9</b></div>
    <h2 class="ttl" data-a="up">Առաջարկը՝ <em>փոստամատներ + 24 ժամվա զեղչ</em></h2>
   </div>
   <div class="row" style="gap:26px">
@@ -1262,25 +1267,25 @@ body.idle .pgcue{opacity:.0!important}
 <div class="pages"><div class="pg pg0" id="s24" data-t="2.3.1 Միավոր ծախսեր" data-sub-video="31" style="top:0%">
  <div class="canvas">
   <div class="hd" style="margin-bottom:22px">
-   <div class="tag" data-a="left">2.3.1 · <b>Գրաֆիկ 8–9 · (2), (3)</b></div>
+   <div class="tag" data-a="left">2.3.1 · <b>Գրաֆիկ 5 · (2), (3)</b></div>
    <h2 class="ttl" data-a="up">Փոստամատը <em>3,3 անգամ</em> էժան է կուրիերից</h2>
   </div>
   <div class="row" style="gap:26px">
    <div class="glass" data-a="left" style="flex:1;display:flex;flex-direction:column">
-    <span class="idx">ԳՐԱՖԻԿ 8 · ՄԵԿ ԱՌԱՔՄԱՆ ԾԱԽՍԸ ԸՍՏ ԱԼԻՔՆԵՐԻ, ԴՐԱՄ</span>
+    <span class="idx">ԳՐԱՖԻԿ 5 · ՄԵԿ ԱՌԱՔՄԱՆ ԾԱԽՍԸ ԸՍՏ ԱԼԻՔՆԵՐԻ, ԴՐԱՄ</span>
     <div style="flex:1;min-height:440px;position:relative"><div class="b3-host" data-b3="unit" style="position:absolute;inset:0"></div><svg class="chart" id="ch-unit" viewBox="0 0 760 460" style="visibility:hidden"></svg></div>
    </div>
    <div class="col" style="flex:.95;gap:16px">
     <div class="glass" data-a="right" style="padding:20px 26px"><div class="f">c<sub>c</sub> = 1 000 / (1 − 0,15) = <b style="color:var(--magenta);font-style:normal">1 176,47</b></div></div>
     <div class="glass" data-a="right" style="padding:20px 26px"><div class="f" style="font-size:22px">c<sub>l</sub> = 116,67 + 70 + 166,67 = <b style="color:var(--lime);font-style:normal">353,33</b></div><p class="small" style="margin-top:6px">շահագործում + համալրում + ամորտիզացիա՝ լրիվ բեռնվածությամբ</p></div>
-    <div class="glass" data-a="right" style="flex:1;display:flex;flex-direction:column"><span class="idx">ԳՐԱՖԻԿ 9 · c<sub>c</sub>(f)</span><div style="flex:1;min-height:200px"><svg class="chart" id="ch-cf" viewBox="0 0 640 240"></svg></div><p class="small">f-ի նվազումը 15%-ից 11% → <b class="hl">1 176,47 → 1 123,60 դրամ</b></p></div>
+    <div class="glass" data-a="right" style="flex:1;display:flex;flex-direction:column"><span class="idx">c<sub>c</sub>(f)</span><div style="flex:1;min-height:200px"><svg class="chart" id="ch-cf" viewBox="0 0 640 240"></svg></div><p class="small">f-ի նվազումը 15%-ից 11% → <b class="hl">1 176,47 → 1 123,60 դրամ</b></p></div>
    </div>
   </div>
  </div>
 </div><div class="pg pg1" id="s25" data-t="2.3.1 Հոսքերի վերաբաշխում" data-sub-video="25" style="top:100%">
  <div class="canvas">
   <div class="hd" style="margin-bottom:22px">
-   <div class="tag" data-a="left">2.3.1 · <b>Գրաֆիկ 10 · (4)–(7)</b></div>
+   <div class="tag" data-a="left">2.3.1 · <b>Գրաֆիկ 6 · (4)–(7)</b></div>
    <h2 class="ttl" data-a="up">Կուրիերի <em>28%-ը</em> տեղափոխվում է փոստամատներ</h2>
   </div>
   <div class="row" style="gap:26px">
@@ -1305,7 +1310,7 @@ body.idle .pgcue{opacity:.0!important}
 
 <!-- ================= NEW · 3D MAP ================= -->
 <section class="slide" id="n_map" data-video="0" data-bgfx="city" data-ch="3" data-t="Նոր փոստամատների քարտեզ">
- <div class="city-host" data-city="map" data-tod="17.3"></div>
+ <div class="city-host" data-city="map" data-film="map"></div>
  <div class="canvas" style="pointer-events:none;justify-content:flex-start">
   <div class="hd" style="margin-bottom:0;position:relative;z-index:2">
    <div class="tag" data-a="left">2.3.1 · <b>Հեղինակի առաջարկ</b></div>
@@ -1320,7 +1325,7 @@ body.idle .pgcue{opacity:.0!important}
  </div>
 </section>
 <section class="slide" id="n_day" data-video="0" data-bgfx="city" data-ch="3" data-t="Մեկ օր Երևանում">
- <div class="city-host" data-city="day" data-tod="8" data-cam='[[-5200,3200,-7600],[-300,0,300]]' data-orbit="0.006"></div>
+ <div class="city-host" data-city="day" data-film="day"></div>
  <div class="canvas" style="pointer-events:none;justify-content:flex-start">
   <div class="hd" style="margin-bottom:0;position:relative;z-index:2">
    <div class="tag" data-a="left">2.3.1 · <b>Ինչու՞ է պետք փոստամատը</b></div>
@@ -1334,7 +1339,7 @@ body.idle .pgcue{opacity:.0!important}
    <div class="dy-row"><span>Փոստամատ</span><b class="l">24/7 · 0%</b></div>
    <div class="dy-note">Կորը՝ աշխատանքային օրվա տիպային ռեժիմ (պայմանական մոդել), ելակետային FTSR = 15% (Աղյուսակ 7)</div>
   </div>
-  <div class="glass dy-ctl" data-a="up"><button class="dy-play" type="button">❚❚</button><input class="dy-slider" type="range" min="7" max="23.5" step="0.05" value="8"><span class="dy-hint">քաշեք՝ ժամը փոխելու համար</span></div>
+  <div class="glass dy-ctl" data-a="up"><button class="dy-play" type="button">❚❚</button><input class="dy-slider" type="range" min="7.6" max="18.45" step="0.05" value="8"><span class="dy-hint">քաշեք՝ ժամը փոխելու համար</span></div>
  </div>
 </section>
 
@@ -1357,7 +1362,7 @@ body.idle .pgcue{opacity:.0!important}
 </div><div class="pg pg1" id="s26" data-t="2.3.1 Ծախսերի համեմատություն" data-sub-video="70" style="top:100%">
  <div class="canvas">
   <div class="hd" style="margin-bottom:20px">
-   <div class="tag" data-a="left">2.3.1 · <b>Աղյուսակ 10 · Գրաֆիկ 11–12</b></div>
+   <div class="tag" data-a="left">2.3.1 · <b>Աղյուսակ 10 · Գրաֆիկ 7</b></div>
    <h2 class="ttl" data-a="up">Ամսական ծախսերը՝ <em>56,38 → 50,62 մլն դրամ</em></h2>
   </div>
   <div class="row" style="gap:26px">
@@ -1376,7 +1381,7 @@ body.idle .pgcue{opacity:.0!important}
     </table>
    </div>
    <div class="glass" data-a="right" style="flex:.95;display:flex;flex-direction:column">
-    <span class="idx">ԳՐԱՖԻԿ 12 · ԳՈՐԾՈՆԱՅԻՆ ՎԵՐԼՈՒԾՈՒԹՅՈՒՆ, ՄԼՆ ԴՐԱՄ (առանցքը՝ 40 մլն-ից)</span>
+    <span class="idx">ԳՐԱՖԻԿ 7 · ԳՈՐԾՈՆԱՅԻՆ ՎԵՐԼՈՒԾՈՒԹՅՈՒՆ, ՄԼՆ ԴՐԱՄ (առանցքը՝ 40 մլն-ից)</span>
     <div style="flex:1;min-height:470px"><svg class="chart" id="ch-wf" viewBox="0 0 720 480"></svg></div>
    </div>
   </div>
@@ -1384,7 +1389,7 @@ body.idle .pgcue{opacity:.0!important}
 </div></div>
 </section>
 <section class="slide" id="n_race" data-video="0" data-bgfx="city" data-ch="3" data-t="Դռնից դուռ ↔ փոստամատ">
- <div class="city-host" data-city="race" data-tod="16.8" data-race="1" data-cam='[[-600,7600,8600],[-600,0,-200]]' data-orbit="0.003"></div>
+ <div class="city-host" data-city="race" data-film="race"></div>
  <div class="canvas" style="pointer-events:none;justify-content:flex-start">
   <div class="hd" style="margin-bottom:0;position:relative;z-index:2">
    <div class="tag" data-a="left">2.3.1 · <b>Երթուղիների համեմատություն</b></div>
@@ -1393,7 +1398,7 @@ body.idle .pgcue{opacity:.0!important}
   <div class="rc-side rc-a glass" data-a="left"><div class="rc-t">ԱՅՍՕՐ · դռնից դուռ</div><div class="rc-n"><span class="rc-km">0</span><small>կմ</small></div><div class="rc-n"><span class="rc-min">0</span><small>րոպե</small></div><div class="rc-s"><span class="rc-st">0</span> կանգառ</div></div>
   <div class="rc-side rc-b glass" data-a="right"><div class="rc-t">ԱՌԱՋԱՐԿ · փոստամատներ</div><div class="rc-n"><span class="rc-km">0</span><small>կմ</small></div><div class="rc-n"><span class="rc-min">0</span><small>րոպե</small></div><div class="rc-s"><span class="rc-st">0</span> կանգառ</div></div>
   <div class="rc-split"><i></i><span>⟷</span></div>
-  <div class="src">Երթուղիները՝ Երևանի իրական ճանապարհային ցանցով (OSM), ամենակարճ ճանապարհ (Dijkstra) · պահեստից դեպի պայմանական հասցեներ և 4 փոստամատ · քաշեք սահիչը</div>
+  <div class="src">Երթուղիները՝ Երևանի իրական ճանապարհային ցանցով (OSM), ամենակարճ ճանապարհ (Dijkstra) · պահեստից դեպի պայմանական հասցեներ և 4 փոստամատ</div>
  </div>
 </section>
 
@@ -1405,7 +1410,7 @@ body.idle .pgcue{opacity:.0!important}
 <div class="pages"><div class="pg pg0" id="s27" data-t="2.3.1 Ներդրման վերադարձ" data-sub-video="32" style="top:0%">
  <div class="canvas">
   <div class="hd" style="margin-bottom:22px">
-   <div class="tag" data-a="left">2.3.1 · <b>Գրաֆիկ 13 · (11)–(13)</b></div>
+   <div class="tag" data-a="left">2.3.1 · <b>Գրաֆիկ 8 · (11)–(13)</b></div>
    <h2 class="ttl" data-a="up">Ներդրումը վերադառնում է <em>մեկ տարուց քիչ</em> ժամկետում</h2>
   </div>
   <div class="row" style="gap:26px">
@@ -1429,7 +1434,7 @@ body.idle .pgcue{opacity:.0!important}
 </div><div class="pg pg1" id="s28" data-t="2.3.1 Զգայունության վերլուծություն" data-sub-video="71" style="top:100%">
  <div class="canvas">
   <div class="hd" style="margin-bottom:20px">
-   <div class="tag" data-a="left">2.3.1 · <b>Աղյուսակ 11 · Գրաֆիկ 14</b></div>
+   <div class="tag" data-a="left">2.3.1 · <b>Աղյուսակ 11</b></div>
    <h2 class="ttl" data-a="up">Մոդելը <em>կայուն է</em>՝ 10–14 ամիս բոլոր սցենարներում</h2>
   </div>
   <div class="row" style="gap:26px">
@@ -1448,7 +1453,7 @@ body.idle .pgcue{opacity:.0!important}
     <p class="small" style="margin-top:10px">Նույնիսկ ամենացածր արդյունավետության դեպքում (s = 20%, f = 15%) միջոցառումը շահութաբեր է՝ <b class="hl">3,09 մլն դրամ/ամիս</b>, PP = 14,1 ամիս:</p>
    </div>
    <div class="glass" data-a="right" style="flex:.8;display:flex;flex-direction:column">
-    <span class="idx">ԳՐԱՖԻԿ 14 · PP (ԱՄԻՍ) · s × f₁</span>
+    <span class="idx">PP (ԱՄԻՍ) · s × f₁</span>
     <div style="flex:1;min-height:470px"><svg class="chart" id="ch-heat" viewBox="0 0 560 480"></svg></div>
    </div>
   </div>
@@ -1493,7 +1498,7 @@ body.idle .pgcue{opacity:.0!important}
 <section class="slide" id="s30" data-video="27" data-ch="3" data-t="2.3.1 Ռիսկեր և սահմանափակումներ">
  <div class="canvas">
   <div class="hd" style="margin-bottom:22px">
-   <div class="tag" data-a="left">2.3.1 · <b>Գրաֆիկ 15</b></div>
+   <div class="tag" data-a="left">2.3.1 · <b>Բանաձև (3)</b></div>
    <h2 class="ttl" data-a="up">Հիմնական ռիսկը՝ <em>փոստամատի բեռնվածությունը</em></h2>
   </div>
   <div class="row" style="gap:26px">
@@ -1534,7 +1539,7 @@ body.idle .pgcue{opacity:.0!important}
 </div><div class="pg pg1" id="s32" data-t="2.3.2 Նպատակային KPI" data-sub-video="64" style="top:100%">
  <div class="canvas">
   <div class="hd" style="margin-bottom:24px">
-   <div class="tag" data-a="left">2.3.2 · <b>Աղյուսակ 12 · Գրաֆիկ 16</b></div>
+   <div class="tag" data-a="left">2.3.2 · <b>Աղյուսակ 12 · Ինֆոգրաֆիկա 11</b></div>
    <h2 class="ttl" data-a="up">Նպատակային <em>KPI-ները</em>՝ ելակետից մինչև թիրախ</h2>
   </div>
   <div class="g2" style="gap:20px;max-width:1500px">
@@ -1556,7 +1561,7 @@ body.idle .pgcue{opacity:.0!important}
 <div class="pages"><div class="pg pg0" id="s33" data-t="2.3.3 Իրականացման փուլեր" data-sub-video="34" style="top:0%">
  <div class="canvas">
   <div class="hd" style="margin-bottom:26px">
-   <div class="tag" data-a="left">2.3.3 · <b>Նկար 12</b></div>
+   <div class="tag" data-a="left">2.3.3 · <b>Նկար 11</b></div>
    <h2 class="ttl" data-a="up">Իրականացման <em>ճանապարհային քարտեզը</em></h2>
    <p class="lead" data-a="up" style="font-size:23px">Սկզբում՝ քիչ ներդրում պահանջող և տվյալներ տվող քայլերը, հետո՝ կապիտալ ծախսերը. <b>ռիսկը նվազագույն է, ենթադրությունները՝ ստուգված</b>:</p>
   </div>
@@ -1643,7 +1648,7 @@ body.idle .pgcue{opacity:.0!important}
 
 <!-- ================= 36 · THANK YOU ================= -->
 <section class="slide" id="n_drone" data-video="0" data-bgfx="city" data-ch="4" data-t="Վերջին մետրը">
- <div class="city-host" data-city="finale" data-tod="19.38"></div>
+ <div class="city-host" data-city="finale" data-film="drone"></div>
  <div class="canvas" style="pointer-events:none;justify-content:flex-end">
   <div class="dr-cap glass" data-a="up"><div class="tag">Հաջորդ քայլը</div><h2 class="ttl" style="margin:8px 0 6px">Վերջին մղոնից՝ <em>վերջին մետր</em></h2><p>Փոստամատ, դրոն, պատշգամբ. առաքումը հասնում է այնտեղ, որտեղ հաճախորդն է</p></div>
  </div>
@@ -1660,7 +1665,7 @@ body.idle .pgcue{opacity:.0!important}
   </div>
   <div class="city" data-a="blur" style="margin-top:40px">ՊԱՏՐԱՍՏ ԵՄ ՊԱՏԱՍԽԱՆԵԼ ՀԱՐՑԵՐԻՆ</div>
   <a class="hrw" data-a="up" href="https://t.me/hr_workshop_am" target="_blank">Ներկայացումը մշակվել և հավաքվել է <b>H/R Workshop</b>-ում · <span>t.me/hr_workshop_am</span></a>
-  <a href="game/index.html" target="_blank" class="chip l" data-a="pop" style="margin-top:22px;font-size:22px;padding:14px 26px;text-decoration:none;pointer-events:auto"><svg class="ei"><use href="#i-game"/></svg> Փորձիր ինքդ՝ «Վերջին մղոնի տնօրեն» · G</a>
+  <div data-a="pop" style="display:flex;gap:16px;margin-top:22px;pointer-events:auto"><a href="city.html" target="_blank" class="chip l" style="font-size:22px;padding:14px 26px;text-decoration:none">🏙 Կենդանի 3D Երևան՝ թռիր քաղաքով</a><a href="game/index.html" target="_blank" class="chip l" style="font-size:22px;padding:14px 26px;text-decoration:none;pointer-events:auto"><svg class="ei"><use href="#i-game"/></svg> Փորձիր ինքդ՝ «Վերջին մղոնի տնօրեն» · G</a></div>
   <div class="scene bare" data-scene="skyline" data-a="up" style="height:180px;width:100%;margin-top:34px"></div>
  </div>
 </section>
@@ -1678,7 +1683,7 @@ body.idle .pgcue{opacity:.0!important}
    <div class="glass card" data-a="up"><span class="idx">ՎԱՏԱԳՈՒՅՆ ԴԵՊՔ</span><h4>Իսկ եթե զեղչը չաշխատի՞</h4><p>s = 20%, f = 15% դեպքում՝ +3,09 մլն դրամ/ամիս, PP = 14,1 ամիս. միջոցառումը մնում է շահութաբեր</p></div>
    <div class="glass card" data-a="up"><span class="idx">ԱԼԻՔ</span><h4>Ինչու՞ ոչ միայն կուրիերներ</h4><p>Միավոր ծախսը՝ 1 176 ֏ կուրիերով, 480 ֏ PUDO-ով, 353 ֏ փոստամատով</p></div>
    <div class="glass card" data-a="up"><span class="idx">ԹՈՂՈՒՆԱԿՈՒԹՅՈՒՆ</span><h4>Որտեղի՞ց 67 փոստամատ</h4><p>N₁ = ⌈19 840 / 300⌉ = 67. մեկ փոստամատը՝ ամսական 300 առաքում</p></div>
-   <div class="glass card" data-a="up"><span class="idx">ՌԻՍԿ</span><h4>Ո՞րն է հիմնական ռիսկը</h4><p>Փոստամատի ցածր բեռնվածությունը. տեղադրում՝ բարձր անցողիկությամբ վայրերում (Գրաֆիկ 15)</p></div>
+   <div class="glass card" data-a="up"><span class="idx">ՌԻՍԿ</span><h4>Ո՞րն է հիմնական ռիսկը</h4><p>Փոստամատի ցածր բեռնվածությունը. տեղադրում՝ բարձր անցողիկությամբ վայրերում (2.3.1)</p></div>
   </div>
  </div>
 </section>
@@ -1721,7 +1726,7 @@ body.idle .pgcue{opacity:.0!important}
  </div>
 </div>
 <div id="ov"><h3>ԲՈԼՈՐ ՍԼԱՅԴՆԵՐԸ · O / ESC՝ ՓԱԿԵԼ</h3><div class="grid" id="ovGrid"></div></div>
-<div id="toast"></div><div id="help"><b>→ / Space</b>հաջորդ սլայդ<br><b>←</b>նախորդ սլայդ<br><b>Home / End</b>առաջին / վերջին<br><b>T</b>ցույց տալ տեքստը անմիջապես<br><b>M</b>երաժշտություն միացնել/անջատել<br><b>V</b>ձայնային ուղեկցում (դիկտոր)<br><b>S</b>ձայնի կարգավորումներ<br><b>F</b>ամբողջ էկրան<br><b>O</b>բոլոր սլայդները<br><b>R</b>կրկնել ինտրո վիդեոն<br><b>H</b>այս օգնությունը<br><b>G</b>բացել խաղը<br><b>P</b>պրոյեկտորի ռեժիմ (ավելի կոնտրաստ)<br><b>X</b>shader-անցումներ միացնել/անջատել<br><b>Կլիկ</b>ընդգծել աղյուսակի տողը / գրաֆիկի սյունը<br><b>Q</b>հեռախոսային հեռակառավարում (QR)<br><b>Y</b>քաղաքի դրոն-ռեժիմ (WASD)<br><b>A</b>քաղաքի ձայներ միացնել/անջատել<br><b>J</b>ձայնի հետ համաժամ ընդգծում<br><b>K</b>ծանրոցի ներսը (3D)</div>
+<div id="toast"></div><div id="help"><b>→ / Space</b>հաջորդ սլայդ<br><b>←</b>նախորդ սլայդ<br><b>Home / End</b>առաջին / վերջին<br><b>T</b>ցույց տալ տեքստը անմիջապես<br><b>M</b>երաժշտություն միացնել/անջատել<br><b>V</b>ձայնային ուղեկցում (դիկտոր)<br><b>S</b>ձայնի կարգավորումներ<br><b>F</b>ամբողջ էկրան<br><b>O</b>բոլոր սլայդները<br><b>R</b>կրկնել ինտրո վիդեոն<br><b>H</b>այս օգնությունը<br><b>G</b>բացել խաղը<br><b>P</b>պրոյեկտորի ռեժիմ (ավելի կոնտրաստ)<br><b>X</b>shader-անցումներ միացնել/անջատել<br><b>Կլիկ</b>ընդգծել աղյուսակի տողը / գրաֆիկի սյունը<br><b>Q</b>հեռախոսային հեռակառավարում (QR)<br><b>A</b>քաղաքի ձայներ միացնել/անջատել<br><b>J</b>ձայնի հետ համաժամ ընդգծում<br><b>K</b>ծանրոցի ներսը (3D)</div>
 <div id="cur"></div><div id="curDot"></div>
 <audio id="music" src="assets/audio/music-galaxy-map.mp3" loop preload="auto"></audio>
 <audio id="sfx" src="assets/audio/sfx-transition.mp3" preload="auto"></audio>
@@ -2402,14 +2407,13 @@ document.fonts&&document.fonts.ready.then(()=>{});
 })();
 </script>
 <script src="assets/js/city-data.js"></script>
-<script src="assets/js/terrain-data.js"></script>
 <script src="assets/js/earth-data.js"></script>
-<script src="assets/js/yvn-data.js"></script>
 <script src="assets/js/lm3d.js"></script>
 <script src="assets/js/webgl-fluid.js"></script>
 <script src="assets/js/poster-thumbs.js"></script>
+<script src="assets/film/film-data.js"></script>
+<script src="assets/js/lm-film.js"></script>
 <script src="assets/js/lm-extra.js"></script>
-<script src="assets/js/lm-city.js"></script>
 <script src="assets/js/lm-illus.js"></script>
 <script src="assets/js/vo2.js"></script>
 <script src="assets/js/lm-boot.js"></script>
