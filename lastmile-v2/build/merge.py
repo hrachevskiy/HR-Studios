@@ -167,6 +167,51 @@ h2.ttl{line-height:1.16}.mega{line-height:1.22!important;padding:.05em .04em .16
 .ctrls{transition:opacity .5s}body.started.idle .ctrls{opacity:0;pointer-events:none}
 """
 out = out.replace('</style>', FIX + '</style>', 1)
+# three more city flights instead of stock video; on two-page slides the city stays behind both pages
+def sec(sid): i = out.index(f'id="{sid}"'); return out.rindex('<section', 0, i), out.index('>', i) + 1
+_t = '<div class="city-host city-dim" data-city="aerial" data-film="traffic"></div>'; assert out.count(_t) == 1
+out = out.replace(_t, '')
+for sid, clip, cls in (('S_s21', 'traffic', 'city-dim'), ('S_s15', 'hub', 'city-dim'), ('n_one', 'casc', 'city-dim'), ('s36', 'eve', 'city-dim')):
+    a0, b0 = sec(sid); tag = re.sub(r'data-video="\d+"', 'data-video="0" data-bgfx="city"' if 'data-bgfx' not in out[a0:b0] else 'data-video="0"', out[a0:b0])
+    out = out[:a0] + tag + f'\n <div class="city-host {cls}" data-film="{clip}"></div>' + out[b0:]
+_i = out.index('id="s36"'); _a = out.index('<div class="scene bare" data-scene="skyline"', _i); _b = out.index('</div>', _a) + 6; out = out[:_a] + out[_b:]
+# proof-read: numbers and long words
+for x, y, c in [
+ ('<span class="cnt" data-to="81">0</span></div><div class="lb">առաքում/ամիս', '<span class="cnt" data-to="77">0</span></div><div class="lb">առաքում/ամիս', 1),
+ ('[[81,C.mg],[207,C.go]]', '[[77,C.mg],[207,C.go]]', 1),   # 85 000 / (1 176,47 − 70) = 76,8
+ ('10–14 ամիս բոլոր սցենարներում', '11–14 ամիս բոլոր սցենարներում', 1),
+]:
+    assert out.count(x) == c, (out.count(x), x)
+    out = out.replace(x, y)
+_i = out.index('id="s17"'); _j = out.index('</section>', _i); _z = out[_i:_j]
+for w in ('անհամա&shy;պատասխանություն', 'գերծանրա&shy;բեռնվածություն'): _z = _z.replace(w.replace('&shy;', ''), w)
+out = out[:_i] + _z + out[_j:]
+# narrator is always off until it is switched on by hand
+for x, y in [
+ ("const o=Object.assign({},d,c);o.duck=1;", "const o=Object.assign({},d,c);o.voiceOn=false;o.duck=1;"),
+ (",voiceOn:o.voiceOn}))", "}))"),
+ # city slides: the flight plays clean first, the text comes after it (→ shows the text at once)
+ ("else revealTimer=setTimeout(()=>reveal(s),instant?0:REVEAL_DELAY);", "else if(instant||dir<0||!window.LMFILM||!LMFILM.hold(s,()=>{if(cur===n)reveal(s);}))revealTimer=setTimeout(()=>reveal(s),instant?0:REVEAL_DELAY);"),
+ ("const next=()=>{if(cur===0&&introPlaying&&!introRevealed){revealIntro();return;}", "const next=()=>{if(cur===0&&introPlaying&&!introRevealed){revealIntro();return;}if(window.LMFILM&&LMFILM.skip())return;"),
+ # thank-you slide: no neon fluid, studio line at the very bottom
+ (' <canvas class="fluid" data-off="1"></canvas>\n', ''),
+ ('<script src="assets/js/webgl-fluid.js"></script>\n', ''),
+]:
+    assert out.count(x) == 1, (out.count(x), x)
+    out = out.replace(x, y)
+_i = out.index('id="s36"'); _a = out.index('<a class="hrw"', _i); _b = out.index('</a>', _a) + 4; _h = out[_a:_b]
+out = out[:_a] + out[_b:]; _e = out.index('</section>', _i); out = out[:_e] + ' ' + _h.replace('data-a="up" ', '') + '\n' + out[_e:]
+out = out.replace('</head>', """<style>
+#s36>.hrw{position:absolute;left:50%;bottom:1.5vh;transform:translateX(-50%);z-index:6;margin:0;padding:.5vh 1.3vw;font-size:clamp(12px,1.02vw,20px);white-space:nowrap;background:none;border:0;opacity:0;transition:opacity .8s .9s}
+.ba-side{gap:7px!important;padding-bottom:26px!important}.ba-kv{padding-bottom:6px!important}.ba-big .num{font-size:54px!important;line-height:1.05}
+#s36>.hrw{text-shadow:0 1px 3px #020814,0 0 14px #020814}
+#s36.revealed>.hrw{opacity:1}#s36>.hrw span{font-size:.92em}
+body.last #progress,body.last #counter,body.last #timer{opacity:0;pointer-events:none}#progress,#counter,#timer,#hud .brand,#chapName{transition:opacity .6s}
+.slide .canvas{transition:opacity .7s}.slide.filming .canvas{opacity:0!important;pointer-events:none}
+.city-host[data-film]::after{transition:opacity 1.1s}.slide.filming .city-host[data-film]::after{opacity:0}
+body.filming #hud .brand,body.filming #chapName,body.filming #timer,body.filming #counter,body.filming .ctrls{opacity:0}
+</style>
+</head>""", 1)
 # figure / chart numbers as in the final coursework PDF (11 figures, 8 charts, 11 infographics, 12 tables, 19 formulas)
 for x, y in [
  ('Միավոր ծախսեր՝ Գրաֆիկ 8, բանաձևեր', 'Միավոր ծախսեր՝ Գրաֆիկ 5, բանաձևեր'),
@@ -209,6 +254,7 @@ patch('assets/js/lm-audio.js', [
  ("else if(curN>=0)playVoice(curN,200);", "else if(curN!==-1)playVoice(curN,200);"),
 ])
 patch('assets/js/lm-extra.js', [
+ ("cx.fillStyle='rgba(3,6,13,.32)';cx.fillRect(0,0,W,H);const r=1.4", "cx.globalCompositeOperation='destination-out';cx.fillStyle='rgba(0,0,0,.32)';cx.fillRect(0,0,W,H);cx.globalCompositeOperation='source-over';const r=1.4"),
  ("(function(){if(!window.LM3D||!window.LM_CITY)return;const S=new Map();", "window.__warmMs=0;(function(){if(!window.LM3D||!window.LM_CITY||!document.querySelector('.city-host:not([data-film])'))return;const S=new Map();"),
  ("let cineT=[],door=null,city=null;", "let cineT=[];"),
  ("const dh=sl.querySelector('.door-host');\n", "\n"),

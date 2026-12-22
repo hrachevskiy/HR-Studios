@@ -35,6 +35,16 @@ ST.day={dur:11,tod:7.6,mode:'aerial',sh:2200,ini(sc){sc.W.noPeople=true;this.c=c
 ST.race={dur:14.5,tod:15.6,mode:'race',sh:5200,ini(sc){this.c=cam([[-800,6900,-8000],[-800,6500,-7500]],[[-800,20,100],[-800,20,100]]);this.go=0},
  step(r,sc,cm){if(!this.go){sc.split=.5;sc.race(true);this.go=1;this.t0=sc.raceT0;}sc.raceT0=this.t0-Math.max(0,r-.6)*1000*(22/12.9-1)+ (r<.6?r*1000:600);pinsAt(sc.W,()=>({b:0,s:0}));const [p,t]=this.c(ss(0,1,r/14.5));return place(cm,p,t)}};
 ST.drone={dur:14.5,tod:16.8,mode:'finale',sh:900,near:.4,ini(sc){},step(r,sc,cm,dt){pinsAt(sc.W,()=>({b:0,s:0}));const u=sc.finale(r*1.34,dt*1.34,cm);{const D=sc.W.drone,f=sc.fin;D.lookAt(f.b.wx,D.position.y,f.b.wz);D.rotateX(-.10*(1-ss(9,12,r))+Math.sin(r*2.1)*.02);D.rotateZ(Math.sin(r*1.7)*.03)}{const g=sc.fin.tgt.clone();g.y+=.4;cm.position.lerp(g,.55*ss(9.4,13.8,r));cm.lookAt(sc.W.drone.position.clone().lerp(g,.5))}sc._sh=Math.max(40,Math.min(1500,cm.position.distanceTo(sc.fin.tgt)*1.1));return u}};
+ST.hub={dur:6,tod:16.8,mode:'aerial',sh:620,near:2,ini(){this.c=cam([[520,250,-900],[330,140,-560],[215,92,-370]],[[60,30,-200],[0,22,0],[-30,20,60]])},step(r,sc,cm){pinsAt(sc.W,()=>({b:0,s:0}));const [p,t]=this.c(1-Math.pow(1-Math.min(1,r/6),1.8));return place(cm,p,t)}};
+ST.casc={dur:6,tod:17.2,mode:'aerial',sh:900,near:3,ini(){this.c=cam([[900,330,-2700],[560,220,-2250],[395,165,-1960]],[[250,60,-1300],[190,55,-1000],[120,52,-700]])},step(r,sc,cm){pinsAt(sc.W,()=>({b:0,s:0}));const [p,t]=this.c(1-Math.pow(1-Math.min(1,r/6),1.8));return place(cm,p,t)}};
+ST.eve={dur:6,tod:18.35,mode:'aerial',sh:2200,near:4,ini(){this.c=cam([[700,300,-3900],[560,360,-3500],[430,400,-3200]],[[100,120,-600],[-60,150,400],[-160,170,900]])},step(r,sc,cm){pinsAt(sc.W,()=>({b:0,s:0}));const [p,t]=this.c(1-Math.pow(1-Math.min(1,r/6),1.8));return place(cm,p,t)}};
+// endless tail: after the flight the camera keeps swaying on a closed path, so the clip can loop under the text
+const LP=12,SW={rise:[5,.02],kentron:[7,.03],traffic:[8,.05],locker:[9,.03],hub:[22,.04],casc:[12,.05],eve:[5,.03]};
+for(const n in SW){const S=ST[n],D=S.dur,st=S.step.bind(S),[A,Z]=SW[n];S.dur=D+LP+1;S.step=(r,sc,cm,dt)=>{if(r<=D)return st(r,sc,cm,dt);const q=(r-D)/LP*Math.PI*2;
+  const g0=st(D-.05,sc,cm,dt).clone(),p0=cm.position.clone();const g=st(D,sc,cm,dt).clone(),p=cm.position.clone();const k=Math.sin(q)*LP/(2*Math.PI);
+  const P=p.clone().add(p.clone().sub(p0).multiplyScalar(k/.05)),G=g.clone().add(g.clone().sub(g0).multiplyScalar(k/.05));
+  const a=A*Math.PI/180*(1-Math.cos(q))/2,x=P.x-G.x,z=P.z-G.z,m=1-Z*(1-Math.cos(q));P.set(G.x+(x*Math.cos(a)-z*Math.sin(a))*m,G.y+(P.y-G.y)*m,G.z+(x*Math.sin(a)+z*Math.cos(a))*m);
+  if(sc.W.yard)sc.W.yard.tick(r+17);cm.position.copy(P);cm.lookAt(G);return G}}
 let sc,cur,N,i0,W;const now=performance.now.bind(performance);
 window.FILM={shots:Object.fromEntries(Object.entries(ST).map(([k,v])=>[k,v.dur])),
  async open(name,w,h,ss,extra){await LM3D.loadDEM();LM3D.warmCity();await new Promise(r=>setTimeout(r,1800));N=now()+1e6;performance.now=()=>N;cur=ST[name];const host=document.getElementById('h');host.style.cssText=`position:fixed;left:0;top:0;width:${w}px;height:${h}px`;

@@ -62,7 +62,7 @@ on('lm:slide',({el})=>{if(el.id!=='n_map')$$('#n_map .mp-it .bar i').forEach(b=>
   function init(){size();targets();const n=Math.max(T1.length,T2.length);P=Array.from({length:n},(_,i)=>({x:Math.random()*W,y:Math.random()*H,vx:0,vy:0,c:Math.random()}));}
   function goal(set){P.forEach((p,i)=>{const t=set[i%set.length];p.tx=t[0]+(Math.random()-.5)*1.5;p.ty=t[1]+(Math.random()-.5)*1.5;});}
   function burst(){P.forEach(p=>{const a=Math.random()*6.283,s=(8+Math.random()*26)*devicePixelRatio;p.vx+=Math.cos(a)*s;p.vy+=Math.sin(a)*s;});}
-  function frame(){cx.fillStyle='rgba(3,6,13,.32)';cx.fillRect(0,0,W,H);const r=1.4*devicePixelRatio;
+  function frame(){cx.globalCompositeOperation='destination-out';cx.fillStyle='rgba(0,0,0,.32)';cx.fillRect(0,0,W,H);cx.globalCompositeOperation='source-over';const r=1.4*devicePixelRatio;
     P.forEach(p=>{p.vx+=(p.tx-p.x)*.045;p.vy+=(p.ty-p.y)*.045;p.vx*=.82;p.vy*=.82;p.x+=p.vx;p.y+=p.vy;
       cx.fillStyle=phase===2?(p.c<.75?'#B4FF39':'#00E5FF'):(p.c<.7?'#00E5FF':'#FF2E88');cx.fillRect(p.x,p.y,r*1.6,r*1.6);});
     raf=requestAnimationFrame(frame);}
