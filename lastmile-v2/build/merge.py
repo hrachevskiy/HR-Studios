@@ -136,6 +136,9 @@ CSS = r'''
 body.idle .pgcue{opacity:.0!important}
 '''
 out = rep(out, '</style>', CSS + '</style>', 1) if out.count('</style>') == 1 else out.replace('</style>', CSS + '</style>', 1)
+# ---------------- courier + riding parcel at the bottom of the screen: removed ----------------
+out = re.sub(r'<script src="assets/js/lm-courier\.js"></script>\n?', '', out)
+out = rep(out, '<b>C</b>առաքիչ կերպարը<br>', '')
 open(os.path.join(ROOT, 'index.html'), 'w').write(out)
 
 # ---------------- module patches ----------------
@@ -170,7 +173,14 @@ patch('assets/js/lm-city.js', [
  ("const activeSlide = () => $('.slide.active') || $('.slide.on') || null;",
   "const activeSlide = () => (window.LM_PAGE && window.LM_PAGE.closest('.slide.active') ? window.LM_PAGE : null) || $('.slide.active') || $('.slide.on') || null;"),
 ])
-for p in ['assets/css/lm-extra.css', 'assets/js/lm-illus.js', 'assets/js/lm-courier.js', 'assets/js/lm-parcel.js', 'assets/js/lm-space.js', 'assets/js/lm-boot.js', 'assets/js/lm-remote.js', 'assets/js/lm-charts3d.js']:
+for p in ['assets/css/lm-extra.css', 'assets/js/lm-illus.js', 'assets/js/lm-parcel.js', 'assets/js/lm-space.js', 'assets/js/lm-boot.js', 'assets/js/lm-remote.js', 'assets/js/lm-charts3d.js']:
     t = head(p); t2 = rew(t)
     if t2 != t: open(os.path.join(ROOT, p), 'w').write(t2); print('rewrote', p)
 print('slides now', len(re.findall(r'<section class="slide', out)))
+
+# lm-parcel.js: keep only the 3D parcel cutaway (key K), drop the parcel riding the progress bar
+t = rew(head('assets/js/lm-parcel.js'))
+t = t[t.index('/* Parcel cutaway modal'):].replace('click the riding parcel or press K', 'press K')
+open(os.path.join(ROOT, 'assets/js/lm-parcel.js'), 'w').write(t)
+c = os.path.join(ROOT, 'assets/js/lm-courier.js')
+if os.path.exists(c): os.remove(c)

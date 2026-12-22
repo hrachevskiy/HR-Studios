@@ -1721,7 +1721,7 @@ body.idle .pgcue{opacity:.0!important}
  </div>
 </div>
 <div id="ov"><h3>ԲՈԼՈՐ ՍԼԱՅԴՆԵՐԸ · O / ESC՝ ՓԱԿԵԼ</h3><div class="grid" id="ovGrid"></div></div>
-<div id="toast"></div><div id="help"><b>→ / Space</b>հաջորդ սլայդ<br><b>←</b>նախորդ սլայդ<br><b>Home / End</b>առաջին / վերջին<br><b>T</b>ցույց տալ տեքստը անմիջապես<br><b>M</b>երաժշտություն միացնել/անջատել<br><b>V</b>ձայնային ուղեկցում (դիկտոր)<br><b>S</b>ձայնի կարգավորումներ<br><b>F</b>ամբողջ էկրան<br><b>O</b>բոլոր սլայդները<br><b>R</b>կրկնել ինտրո վիդեոն<br><b>H</b>այս օգնությունը<br><b>G</b>բացել խաղը<br><b>P</b>պրոյեկտորի ռեժիմ (ավելի կոնտրաստ)<br><b>X</b>shader-անցումներ միացնել/անջատել<br><b>Կլիկ</b>ընդգծել աղյուսակի տողը / գրաֆիկի սյունը<br><b>Q</b>հեռախոսային հեռակառավարում (QR)<br><b>Y</b>քաղաքի դրոն-ռեժիմ (WASD)<br><b>A</b>քաղաքի ձայներ միացնել/անջատել<br><b>C</b>առաքիչ կերպարը<br><b>J</b>ձայնի հետ համաժամ ընդգծում<br><b>K</b>ծանրոցի ներսը (3D)</div>
+<div id="toast"></div><div id="help"><b>→ / Space</b>հաջորդ սլայդ<br><b>←</b>նախորդ սլայդ<br><b>Home / End</b>առաջին / վերջին<br><b>T</b>ցույց տալ տեքստը անմիջապես<br><b>M</b>երաժշտություն միացնել/անջատել<br><b>V</b>ձայնային ուղեկցում (դիկտոր)<br><b>S</b>ձայնի կարգավորումներ<br><b>F</b>ամբողջ էկրան<br><b>O</b>բոլոր սլայդները<br><b>R</b>կրկնել ինտրո վիդեոն<br><b>H</b>այս օգնությունը<br><b>G</b>բացել խաղը<br><b>P</b>պրոյեկտորի ռեժիմ (ավելի կոնտրաստ)<br><b>X</b>shader-անցումներ միացնել/անջատել<br><b>Կլիկ</b>ընդգծել աղյուսակի տողը / գրաֆիկի սյունը<br><b>Q</b>հեռախոսային հեռակառավարում (QR)<br><b>Y</b>քաղաքի դրոն-ռեժիմ (WASD)<br><b>A</b>քաղաքի ձայներ միացնել/անջատել<br><b>J</b>ձայնի հետ համաժամ ընդգծում<br><b>K</b>ծանրոցի ներսը (3D)</div>
 <div id="cur"></div><div id="curDot"></div>
 <audio id="music" src="assets/audio/music-galaxy-map.mp3" loop preload="auto"></audio>
 <audio id="sfx" src="assets/audio/sfx-transition.mp3" preload="auto"></audio>
@@ -2418,7 +2418,6 @@ document.fonts&&document.fonts.ready.then(()=>{});
 <script src="assets/js/lm-sync.js"></script>
 <script src="assets/js/lm-space.js"></script>
 <script src="assets/js/lm-remote.js"></script>
-<script src="assets/js/lm-courier.js"></script>
 <script src="assets/js/lm-charts3d.js"></script>
 <script>(function(){const m=document.getElementById("promoModal"),v=document.getElementById("promoVid"),b=document.getElementById("promoBtn");if(!m||!b)return;let mu=false;
 function open(){m.classList.add("on");m.setAttribute("aria-hidden","false");const mus=document.getElementById("music");mu=mus&&!mus.paused;if(mu)mus.pause();document.dispatchEvent(new CustomEvent("lm:promo",{detail:true}));v.currentTime=0;v.volume=Math.min(1,(window.LMA?LMA.master:1));v.play().catch(()=>{});}
